@@ -1,0 +1,1609 @@
+.ce-root {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #0a0c14;
+  user-select: none;
+  touch-action: none;
+}
+
+.ce-canvas {
+  position: absolute;
+  inset: 0;
+}
+.ce-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Top bar */
+/* Dev perf HUD (Shift+P) — top-left under the lobby button. */
+.ce-perf {
+  position: absolute;
+  top: 56px;
+  left: 12px;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: rgba(8, 10, 18, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font: 600 12px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #cdd3e0;
+  pointer-events: none;
+  user-select: none;
+}
+.ce-perf-row { white-space: nowrap; }
+
+.ce-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: linear-gradient(to bottom, rgba(8, 10, 18, 0.85), rgba(8, 10, 18, 0));
+  z-index: 5;
+}
+.ce-topbar button {
+  background: rgba(20, 24, 36, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-weight: 600;
+}
+.ce-title {
+  font-weight: 700;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ce-beta {
+  font-size: 10px;
+  letter-spacing: 1px;
+  background: #ff3b8b;
+  color: #fff;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.ce-count {
+  color: #cdd3e0;
+  font-weight: 600;
+  background: rgba(20, 24, 36, 0.7);
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+
+.ce-controls-hint {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 12px;
+  background: rgba(8, 10, 18, 0.5);
+  padding: 4px 10px;
+  border-radius: 8px;
+  z-index: 4;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Touch joystick — lifted above the always-on wallet pill (bottom-left, z9000)
+   via the global --safe-bottom clearance. */
+.ce-joystick {
+  position: absolute;
+  left: 22px;
+  bottom: calc(var(--safe-bottom) + 8px);
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  z-index: 6;
+  touch-action: none;
+}
+.ce-joystick-thumb {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  border-radius: 50%;
+  background: rgba(255, 59, 139, 0.55);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Enter prompt */
+.ce-prompt {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--safe-bottom) + 16px);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #ff3b8b, #8b5bff);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  padding: 14px 22px;
+  font-size: 17px;
+  font-weight: 700;
+  box-shadow: 0 8px 28px rgba(255, 59, 139, 0.4);
+  z-index: 6;
+  animation: ce-pop 0.18s ease-out;
+}
+@keyframes ce-pop {
+  from { transform: translateX(-50%) scale(0.9); opacity: 0; }
+  to { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+.ce-prompt-emoji { font-size: 22px; }
+.ce-prompt-key {
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 13px;
+}
+.ce-prompt-count {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  padding: 2px 9px;
+  font-size: 14px;
+}
+
+/* Avatar / Invite — lifted above the always-on theme/sound cluster
+   (bottom-right, z9000) via the global --safe-bottom clearance. */
+.ce-actions {
+  position: absolute;
+  right: 18px;
+  bottom: calc(var(--safe-bottom) + 8px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 6;
+}
+.ce-actions button {
+  background: rgba(20, 24, 36, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-weight: 600;
+}
+
+.ce-error {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ffb3c8;
+  font-size: 13px;
+  z-index: 6;
+}
+
+/* Customizer modal */
+.ce-modal-veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 8, 14, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+.ce-customizer {
+  width: min(440px, 92vw);
+  background: #141826;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  padding: 20px;
+  color: #fff;
+}
+.ce-customizer h2 {
+  margin: 0 0 14px;
+  font-size: 19px;
+}
+.ce-swatch-row { margin-bottom: 16px; }
+.ce-swatch-label {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #9aa3b6;
+  margin-bottom: 8px;
+}
+.ce-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ce-swatch {
+  min-width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.6);
+  padding: 0 8px;
+}
+.ce-swatch.sel {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px #ff3b8b;
+}
+.ce-swatch-name {
+  font-size: 12px;
+  color: #fff;
+  font-weight: 600;
+}
+.ce-done {
+  margin-top: 6px;
+  width: 100%;
+  background: linear-gradient(135deg, #ff3b8b, #8b5bff);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+/* Exit confirmation modal */
+.ce-confirm {
+  width: min(380px, 90vw);
+  background: #141826;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  padding: 22px;
+  color: #fff;
+  text-align: center;
+}
+.ce-confirm h2 {
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+.ce-confirm p {
+  margin: 0 0 18px;
+  font-size: 14px;
+  color: #b6bdcc;
+  line-height: 1.45;
+}
+.ce-confirm-row {
+  display: flex;
+  gap: 10px;
+}
+.ce-confirm-row button {
+  flex: 1;
+  border-radius: 12px;
+  padding: 12px;
+  font-weight: 700;
+  font-size: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+.ce-confirm-cancel { background: rgba(20, 24, 36, 0.9); }
+.ce-confirm-leave {
+  background: linear-gradient(135deg, #ff3b6b, #8b5bff);
+  border: none;
+}
+/* Inline keyboard-shortcut hint inside a confirm button (Enter / Esc). */
+.ce-confirm-key {
+  display: inline-block;
+  margin-left: 4px;
+  background: rgba(0, 0, 0, 0.32);
+  border-radius: 6px;
+  padding: 1px 7px;
+  font-size: 12px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.ce-notice {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(8, 10, 18, 0.9);
+  border: 1px solid rgba(255, 90, 120, 0.5);
+  color: #ffd2dc;
+  font-weight: 700;
+  padding: 14px 22px;
+  border-radius: 14px;
+  z-index: 8;
+  animation: ce-pop 0.18s ease-out;
+}
+
+.ce-speech {
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 420px;
+  background: rgba(8, 10, 18, 0.88);
+  border: 1px solid rgba(255, 210, 74, 0.5);
+  color: #fff;
+  font-size: 14px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  z-index: 7;
+  text-align: center;
+  animation: ce-pop 0.18s ease-out;
+}
+
+/* In-world table game HUD (3D War, etc.) */
+.ce-table-hud {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--safe-bottom) + 10px);
+  transform: translateX(-50%);
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: rgba(20, 24, 36, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  padding: 14px 20px;
+  color: #fff;
+  min-width: 290px;
+}
+.ce-table-title { font-weight: 700; font-size: 16px; }
+.ce-table-msg { color: #ffd24a; font-weight: 700; }
+.ce-table-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; }
+.ce-table-lbl { font-size: 13px; color: #aab2c5; }
+.ce-table-row input {
+  width: 100px; padding: 8px 10px; border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(10, 12, 20, 0.8); color: #fff; font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.ce-table-deal {
+  background: linear-gradient(135deg, #ff3b8b, #8b5bff);
+  color: #fff; border: none; border-radius: 10px; padding: 8px 18px; font-weight: 700;
+}
+.ce-table-deal:disabled { opacity: 0.6; }
+.ce-table-leave {
+  background: rgba(20, 24, 36, 0.9); color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; padding: 8px 14px; font-weight: 600;
+}
+.ce-table-keys { font-size: 11px; color: #8a93a8; letter-spacing: 0.2px; }
+.ce-table-keys b { color: #cfd6e6; font-weight: 700; }
+/* Shared multiplayer blackjack: the live seat list (dealer + every player's
+   bet / cards / result), with the acting seat highlighted. */
+.ce-shared-seats {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  font-size: 12px; color: #cfd6e6; max-height: 132px; overflow-y: auto;
+  font-variant-numeric: tabular-nums;
+}
+.ce-shared-seat b { color: #fff; }
+.ce-shared-seat.turn, .ce-shared-seat.turn b { color: #ffd24a; }
+/* Small toggle chips: Video Poker hold slots (1–5), double-pick (1–4), variant picks. */
+.ce-table-chip {
+  min-width: 34px; padding: 8px 10px; border-radius: 10px; font-weight: 700;
+  background: rgba(10, 12, 20, 0.8); color: #cfd6e6;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.ce-table-chip.active {
+  background: linear-gradient(135deg, #2bd0ff, #36c2ff); color: #06212b;
+  border-color: transparent;
+}
+.ce-table-chip:disabled { opacity: 0.6; }
+/* Craps spot swatch — the same colour as that spot's chip stack on the felt, so
+   the layout on screen and the layout in the world read as one thing. */
+.ce-craps-dot {
+  display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+  margin-right: 6px; vertical-align: baseline;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
+}
+
+/* ── Vices (drinks / drugs) ─────────────────────────────────────────────── */
+/* Intoxication FX: a drunken sway + saturate/hue/blur on the 3D canvas, scaled
+   by --tipsy (0..1). Applied to ONE element so it stays cheap. */
+@keyframes ce-sway {
+  0%, 100% { transform: scale(1.05) translate(0, 0) rotate(0deg); }
+  25% { transform: scale(1.05) translate(calc(var(--tipsy) * -8px), calc(var(--tipsy) * 4px)) rotate(calc(var(--tipsy) * -0.6deg)); }
+  50% { transform: scale(1.05) translate(calc(var(--tipsy) * 7px), calc(var(--tipsy) * -3px)) rotate(calc(var(--tipsy) * 0.7deg)); }
+  75% { transform: scale(1.05) translate(calc(var(--tipsy) * -5px), calc(var(--tipsy) * 5px)) rotate(calc(var(--tipsy) * -0.4deg)); }
+}
+/* PERFORMANCE: do NOT put any `filter` on the live WebGL canvas — saturate/hue/
+   blur all re-rasterize the whole render every frame (severe lag). The altered
+   feel is ONLY the cheap GPU-composited sway transform + a static, GPU-cheap
+   gradient/tint overlay (and an opacity pulse, which is also composited). */
+.ce-canvas.tipsy {
+  animation: ce-sway 4.5s ease-in-out infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ce-canvas.tipsy { animation: none; }
+}
+.ce-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  opacity: calc(0.55 + var(--tipsy) * 0.45);
+  background:
+    radial-gradient(circle at 50% 52%, transparent 38%, rgba(120, 30, 165, calc(var(--tipsy) * 0.6)) 100%),
+    linear-gradient(120deg, rgba(255, 60, 120, calc(var(--tipsy) * 0.16)), rgba(60, 200, 255, calc(var(--tipsy) * 0.16)));
+  animation: ce-fx-pulse 5s ease-in-out infinite;
+}
+@keyframes ce-fx-pulse { 0%, 100% { opacity: calc(0.5 + var(--tipsy) * 0.35); } 50% { opacity: calc(0.7 + var(--tipsy) * 0.3); } }
+@media (prefers-reduced-motion: reduce) {
+  .ce-fx { animation: none; }
+}
+
+.ce-vice-hud {
+  position: absolute;
+  top: 84px;
+  left: 14px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ce-vice-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(20, 24, 36, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 4px 9px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+}
+.ce-vice-emoji { font-size: 16px; }
+.ce-vice-time { color: #ffd24a; font-variant-numeric: tabular-nums; }
+
+.ce-vice-modal {
+  width: min(440px, 94vw);
+  max-height: 86vh;
+  overflow-y: auto;
+  background: #141826;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  padding: 20px;
+  color: #fff;
+}
+.ce-vice-modal h2 { margin: 0 0 4px; font-size: 20px; }
+.ce-vice-sub { margin: 0 0 14px; font-size: 13px; color: #aab2c5; }
+.ce-vice-list { display: flex; flex-direction: column; gap: 8px; }
+.ce-vice-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  background: rgba(20, 24, 36, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: #fff;
+  cursor: pointer;
+}
+.ce-vice-item:hover:not(:disabled) { background: rgba(40, 46, 66, 0.85); }
+.ce-vice-item:disabled { opacity: 0.6; cursor: default; }
+.ce-vice-item-emoji { font-size: 26px; }
+.ce-vice-item-main { display: flex; flex-direction: column; flex: 1; gap: 2px; }
+.ce-vice-item-name { font-weight: 700; font-size: 15px; }
+.ce-vice-item-desc { font-size: 12px; color: #9aa3b6; }
+.ce-vice-item-stats { font-size: 12px; color: #57f287; font-weight: 600; }
+.ce-vice-item-price { font-weight: 800; color: #f2c94c; font-variant-numeric: tabular-nums; }
+.ce-vice-err { color: #ffb3c8; font-size: 13px; margin: 10px 0 0; text-align: center; }
+
+/* Launched game overlay */
+.ce-game-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: #0a0c14;
+  overflow: auto;
+}
+
+/* Fire-alarm pull prompt — red, to read as a warning rather than an invitation. */
+.ce-alarm-prompt {
+  background: linear-gradient(135deg, #ff3b3b, #b01818);
+  box-shadow: 0 8px 28px rgba(255, 40, 40, 0.45);
+}
+
+/* "Ask the male stripper for a dance" prompt (player-initiated). */
+.ce-stripper-prompt {
+  background: linear-gradient(135deg, #ff4fd0, #7a2bff);
+  box-shadow: 0 8px 28px rgba(255, 79, 208, 0.45);
+}
+
+/* Strip-club anatomy sliders (adult; only shown while inside the club). */
+.ce-anatomy {
+  margin: 6px 0;
+  padding: 8px 10px;
+  background: rgba(255, 79, 208, 0.08);
+  border: 1px solid rgba(255, 79, 208, 0.3);
+  border-radius: 10px;
+}
+.ce-anatomy-label { font-size: 12px; font-weight: 700; color: #ff9ad8; margin-bottom: 6px; }
+.ce-slider-row { display: flex; align-items: center; gap: 10px; margin: 5px 0; }
+.ce-slider-label { width: 78px; font-size: 13px; color: #d7d2e0; }
+.ce-slider { flex: 1; accent-color: #ff4fd0; }
+
+/* Strip-club "strip down / dress up" toggle (shown only inside the club). Left-anchored
+   + lifted clear of the centred "Order a drink"/interaction prompts so they don't overlap. */
+.ce-nude-toggle {
+  position: absolute;
+  left: 16px;
+  bottom: calc(var(--safe-bottom) + 132px);
+  z-index: 7;
+  background: linear-gradient(135deg, #ff4fd0, #7a2bff);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(255, 79, 208, 0.4);
+}
+
+/* Female stripper's Yes/No proposition card (centred, above the HUD). */
+.ce-stripper-offer {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--safe-bottom) + 84px);
+  transform: translateX(-50%);
+  z-index: 8;
+  animation: ce-pop 0.18s ease-out;
+}
+.ce-stripper-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(360px, 92vw);
+  background: linear-gradient(160deg, #1a1026, #241040);
+  border: 1px solid rgba(255, 79, 208, 0.5);
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: 0 10px 32px rgba(123, 43, 255, 0.45);
+  text-align: center;
+}
+.ce-stripper-line { color: #fff; font-size: 17px; font-weight: 700; }
+.ce-stripper-row { display: flex; gap: 10px; }
+.ce-stripper-row button {
+  flex: 1;
+  border-radius: 12px;
+  padding: 11px;
+  font-weight: 700;
+  font-size: 15px;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.ce-stripper-no { background: rgba(20, 24, 36, 0.9); }
+.ce-stripper-mid { background: linear-gradient(135deg, #2bb0ff, #5a2bff); border: none; }
+.ce-stripper-yes {
+  background: linear-gradient(135deg, #ff4fd0, #7a2bff);
+  border: none;
+}
+.ce-stripper-row button:disabled { opacity: 0.6; }
+
+/* Crowd applause / tip meter (top-centre) + a bill-rain flourish when maxed. */
+.ce-hype {
+  position: absolute; top: 64px; left: 50%; transform: translateX(-50%);
+  width: 260px; z-index: 57; pointer-events: none; text-align: center;
+}
+.ce-hype-label { color: #ffe9a8; font-weight: 800; font-size: 13px; text-shadow: 0 1px 4px rgba(0,0,0,0.7); margin-bottom: 4px; }
+.ce-hype-bar { height: 12px; border-radius: 7px; background: rgba(10,8,14,0.7); border: 1px solid rgba(255,255,255,0.18); overflow: hidden; }
+.ce-hype-fill { height: 100%; border-radius: 7px; background: linear-gradient(90deg, #ff9d2f, #ff2d6b, #ffd24a); transition: width 0.12s linear; }
+.ce-tip-rain { position: fixed; inset: 0; pointer-events: none; }
+.ce-tip-rain span { position: absolute; top: -6%; font-size: 26px; animation: ce-tip-fall 2.2s linear infinite; }
+@keyframes ce-tip-fall {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; } 100% { transform: translateY(110vh) rotate(220deg); opacity: 0.9; }
+}
+
+/* Sex-act position picker + Finish (bottom-centre bar). */
+.ce-act-controls {
+  position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%);
+  display: flex; gap: 8px; z-index: 59; pointer-events: auto;
+  padding: 8px; border-radius: 16px; background: rgba(14, 10, 20, 0.72);
+  backdrop-filter: blur(6px); border: 1px solid rgba(255, 79, 208, 0.3);
+}
+.ce-act-controls button {
+  border-radius: 12px; padding: 10px 14px; font-weight: 800; font-size: 14px; color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(30, 24, 40, 0.9); cursor: pointer;
+}
+.ce-act-pos.active { background: linear-gradient(135deg, #ff4fd0, #7a2bff); border: none; }
+.ce-act-finish { background: linear-gradient(135deg, #ff2d6b, #b00a32); border: none; }
+
+/* Private-room spectator panel: tip the performer + canned comment reactions.
+   Anchored to the vertical centre of the right edge so it clears the bottom-right
+   control cluster (FPS / mute / quality) and the top-right floor/players chips. */
+.ce-strip-spectate {
+  position: absolute; right: 18px; top: 50%; transform: translateY(-50%); z-index: 59; pointer-events: auto;
+  display: flex; flex-direction: column; gap: 8px; max-width: 220px;
+  padding: 10px; border-radius: 16px; background: rgba(14, 10, 20, 0.72);
+  backdrop-filter: blur(6px); border: 1px solid rgba(255, 79, 208, 0.3);
+}
+.ce-strip-tip {
+  border-radius: 12px; padding: 10px 12px; font-weight: 800; font-size: 14px; color: #fff;
+  border: none; cursor: pointer; background: linear-gradient(135deg, #2fa84f, #146b2c);
+}
+.ce-strip-says { display: flex; flex-wrap: wrap; gap: 6px; }
+.ce-strip-say {
+  border-radius: 10px; padding: 6px 9px; font-size: 13px; font-weight: 700; color: #fff; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(30, 24, 40, 0.9);
+}
+.ce-strip-say:hover, .ce-strip-tip:hover { filter: brightness(1.12); }
+
+/* Warm heartbeat vignette that throbs twice at the climax. */
+.ce-climax-pulse {
+  position: absolute; inset: 0; pointer-events: none; z-index: 58;
+  background: radial-gradient(120% 100% at 50% 55%, transparent 45%, rgba(255, 40, 90, 0.16) 80%, rgba(180, 10, 50, 0.34) 100%);
+  animation: ce-climax-throb 1.5s ease-out forwards;
+}
+@keyframes ce-climax-throb {
+  0% { opacity: 0; } 12% { opacity: 1; } 32% { opacity: 0.35; }
+  52% { opacity: 0.9; } 72% { opacity: 0.3; } 100% { opacity: 0; }
+}
+
+/* Patron's-eye "spill mess" overlay — translucent white drips run down over the view. */
+.ce-face-spill {
+  position: absolute; inset: 0; pointer-events: none; z-index: 60;
+  background: radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,0.34), rgba(255,255,255,0.06) 55%, transparent 75%);
+  animation: ce-face-fade 4.2s ease-out forwards;
+}
+.ce-face-spill .ce-drip {
+  position: absolute; top: -8%; width: 12px; height: 22%;
+  border-radius: 0 0 50% 50% / 0 0 90% 90%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(245,245,255,0.55));
+  filter: blur(0.4px);
+  animation: ce-drip-fall 3.6s cubic-bezier(0.3, 0.1, 0.5, 1) forwards;
+}
+@keyframes ce-drip-fall {
+  0% { transform: translateY(-30%) scaleY(0.5); opacity: 0; }
+  14% { opacity: 1; }
+  100% { transform: translateY(360%) scaleY(1.5); opacity: 0.9; }
+}
+@keyframes ce-face-fade {
+  0% { opacity: 0; } 12% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; }
+}
+
+/* Emote picker bar (sits above the Avatar/Invite buttons). */
+.ce-emote-bar {
+  display: flex;
+  gap: 6px;
+  background: rgba(16, 18, 28, 0.92);
+  border: 1px solid rgba(120, 140, 200, 0.3);
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  animation: ce-pop 0.16s ease-out;
+}
+.ce-emote-btn {
+  width: 44px;
+  height: 44px;
+  font-size: 24px;
+  line-height: 1;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: radial-gradient(circle at 50% 38%, #2c3350, #161a2a);
+  color: #fff;
+  cursor: pointer;
+}
+.ce-emote-btn:hover { filter: brightness(1.25); }
+
+/* Sit/Stand prompt — calm teal, distinct from game prompts. */
+.ce-seat-prompt {
+  background: linear-gradient(135deg, #2bb0a0, #1b6f74);
+  box-shadow: 0 8px 28px rgba(43, 176, 160, 0.4);
+}
+
+/* Elevator call button — steel blue, distinct from game prompts. */
+.ce-elev-call {
+  background: linear-gradient(135deg, #2b8bff, #1b4fb0);
+  box-shadow: 0 8px 28px rgba(43, 139, 255, 0.4);
+}
+
+/* In-cab floor selector panel. */
+.ce-elev-panel {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--safe-bottom) + 16px);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #10131c, #1b2233);
+  border: 1px solid rgba(120, 160, 220, 0.35);
+  border-radius: 14px;
+  padding: 12px 18px 14px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+  z-index: 6;
+  animation: ce-pop 0.18s ease-out;
+}
+.ce-elev-title { color: #cfe0ff; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; }
+.ce-elev-floors { display: flex; gap: 10px; }
+.ce-elev-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  border: 1px solid rgba(120, 160, 220, 0.4);
+  background: radial-gradient(circle at 50% 38%, #2b8bff, #133a78);
+  color: #fff;
+  font-size: 19px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(43, 139, 255, 0.35);
+}
+.ce-elev-btn:hover { filter: brightness(1.15); }
+.ce-elev-btn.cur {
+  background: radial-gradient(circle at 50% 38%, #33ff66, #137a33);
+  border-color: rgba(80, 255, 140, 0.6);
+  cursor: default;
+}
+.ce-elev-btn.sel {
+  background: radial-gradient(circle at 50% 38%, #ffd24a, #b07a10);
+  border-color: rgba(255, 210, 74, 0.7);
+  box-shadow: 0 0 14px rgba(255, 210, 74, 0.55);
+}
+.ce-elev-btn:disabled { cursor: default; }
+
+/* Active-alarm red strobe vignette + banner (driven by the 20s timer). */
+.ce-alarm-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+  background: radial-gradient(circle at 50% 50%, transparent 30%, rgba(255, 20, 20, 0.55) 100%);
+  animation: ce-alarm-flash 0.5s steps(1, end) infinite;
+}
+@keyframes ce-alarm-flash { 0%, 49% { opacity: 0.85; } 50%, 100% { opacity: 0.12; } }
+.ce-alarm-banner {
+  position: absolute;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(150, 0, 0, 0.85);
+  color: #fff;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 2px;
+  padding: 8px 22px;
+  border-radius: 12px;
+  border: 2px solid #ff6a6a;
+  text-shadow: 0 0 10px rgba(255, 80, 80, 0.9);
+  animation: ce-alarm-flash 0.5s steps(1, end) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ce-alarm-fx, .ce-alarm-banner { animation: none; opacity: 0.6; }
+}
+/* ── Substance visual effects — applied as CSS classes on the canvas container ── */
+/* All use GPU-composited transforms/opacity/filter so they don't re-rasterize the canvas. */
+
+@keyframes sub-chromatic {
+  0%, 100% { filter: drop-shadow(2px 0 0 rgba(255,0,80,0.4)) drop-shadow(-2px 0 0 rgba(0,200,255,0.4)); }
+  50%       { filter: drop-shadow(4px 0 0 rgba(255,0,80,0.6)) drop-shadow(-4px 0 0 rgba(0,200,255,0.6)); }
+}
+@keyframes sub-double {
+  0%   { filter: blur(0px); }
+  30%  { filter: blur(1.5px) hue-rotate(10deg); }
+  60%  { filter: blur(0px); }
+  85%  { filter: blur(2px) hue-rotate(-8deg); }
+  100% { filter: blur(0px); }
+}
+@keyframes sub-glitch {
+  0%   { transform: scale(1.04) skewX(0deg);  filter: hue-rotate(0deg); }
+  15%  { transform: scale(1.04) skewX(1.5deg); filter: hue-rotate(90deg) saturate(2); }
+  30%  { transform: scale(1.04) skewX(-1deg);  filter: hue-rotate(-30deg) saturate(1.5); }
+  50%  { transform: scale(1.04) skewX(0.5deg); filter: hue-rotate(180deg); }
+  70%  { transform: scale(1.04) skewX(-2deg);  filter: hue-rotate(270deg) saturate(2.5); }
+  85%  { transform: scale(1.04) skewX(1deg);   filter: hue-rotate(45deg); }
+  100% { transform: scale(1.04) skewX(0deg);   filter: hue-rotate(0deg); }
+}
+@keyframes sub-golden {
+  0%, 100% { filter: sepia(0.4) saturate(1.4) brightness(1.05); }
+  50%       { filter: sepia(0.6) saturate(1.6) brightness(1.1) hue-rotate(-10deg); }
+}
+@keyframes sub-phantom {
+  0%, 100% { opacity: 0.82; filter: brightness(0.92) hue-rotate(160deg) saturate(0.7); }
+  50%       { opacity: 0.70; filter: brightness(0.82) hue-rotate(180deg) saturate(0.5); }
+}
+@keyframes sub-ascendant {
+  0%   { filter: saturate(2) brightness(1.2) hue-rotate(0deg); }
+  25%  { filter: saturate(2.5) brightness(1.3) hue-rotate(90deg); }
+  50%  { filter: saturate(3) brightness(1.4) hue-rotate(180deg); }
+  75%  { filter: saturate(2.5) brightness(1.3) hue-rotate(270deg); }
+  100% { filter: saturate(2) brightness(1.2) hue-rotate(360deg); }
+}
+@keyframes sub-greyscale {
+  0%, 100% { filter: grayscale(0.8) contrast(1.1); transform: scale(1.02) rotate(-0.4deg); }
+  50%       { filter: grayscale(0.9) contrast(1.2); transform: scale(1.02) rotate(0.4deg); }
+}
+@keyframes sub-washed {
+  0%, 100% { filter: grayscale(0.4) brightness(0.9); }
+  50%       { filter: grayscale(0.6) brightness(0.85); }
+}
+@keyframes sub-flash-sevens {
+  0%, 100% { filter: brightness(1) hue-rotate(0deg); }
+  20%       { filter: brightness(1.6) hue-rotate(40deg) saturate(2); }
+  40%       { filter: brightness(1) hue-rotate(0deg); }
+}
+@keyframes sub-chrome {
+  0%, 100% { filter: contrast(1.05) saturate(0.85) brightness(1.05); }
+  50%       { filter: contrast(1.15) saturate(0.75) brightness(1.1); }
+}
+@keyframes sub-buzz {
+  0%, 100% { transform: scale(1.03) translate(0, 0) rotate(0deg); }
+  33%       { transform: scale(1.03) translate(2px, -1px) rotate(0.3deg); }
+  66%       { transform: scale(1.03) translate(-2px, 1px) rotate(-0.3deg); }
+}
+@keyframes sub-withdrawal {
+  0%, 100% { transform: translate(0, 0); }
+  10%       { transform: translate(-3px, 1px); }
+  20%       { transform: translate(3px, -1px); }
+  30%       { transform: translate(-4px, 2px); }
+  40%       { transform: translate(4px, -2px); }
+  50%       { transform: translate(-2px, 1px); }
+  60%       { transform: translate(2px, -1px); }
+  70%       { transform: translate(-3px, 0); }
+  80%       { transform: translate(3px, 0); }
+  90%       { transform: translate(-1px, 1px); }
+}
+@keyframes sub-od-flash {
+  0%   { background: rgba(255, 0, 0, 0); }
+  30%  { background: rgba(255, 0, 0, 0.7); }
+  60%  { background: rgba(255, 0, 0, 0.5); }
+  100% { background: rgba(255, 0, 0, 0); }
+}
+
+/* Reduce-motion: these animations stop but gameplay modifiers remain */
+@media (prefers-reduced-motion: reduce) {
+  .sub-fx-saturate-bloom, .sub-fx-blackout, .sub-fx-double-vision,
+  .sub-fx-static-glitch, .sub-fx-golden-drain, .sub-fx-phantom-overlay,
+  .sub-fx-lucky-sevens-flash, .sub-fx-chrome-tells, .sub-fx-ascendant-all,
+  .sub-fx-greyscale-tilt, .sub-fx-washed, .sub-fx-buzz,
+  .sub-withdrawal, .sub-od-flash { animation: none !important; }
+}
+
+.sub-fx-saturate-bloom { animation: sub-chromatic 2.4s ease-in-out infinite; }
+.sub-fx-blackout       { animation: ce-sway 3s ease-in-out infinite; filter: brightness(0.7); }
+.sub-fx-double-vision  { animation: sub-double 3.5s ease-in-out infinite; }
+.sub-fx-slow-mo        { animation: sub-golden 4s ease-in-out infinite; /* timeScale handled in JS */ }
+.sub-fx-static-glitch  { animation: sub-glitch 0.6s steps(1) infinite; }
+.sub-fx-golden-drain   { animation: sub-golden 5s ease-in-out infinite; }
+.sub-fx-phantom-overlay { animation: sub-phantom 4s ease-in-out infinite; }
+.sub-fx-lucky-sevens-flash { animation: sub-flash-sevens 1.2s ease-in-out infinite; }
+.sub-fx-chrome-tells   { animation: sub-chrome 3s ease-in-out infinite; }
+.sub-fx-ascendant-all  { animation: sub-ascendant 2s linear infinite; }
+.sub-fx-greyscale-tilt { animation: sub-greyscale 3s ease-in-out infinite; }
+.sub-fx-washed         { animation: sub-washed 4s ease-in-out infinite; }
+.sub-fx-buzz           { animation: sub-buzz 5s ease-in-out infinite; }
+.sub-withdrawal        { animation: sub-withdrawal 0.35s linear 4; }
+
+/* OD flash — applied to the whole root, not just canvas */
+.ce-root.sub-od-flash::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99;
+  animation: sub-od-flash 0.8s ease-out forwards;
+}
+
+/* ── Substance chip colors ─────────────────────────────────────────────────── */
+.sub-chip.sub-neon       { border-color: #e0ff60; color: #e0ff60; }
+.sub-chip.sub-void       { border-color: #8b5bff; color: #c9b8ff; }
+.sub-chip.sub-mirror     { border-color: #7ad8ff; color: #7ad8ff; }
+.sub-chip.sub-syrup      { border-color: #c87f00; color: #ffc83b; }
+.sub-chip.sub-static     { border-color: #ffffff; color: #ffffff; }
+.sub-chip.sub-honey      { border-color: #ffd24a; color: #ffd24a; }
+.sub-chip.sub-phantom    { border-color: #aaaaff; color: #aaaaff; }
+.sub-chip.sub-sevens     { border-color: #ff3b8b; color: #ff3b8b; }
+.sub-chip.sub-chrome     { border-color: #b8bfcc; color: #b8bfcc; }
+.sub-chip.sub-ascendant  { border-color: #ffd24a; color: #ffd24a; box-shadow: 0 0 10px #ffd24a; }
+.sub-chip.comedown       { opacity: 0.65; }
+
+/* Buzz chip */
+.sub-buzz-chip { display: flex; align-items: center; gap: 5px; }
+.ce-buzz-bar { width: 54px; height: 6px; background: rgba(255,255,255,0.12); border-radius: 4px; overflow: hidden; }
+.ce-buzz-bar span { display: block; height: 100%; background: #ffd24a; border-radius: 4px; transition: width 0.5s; }
+
+/* Heat meter */
+.ce-heat-meter {
+  position: absolute;
+  top: 84px;
+  right: 14px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(20, 24, 36, 0.82);
+  border: 1px solid rgba(255, 90, 50, 0.35);
+  border-radius: 10px;
+  padding: 4px 9px;
+  color: #ffa370;
+  font-size: 12px;
+  font-weight: 700;
+}
+.ce-heat-meter.hot { border-color: #ff3b3b; color: #ff7070; animation: ce-fx-pulse 0.6s ease-in-out infinite; }
+.ce-heat-bar { width: 54px; height: 6px; background: rgba(255,255,255,0.12); border-radius: 4px; overflow: hidden; }
+.ce-heat-bar span { display: block; height: 100%; background: linear-gradient(90deg, #ffc83b, #ff3b3b); border-radius: 4px; transition: width 0.5s; }
+.ce-heat-warn { font-size: 10px; letter-spacing: 0.5px; color: #ff5555; margin-left: 4px; }
+
+/* OD intox load bar inside dealer modal */
+.ce-intox-bar-wrap {
+  position: relative;
+  height: 16px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.ce-intox-bar { height: 100%; border-radius: 8px; transition: width 0.4s; }
+.ce-intox-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* Substance item styles */
+.ce-sub-modal { max-height: 80vh; }
+.ce-sub-item { border-left: 3px solid rgba(255,255,255,0.3); }
+.ce-sub-item.sub-neon       { border-color: #e0ff60; }
+.ce-sub-item.sub-void       { border-color: #8b5bff; }
+.ce-sub-item.sub-mirror     { border-color: #7ad8ff; }
+.ce-sub-item.sub-syrup      { border-color: #c87f00; }
+.ce-sub-item.sub-static     { border-color: #ffffff; }
+.ce-sub-item.sub-honey      { border-color: #ffd24a; }
+.ce-sub-item.sub-phantom    { border-color: #aaaaff; }
+.ce-sub-item.sub-sevens     { border-color: #ff3b8b; }
+.ce-sub-item.sub-chrome     { border-color: #b8bfcc; }
+.ce-sub-item.sub-ascendant  { border-color: #ffd24a; box-shadow: inset 0 0 18px rgba(255,210,74,0.12); }
+
+.ce-rarity {
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 5px;
+  margin-left: 6px;
+}
+.ce-rarity.common    { background: #2a3040; color: #9aa3b6; }
+.ce-rarity.uncommon  { background: #1a3020; color: #57f287; }
+.ce-rarity.rare      { background: #1a1840; color: #8b5bff; }
+.ce-rarity.legendary { background: #3a2a00; color: #ffd24a; box-shadow: 0 0 6px rgba(255,210,74,0.5); }
+
+.ce-sub-meters { display: flex; gap: 6px; margin-top: 2px; }
+.ce-addic { font-size: 11px; color: #ff7aaa; }
+.ce-tol   { font-size: 11px; color: #aab2c5; }
+
+.ce-sub-divider {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #6a7080;
+  text-align: center;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  margin: 4px 0;
+}
+.ce-vice-legacy { opacity: 0.7; }
+.ce-safety-item { border-left: 3px solid #57f287; }
+
+/* Medbay overlay */
+.ce-medbay-veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 8, 14, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+.ce-medbay {
+  width: min(400px, 90vw);
+  background: #121820;
+  border: 1px solid rgba(87, 242, 135, 0.25);
+  border-radius: 20px;
+  padding: 28px;
+  color: #fff;
+  text-align: center;
+}
+.ce-medbay-icon { font-size: 56px; margin-bottom: 10px; }
+.ce-medbay h2 { margin: 0 0 10px; font-size: 22px; color: #57f287; }
+.ce-medbay p { margin: 0 0 10px; font-size: 14px; color: #aab2c5; line-height: 1.5; }
+.ce-medbay-sub { font-size: 12px; }
+.ce-medbay-timer { font-size: 28px; font-weight: 800; color: #57f287; font-variant-numeric: tabular-nums; }
+
+/* Chaos toast */
+.ce-chaos-toast {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(8, 10, 18, 0.95);
+  border: 2px solid #ff3b8b;
+  color: #fff;
+  font-weight: 800;
+  font-size: 15px;
+  padding: 14px 22px;
+  border-radius: 14px;
+  z-index: 40;
+  text-align: center;
+  max-width: 80vw;
+  animation: ce-pop 0.2s ease-out;
+  pointer-events: none;
+}
+
+/* ── Nightclub overlay ──────────────────────────────────────────────────────── */
+.ce-nightclub-veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 4, 12, 0.88);
+  z-index: 35;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.ce-nightclub {
+  width: 100%;
+  max-width: 600px;
+  background: linear-gradient(to bottom, #0a0616 0%, #050310 100%);
+  border-top: 1px solid rgba(139, 91, 255, 0.4);
+  border-radius: 20px 20px 0 0;
+  padding: 0 0 16px;
+  color: #fff;
+  max-height: 75vh;
+  overflow-y: auto;
+}
+
+.ce-club-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.ce-club-title { font-size: 18px; font-weight: 800; color: #c9b8ff; letter-spacing: 1px; }
+.ce-club-close {
+  background: rgba(30, 24, 50, 0.9);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #fff;
+  border-radius: 10px;
+  padding: 6px 14px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* Dance floor grid — 8 cols × 4 rows */
+.ce-dance-floor {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 3px;
+  padding: 10px 12px;
+  background: #080510;
+}
+.ce-tile {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  transition: background 0.12s, box-shadow 0.12s;
+}
+
+/* DJ booth strip */
+.ce-dj-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  background: rgba(15, 10, 28, 0.9);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.ce-dj-booth {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.ce-dj-icon { font-size: 22px; }
+.ce-dj-plates { display: flex; gap: 4px; }
+@keyframes dj-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.ce-dj-plate {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: conic-gradient(#8b5bff, #ff3b8b, #36c2ff, #ffd24a, #8b5bff);
+  animation: dj-spin linear infinite;
+}
+.ce-now-playing { flex: 1; min-width: 0; }
+.ce-np-label { display: block; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: #8b5bff; }
+.ce-np-title { display: block; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ce-np-artist { display: block; font-size: 11px; color: #9aa3b6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ce-skip {
+  background: rgba(30,24,50,0.9);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #cdd3e0;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+/* Dance picker */
+.ce-dance-section { padding: 10px 14px; }
+.ce-dance-label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #9aa3b6; margin-bottom: 8px; }
+.ce-dance-picks { display: flex; flex-wrap: wrap; gap: 8px; }
+.ce-dance-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  background: rgba(20, 24, 36, 0.7);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  padding: 10px 14px;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.ce-dance-btn.active {
+  border-color: #ff3b8b;
+  background: rgba(255, 59, 139, 0.18);
+  box-shadow: 0 0 12px rgba(255, 59, 139, 0.3);
+}
+.ce-dance-name { font-size: 10px; font-weight: 600; color: #aab2c5; }
+.ce-dance-btn.active .ce-dance-name { color: #ff3b8b; }
+
+/* "Feeling It" meter */
+.ce-feeling-it {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #9aa3b6;
+}
+.ce-feeling-bar {
+  flex: 1;
+  height: 8px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.ce-feeling-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.4s;
+}
+.ce-feeling-aura { font-size: 18px; animation: ce-fx-pulse 0.8s ease-in-out infinite; }
+
+/* NPC crowd */
+.ce-npc-crowd {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 14px 4px;
+}
+@keyframes npc-dance {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%       { transform: translateY(-4px) scale(1.1); }
+}
+.ce-npc { animation: npc-dance ease-in-out infinite; }
+
+.ce-club-license-note {
+  font-size: 10px;
+  color: #6a7080;
+  text-align: center;
+  padding: 6px 14px 0;
+  line-height: 1.4;
+}
+
+/* ── Dance picker card ──────────────────────────────────────────────────── */
+.ce-dance-card-veil {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.45);
+  z-index: 120;
+}
+.ce-dance-card {
+  background: #0e0b1e;
+  border: 1px solid #6600ff;
+  border-radius: 16px;
+  padding: 20px 24px 16px;
+  min-width: 280px;
+  position: relative;
+}
+.ce-dance-card h3 {
+  margin: 0 0 14px;
+  color: #d08aff;
+  font-size: 1.1rem;
+  text-align: center;
+  letter-spacing: 0.06em;
+}
+.ce-dance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.ce-dance-btn {
+  display: flex; flex-direction: column; align-items: center;
+  background: #1a0d33;
+  border: 1px solid #440088;
+  border-radius: 10px;
+  padding: 10px 6px;
+  color: #cca8ff;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  gap: 4px;
+}
+.ce-dance-btn span:first-child { font-size: 1.4rem; }
+.ce-dance-btn:hover { background: #280d50; border-color: #aa00ff; }
+.ce-dance-btn.active { background: #3d0080; border-color: #cc00ff; color: #fff; }
+.ce-dance-btn.stop { border-color: #660033; color: #ff6699; }
+.ce-dance-close {
+  position: absolute; top: 10px; right: 12px;
+  background: none; border: none; color: #886699; font-size: 1rem; cursor: pointer;
+}
+
+/* ── Now Playing strip ──────────────────────────────────────────────────── */
+.ce-now-playing-strip {
+  position: absolute; bottom: 56px; left: 50%; transform: translateX(-50%);
+  background: rgba(10, 4, 26, 0.85);
+  border: 1px solid #440088;
+  border-radius: 20px;
+  padding: 6px 14px;
+  display: flex; align-items: center; gap: 8px;
+  color: #cca8ff; font-size: 0.78rem;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+  z-index: 50;
+}
+.ce-np-icon { font-size: 0.9rem; }
+.ce-now-playing-strip button {
+  background: none; border: none; color: #aa66ff; font-size: 1rem; cursor: pointer;
+}
+
+/* ── Paper-towel toss minigame (aim + power) ───────────────────────────────── */
+.ce-toss {
+  position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 12px 18px; min-width: 260px; font: inherit; cursor: pointer;
+  background: rgba(10, 12, 20, 0.82); border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px; color: #fff;
+}
+.ce-toss-title { font-size: 0.9rem; font-weight: 600; }
+.ce-toss-bar {
+  position: relative; width: 240px; height: 16px;
+  background: rgba(255, 255, 255, 0.10); border-radius: 8px; overflow: hidden;
+}
+.ce-toss-zone { position: absolute; top: 0; bottom: 0; background: rgba(67, 224, 136, 0.55); }
+.ce-toss-marker {
+  position: absolute; top: -3px; width: 4px; height: 22px; transform: translateX(-50%);
+  background: #ffd24a; border-radius: 2px; box-shadow: 0 0 6px rgba(255, 210, 74, 0.9);
+}
+.ce-toss-hint { font-size: 0.7rem; opacity: 0.8; }
+.ce-toss-result {
+  position: absolute; left: 50%; bottom: 150px; transform: translateX(-50%);
+  padding: 10px 20px; border-radius: 12px; font-size: 1.25rem; font-weight: 700;
+  color: #fff; pointer-events: none; animation: ce-toss-pop 0.3s ease;
+}
+.ce-toss-result.swish { background: rgba(43, 214, 106, 0.92); }
+.ce-toss-result.miss { background: rgba(180, 90, 90, 0.9); }
+@keyframes ce-toss-pop {
+  from { transform: translateX(-50%) scale(0.7); opacity: 0; }
+  to { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+
+/* Paper-towel toss control hint (scene draws the live aim arc in 3D). */
+.ce-toss-hintbar {
+  position: absolute; left: 50%; bottom: 92px; transform: translateX(-50%);
+  padding: 9px 16px; white-space: nowrap; font-size: 0.85rem; color: #fff;
+  background: rgba(10, 12, 20, 0.82); border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px; pointer-events: none;
+}
+.ce-toss-cancel { margin-left: 8px; opacity: 0.6; font-size: 0.75rem; }
+
+/* ── Avatar character presets + outfit chips ───────────────────────────────── */
+.ce-preset-label { font-size: 0.8rem; opacity: 0.8; margin-bottom: 6px; }
+.ce-presets {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 6px; margin-bottom: 16px; max-height: 168px; overflow-y: auto;
+}
+.ce-preset-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 8px 4px; border-radius: 10px; cursor: pointer;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff; font: inherit;
+}
+.ce-preset-btn:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.22); }
+.ce-preset-emoji { font-size: 1.3rem; line-height: 1; }
+.ce-preset-name { font-size: 0.62rem; opacity: 0.85; text-align: center; }
+.ce-outfit-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.ce-outfit-chip {
+  padding: 5px 11px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 0.78rem;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); color: #fff;
+}
+.ce-outfit-chip.active { background: #8b5bff; border-color: #8b5bff; }
+
+/* ── Graphics quality panel ─────────────────────────────────────────────── */
+.ce-graphics { width: min(420px, 92vw); }
+.ce-gfx-note { margin: -4px 0 16px; font-size: 0.8rem; line-height: 1.4; color: #9aa3b6; }
+.ce-gfx-note b { color: #cdd4e3; }
+.ce-gfx-presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+.ce-gfx-preset {
+  display: flex; flex-direction: column; gap: 4px; align-items: flex-start; text-align: left;
+  padding: 10px; border-radius: 12px; cursor: pointer; font: inherit; color: #fff;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.ce-gfx-preset:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.24); }
+.ce-gfx-preset.active { background: #8b5bff; border-color: #8b5bff; }
+.ce-gfx-preset-name { font-size: 0.92rem; font-weight: 700; }
+.ce-gfx-preset-blurb { font-size: 0.62rem; opacity: 0.82; line-height: 1.25; }
+.ce-gfx-custom { color: #ffce5a; font-weight: 700; font-size: 0.78rem; }
+.ce-gfx-toggles { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.ce-gfx-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 12px; border-radius: 12px; cursor: pointer; font: inherit; color: #fff; text-align: left;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.ce-gfx-toggle:hover { background: rgba(255, 255, 255, 0.09); }
+.ce-gfx-toggle-main { display: flex; flex-direction: column; gap: 2px; }
+.ce-gfx-toggle-name { font-size: 0.86rem; font-weight: 600; }
+.ce-gfx-toggle-hint { font-size: 0.66rem; color: #9aa3b6; }
+.ce-gfx-switch {
+  flex: none; width: 40px; height: 22px; border-radius: 999px; position: relative;
+  background: rgba(255, 255, 255, 0.16); transition: background 0.15s;
+}
+.ce-gfx-switch > span {
+  position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%;
+  background: #fff; transition: transform 0.15s;
+}
+.ce-gfx-toggle.on .ce-gfx-switch { background: #4ade80; }
+.ce-gfx-toggle.on .ce-gfx-switch > span { transform: translateX(18px); }
+.ce-gfx-reflect {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 12px; border-radius: 12px; margin-bottom: 16px;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.ce-gfx-seg { display: flex; gap: 4px; flex: none; }
+.ce-gfx-seg-btn {
+  font: inherit; font-size: 0.74rem; font-weight: 600; color: #cbd2e0; cursor: pointer;
+  padding: 5px 10px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+}
+.ce-gfx-seg-btn:hover { background: rgba(255, 255, 255, 0.1); }
+.ce-gfx-seg-btn.active { background: #4ade80; color: #06240f; border-color: transparent; }
+
+.ce-gfx-bright {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 12px; border-radius: 12px; margin-bottom: 16px;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.ce-gfx-bright-row { display: flex; align-items: center; gap: 10px; flex: none; }
+.ce-gfx-bright-val {
+  font-size: 0.74rem; font-weight: 700; color: #ffce5a; min-width: 38px; text-align: right;
+}
+.ce-gfx-slider {
+  -webkit-appearance: none; appearance: none; width: 132px; height: 6px; cursor: pointer;
+  border-radius: 999px; background: rgba(255, 255, 255, 0.16); outline: none;
+}
+.ce-gfx-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%;
+  background: #ffce5a; border: 2px solid #2a1f06; cursor: pointer;
+}
+.ce-gfx-slider::-moz-range-thumb {
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #ffce5a; border: 2px solid #2a1f06; cursor: pointer;
+}
+
+/* ── Proximity chat (log strip above the joystick + input row) ── */
+.ce-chat {
+  position: absolute;
+  left: 16px;
+  bottom: calc(var(--safe-bottom) + 136px);
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: min(52vw, 420px);
+  pointer-events: none;
+}
+.ce-chatlog { display: flex; flex-direction: column; gap: 4px; }
+.ce-chatline {
+  background: rgba(10, 12, 22, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9px;
+  padding: 4px 10px;
+  color: #ece8f6;
+  font-size: 12.5px;
+  line-height: 1.35;
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  animation: ce-chat-in 0.16s ease-out;
+}
+.ce-chatline b { color: #8fc7ff; font-weight: 700; margin-right: 4px; }
+@keyframes ce-chat-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+.ce-chatinput {
+  pointer-events: auto;
+  width: min(52vw, 360px);
+  background: rgba(14, 16, 28, 0.92);
+  border: 1px solid rgba(255, 122, 192, 0.55);
+  border-radius: 10px;
+  padding: 9px 12px;
+  color: #fff;
+  font-size: 13px;
+  outline: none;
+}
+.ce-chatinput::placeholder { color: rgba(255, 255, 255, 0.45); }
+
+/* ── Minimap (top-right, under the topbar) ── */
+.ce-minimap {
+  position: absolute;
+  top: 56px;
+  right: 14px;
+  z-index: 5;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  background: rgba(8, 10, 18, 0.9);
+  pointer-events: none;
+}
+
+/* ── Go-kart ride HUD (bottom-center while driving) ── */
+.ce-kart-hud {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--safe-bottom) + 16px);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  background: rgba(8, 10, 18, 0.85);
+  border: 1px solid rgba(43, 255, 208, 0.5);
+  border-radius: 12px;
+  padding: 10px 18px;
+  color: #d8f6ec;
+  font-size: 13px;
+  z-index: 6;
+  pointer-events: none;
+}
+.ce-kart-speed { font-size: 20px; font-weight: 800; color: #2bffd0; min-width: 84px; }
+.ce-kart-keys { color: rgba(255, 255, 255, 0.55); font-size: 11px; }
+.ce-kart-draft { font-size: 12px; font-weight: 700; color: #8fd0ff; }
+
+/* Live delta to your own best lap: up is green, down is red. Tabular figures so
+   the number doesn't jitter sideways as the digits change. */
+.ce-kart-delta-up,
+.ce-kart-delta-down {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  min-width: 58px;
+}
+.ce-kart-delta-up { color: #57f287; }
+.ce-kart-delta-down { color: #ff6b6b; }
+
+/* Sector strip — four pips, filled once that sector has a recorded best. */
+.ce-kart-sectors { display: inline-flex; gap: 4px; align-items: center; }
+.ce-kart-sector {
+  width: 14px;
+  height: 5px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.18);
+  transition: background 180ms ease;
+}
+.ce-kart-sector-set { background: rgba(143, 208, 255, 0.75); }
+.ce-kart-sector-best { background: #57f287; animation: ce-sector-flash 700ms ease-out; }
+/* Gold beats green: holding the quickest split on the grid outranks beating
+   your own. Deliberately not F1's purple, which only reads as "best" to people
+   who already watch F1 — and the legend below the strip spells it out anyway. */
+.ce-kart-sector-fastest { background: #ffd23b; box-shadow: 0 0 6px rgba(255, 210, 59, 0.6); }
+
+.ce-kart-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.55);
+}
+.ce-kart-legend .ce-kart-sector { width: 10px; height: 4px; animation: none; }
+@keyframes ce-sector-flash {
+  0% { box-shadow: 0 0 0 0 rgba(87, 242, 135, 0.85); }
+  100% { box-shadow: 0 0 0 7px rgba(87, 242, 135, 0); }
+}
+
+/* ── Background-loading corner spinner ── */
+.ce-busy {
+  position: absolute;
+  left: 14px;
+  top: 96px; /* below the Shift+P perf overlay, clear of joystick/chat */
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(8, 10, 18, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 5px 12px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 11.5px;
+  z-index: 5;
+  pointer-events: none;
+}
+.ce-busy-spin {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #2bffd0;
+  animation: ce-busy-rot 0.9s linear infinite;
+}
+@keyframes ce-busy-rot { to { transform: rotate(360deg); } }
+
+/* ── Kart race HUD (join button in the ride HUD + standings board) ── */
+.ce-race-join {
+  pointer-events: auto;
+  background: linear-gradient(135deg, #2bffd0, #2a6bff);
+  border: none;
+  border-radius: 9px;
+  color: #06121c;
+  font-weight: 800;
+  font-size: 12.5px;
+  padding: 7px 12px;
+}
+.ce-race-board {
+  position: absolute;
+  top: 88px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(8, 10, 18, 0.85);
+  border: 1px solid rgba(43, 255, 208, 0.45);
+  border-radius: 12px;
+  padding: 8px 14px;
+  z-index: 6;
+  min-width: 200px;
+  pointer-events: none;
+}
+.ce-race-count { color: #d8f6ec; font-size: 14px; font-weight: 700; text-align: center; }
+.ce-race-count b { color: #2bffd0; font-size: 18px; }
+.ce-race-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: #cfd8e6;
+  font-size: 12.5px;
+  padding: 2px 0;
+}
+.ce-race-row .ce-race-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ce-race-you { color: #2bffd0; font-weight: 700; }
+
+/* Lap-count chip beside the race start button (creator-configurable). */
+.ce-race-laps {
+  pointer-events: auto;
+  background: rgba(20, 24, 36, 0.9);
+  border: 1px solid rgba(43, 255, 208, 0.45);
+  border-radius: 9px;
+  color: #d8f6ec;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 7px 10px;
+}

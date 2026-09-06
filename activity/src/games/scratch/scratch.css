@@ -1,0 +1,90 @@
+/* Scratch Cards — tier picker + a real scratch-off foil over the grid. */
+
+.scratch { max-width: min(560px, 96vw); margin: 0 auto; text-align: center; }
+
+/* ── tier picker ── */
+.scr-tiers {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px; padding: 8px 16px 4px;
+}
+.scr-tier {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  padding: 10px 12px; color: inherit; text-align: left;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.scr-tier:hover {
+  background: var(--glass-hover-bg);
+  border-color: var(--glass-border-strong);
+  box-shadow: var(--glass-shadow-hover);
+}
+.scr-tier.active {
+  background: var(--glass-bg-2);
+  border-color: var(--glass-border-strong);
+  box-shadow: 0 0 12px rgba(88, 101, 242, 0.3);
+}
+.scr-tier-name { font-weight: 800; font-size: 15px; }
+.scr-tier small { font-size: 10.5px; color: #b5bac1; line-height: 1.3; }
+.scr-tier-bets { color: #f2c94c !important; font-variant-numeric: tabular-nums; }
+
+/* ── the card ── */
+.scr-card-wrap { display: flex; justify-content: center; padding: 14px 16px 4px; }
+.scr-card {
+  position: relative;
+  width: min(360px, 86vw);
+  padding: 16px;
+  border-radius: 16px;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.06), transparent 60%),
+    linear-gradient(160deg, #2a2410, #161109 70%);
+  border: 2px solid #5a4c1f;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5);
+}
+
+.scr-grid {
+  display: grid; gap: 8px;
+}
+.scr-cell {
+  aspect-ratio: 1;
+  display: flex; align-items: center; justify-content: center;
+  font-size: clamp(22px, 8vw, 38px);
+  background: linear-gradient(160deg, #fff8e6, #f0e3c0);
+  color: #16171f; border-radius: 10px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+.scr-grid.revealed .scr-cell.win {
+  background: radial-gradient(circle at 50% 40%, #fff2b0, #f2c94c 75%);
+  box-shadow: 0 0 14px rgba(242, 201, 76, 0.7), inset 0 0 0 2px #b8860b;
+  animation: scr-pop 0.5s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+@keyframes scr-pop { 0% { transform: scale(0.7); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .scr-grid.revealed .scr-cell.win { animation: none; } }
+
+/* the scratch-off foil overlay */
+.scr-foil {
+  position: absolute; inset: 16px; /* matches .scr-card padding */
+  width: calc(100% - 32px); height: calc(100% - 32px);
+  border-radius: 10px; cursor: grab; touch-action: none;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+.scr-foil:active { cursor: grabbing; }
+
+/* ── win breakdown ── */
+.scr-wins {
+  list-style: none; margin: 8px auto 0; padding: 0; max-width: 360px;
+}
+.scr-wins li {
+  display: grid; grid-template-columns: 1fr auto auto; gap: 10px;
+  align-items: center; padding: 6px 12px; font-size: 14px;
+  border-bottom: 1px solid var(--surface-2);
+}
+.scr-win-mult { color: #f2c94c; font-weight: 700; font-variant-numeric: tabular-nums; }
+.scr-win-pay { color: #57f287; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+.scr-again { background: linear-gradient(135deg, #f2c94c, #e0922f); color: #3a2400; font-weight: 800; }
+.scr-again:hover:not(:disabled) { filter: brightness(1.08); }

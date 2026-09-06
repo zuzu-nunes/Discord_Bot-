@@ -1,0 +1,797 @@
+{
+    "_meta": {
+        "last_updated": "2026-04-06",
+        "patch": "Overwatch Season 1: Conquest (Reign of Talon)",
+        "source": "counterpickgg.com + community consensus",
+        "notes": "Copy to data/ow_counters.json to use. Hard counters = strong advantage (8-10/10 on counterpickgg), soft = moderate (7/10). Game rebranded from OW2 to OW in Feb 2026, season counter reset to 1."
+    },
+    "ana": {
+        "role": "support",
+        "countered_by": {
+            "hard": [
+                {"hero": "winston", "reason": "Dives backline; Tesla auto-aims; bubble blocks Sleep Dart (9/10)"},
+                {"hero": "zarya", "reason": "Beam ignores Sleep; bubbles cleanse Nade for teammates (9/10)"},
+                {"hero": "dva", "reason": "Defense Matrix eats Biotic Nade and Sleep Dart (8/10)"},
+                {"hero": "sigma", "reason": "Grasp absorbs Nade; Accretion interrupts at range (8/10)"},
+                {"hero": "genji", "reason": "Deflect blocks Sleep Dart and Nade; high mobility closes distance (8/10)"},
+                {"hero": "tracer", "reason": "Hard to hit with Blink; can dodge Sleep Dart on reaction (8/10)"}
+            ],
+            "soft": [
+                {"hero": "hanzo", "reason": "Can one-shot from range; Storm Arrow bursts through backline"},
+                {"hero": "sombra", "reason": "Hack disables all abilities; backline assassinate"},
+                {"hero": "widowmaker", "reason": "One-shot at range; Ana can't contest long sightlines safely"},
+                {"hero": "venture", "reason": "High mobility diver; hard to hit with Sleep Dart"}
+            ]
+        },
+        "counters": {
+            "hard": [
+                {"hero": "roadhog", "reason": "Anti-nade shuts down all self-healing; Sleep cancels Whole Hog (1/10)"}
+            ],
+            "soft": [
+                {"hero": "mauga", "reason": "Anti-nade guts lifesteal and Cardiac Overdrive healing"},
+                {"hero": "hazard", "reason": "Nade denies sustain; Sleep interrupts abilities"},
+                {"hero": "mercy", "reason": "Anti-nade shuts down healing output; easy Sleep target in GA"},
+                {"hero": "doomfist", "reason": "Sleep Dart interrupts Meteor Strike and Punch combos"},
+                {"hero": "ramattra", "reason": "Anti-nade punishes grouped Nemesis form; Sleep interrupts"}
+            ]
+        },
+        "synergies": [
+            {"hero": "reinhardt", "reason": "Nano Rein is devastating; Nade heals through brawl"},
+            {"hero": "genji", "reason": "Nano Blade is one of the strongest ult combos in the game"},
+            {"hero": "ramattra", "reason": "Nano Nemesis form is nearly unkillable"}
+        ]
+    },
+    "genji": {
+        "role": "damage",
+        "countered_by": {
+            "hard": [
+                {"hero": "mei", "reason": "Slow and freeze shut down mobility; Ice Wall blocks Dragonblade (9/10)"},
+                {"hero": "symmetra", "reason": "Turrets slow and auto-track through Deflect; beam ignores it (9/10)"},
+                {"hero": "moira", "reason": "Biotic Grasp auto-tracks through Deflect; Fade escapes Blade (9/10)"},
+                {"hero": "winston", "reason": "Tesla auto-aims through Deflect; can chase dashes (8/10)"},
+                {"hero": "zarya", "reason": "Beam ignores Deflect; high-charge Zarya melts Genji (8/10)"},
+                {"hero": "pharah", "reason": "Aerial pressure; rockets splash around Deflect (8/10)"}
+            ],
+            "soft": [
+                {"hero": "torbjorn", "reason": "Turret auto-tracks; Overload survives Blade combos"},
+                {"hero": "brigitte", "reason": "Shield Bash + Whip Shot peels; armor reduces dash burst"},
+                {"hero": "lucio", "reason": "Speed boost helps team disengage; boop disrupts Blade"}
+            ]
+        },
+        "counters": {
+            "hard": [
+                {"hero": "widowmaker", "reason": "Deflect returns shots; mobility closes distance instantly (1/10)"},
+                {"hero": "ana", "reason": "Deflect blocks all abilities; dash resets enable picks (2/10)"},
+                {"hero": "hanzo", "reason": "Deflect returns Storm Arrow; mobile enough to dodge (2/10)"},
+                {"hero": "ashe", "reason": "Mobility closes distance; Deflect returns dynamite (2/10)"}
+            ],
+            "soft": [
+                {"hero": "sigma", "reason": "Can close distance past barrier; Deflect returns Hyperspheres"},
+                {"hero": "bastion", "reason": "Deflect returns massive turret damage back at Bastion"},
+                {"hero": "soldier-76", "reason": "Deflect punishes at mid-range; dash dodges Helix"},
+                {"hero": "zenyatta", "reason": "No escape; easy Dragonblade target; Deflect returns orbs"},
+                {"hero": "lifeweaver", "reason": "No self-defense; easy dive target for dash resets"}
+            ]
+        },
+        "synergies": [
+            {"hero": "ana", "reason": "Nano Blade is the gold standard combo ult"},
+            {"hero": "mercy", "reason": "Damage boost + Dragonblade is lethal; Rez enables aggressive plays"},
+            {"hero": "zarya", "reason": "Graviton + Dragonblade wipes teams"}
+        ]
+    },
+    "tracer": {
+        "role": "damage",
+        "countered_by": {
+            "hard": [
+                {"hero": "brigitte", "reason": "Shield Bash stuns through Blink; Inspire out-sustains poke"},
+                {"hero": "torbjorn", "reason": "Turret auto-tracks through Blinks; Overload survives Pulse Bomb"}
+            ],
+            "soft": [
+                {"hero": "sombra", "reason": "Hack removes Blink/Recall; EMP is devastating"},
+                {"hero": "cassidy", "reason": "Magnetic Grenade is hard to dodge even with Blinks"},
+                {"hero": "roadhog", "reason": "Hook + shot is instant kill; too much HP to solo"}
+            ]
+        },
+        "counters": {
+            "hard": [
+                {"hero": "zenyatta", "reason": "No escape abilities; Pulse Bomb is guaranteed kill"},
+                {"hero": "ana", "reason": "Can dodge Sleep Dart with Blinks; harasses backline freely"}
+            ],
+            "soft": [
+                {"hero": "widowmaker", "reason": "Forces Widow to reposition constantly; hard to snipe"},
+                {"hero": "hanzo", "reason": "Close-range pressure; Blinks dodge Storm Arrow"}
+            ]
+        },
+        "synergies": [
+            {"hero": "winston", "reason": "Dive duo; both pressure backline simultaneously"},
+            {"hero": "dva", "reason": "Dive enabler; DM protects during engages"},
+            {"hero": "zenyatta", "reason": "Discord Orb + Tracer damage = instant kills"}
+        ]
+    },
+    "reinhardt": {
+        "role": "tank",
+        "countered_by": {
+            "hard": [
+                {"hero": "bastion", "reason": "Shreds barrier in seconds; forces Rein to play corners"},
+                {"hero": "pharah", "reason": "Can't reach her; rockets splash behind shield"}
+            ],
+            "soft": [
+                {"hero": "reaper", "reason": "Close-range shreds Rein's HP through shield; lifesteal sustains"},
+                {"hero": "junkrat", "reason": "Spam damage breaks barrier fast; mines displace"},
+                {"hero": "mei", "reason": "Wall splits Rein from team; freeze goes through shield"}
+            ]
+        },
+        "counters": {
+            "hard": [
+                {"hero": "sigma", "reason": "Pin catches Sigma easily; shield pressure wins the barrier war up close"}
+            ],
+            "soft": [
+                {"hero": "genji", "reason": "Shield blocks shurikens; swing cleave hits through Deflect"},
+                {"hero": "reaper", "reason": "Charge and swing can contest at close range"},
+                {"hero": "soldier-76", "reason": "Barrier blocks Helix and primary fire; forces repositioning"}
+            ]
+        },
+        "synergies": [
+            {"hero": "ana", "reason": "Nano Rein is a win condition; Nade enables aggressive pushes"},
+            {"hero": "lucio", "reason": "Speed Boost closes distance for Rein to swing; Sound Barrier combos well"},
+            {"hero": "zarya", "reason": "Bubble enables aggression; Grav + Earthshatter combo"}
+        ]
+    },
+    "winston": {
+        "role": "tank",
+        "countered_by": {
+            "hard": [
+                {"hero": "bastion", "reason": "Turret melts Winston before dive completes (9/10)"},
+                {"hero": "torbjorn", "reason": "Turret + Overload shreds Winston; can't dive safely (9/10)"},
+                {"hero": "junker-queen", "reason": "Anti-heal shout + close-range damage wins the brawl (8/10)"},
+                {"hero": "mauga", "reason": "Sustained close-range DPS + lifesteal out-duels Winston (8/10)"},
+                {"hero": "reaper", "reason": "Close-range shotguns shred Winston; lifesteal sustains (8/10)"}
+            ],
+            "soft": [
+                {"hero": "orisa", "reason": "Javelin + Fortify contests dive; too tanky to burst"},
+                {"hero": "ramattra", "reason": "Nemesis form out-trades Tesla Cannon"},
+                {"hero": "roadhog", "reason": "Hook cancels jump; too much HP to solo"},
+                {"hero": "cassidy", "reason": "Magnetic Grenade + headshots burst Winston down fast"},
+                {"hero": "pharah", "reason": "Rockets splash from out of Tesla range"},
+                {"hero": "brigitte", "reason": "Shield Bash + Whip Shot peels; armor sustains team"}
+            ]
+        },
+        "counters": {
+            "hard": [
+                {"hero": "zarya", "reason": "Tesla bypasses bubble; dive pressure forces bad bubble usage (1/10)"},
+                {"hero": "ashe", "reason": "Dive closes distance; Tesla auto-aims; bubble blocks shots (1/10)"},
+                {"hero": "widowmaker", "reason": "Dive shuts down sniper; Tesla doesn't miss (1/10)"},
+                {"hero": "ana", "reason": "Dive disrupts aim; bubble blocks Sleep and Nade (1/10)"}
+            ],
+            "soft": [
+                {"hero": "sigma", "reason": "Dive pressure overwhelms; Tesla bypasses Kinetic Grasp"},
+                {"hero": "genji", "reason": "Tesla auto-aims through Deflect; jump matches mobility"},
+                {"hero": "hanzo", "reason": "Bubble + Tesla forces close range where Hanzo struggles"},
+                {"hero": "soldier-76", "reason": "Dive closes distance; Tesla auto-aims vs sprint"},
+                {"hero": "zenyatta", "reason": "Easy dive target; no escape from Tesla Cannon"},
+                {"hero": "lifeweaver", "reason": "Easy dive target; no self-defense vs Tesla"},
+                {"hero": "juno", "reason": "Dive disrupts positioning; Tesla tracks through mobility"}
+            ]
+        },
+        "synergies": [
+            {"hero": "dva", "reason": "Classic dive pair; both pressure backline simultaneously"},
+            {"hero": "tracer", "reason": "Dive coordination overwhelms supports"},
+            {"hero": "kiriko", "reason": "Teleport follows dive; cleanse removes CC"}
+        ]
+    },
+    "dva": {
+        "role": "tank",
+        "countered_by": {
+            "hard": [
+                {"hero": "zarya", "reason": "Beam ignores Defense Matrix; punishes DVa for peeking (8/10)"}
+            ],
+            "soft": [
+                {"hero": "junker-queen", "reason": "Anti-heal + close-range pressure out-brawls mech"},
+                {"hero": "roadhog", "reason": "Hook + shotgun burst chunks mech; too tanky to dive"},
+                {"hero": "mei", "reason": "Freeze ignores DM; wall splits DVa from team"},
+                {"hero": "symmetra", "reason": "Beam ignores DM; turrets drain mech HP fast"},
+                {"hero": "brigitte", "reason": "Shield Bash + mace ignores DM; peels teammates"},
+                {"hero": "mizuki", "reason": "Abilities bypass DM; pressure from unusual angles"}
+            ]
+        },
+        "counters": {
+            "hard": [
+                {"hero": "widowmaker", "reason": "Fly to contest; DM blocks shots; dive forces reposition (1/10)"}
+            ],
+            "soft": [
+                {"hero": "ashe", "reason": "DM eats dynamite and shots; boosters close distance"},
+                {"hero": "hanzo", "reason": "DM eats Storm Arrow and Dragons; dive pressure"},
+                {"hero": "junkrat", "reason": "DM eats all projectiles; fly past spam"},
+                {"hero": "pharah", "reason": "Fly to contest; DM eats rockets; boosters close distance"},
+                {"hero": "soldier-76", "reason": "DM eats Helix and primary fire; boosters close distance"},
+                {"hero": "ana", "reason": "DM eats Nade and Sleep Dart; dive disrupts backline"},
+                {"hero": "zenyatta", "reason": "DM blocks orbs; dive pressure; boosters close distance"}
+            ]
+        },
+        "synergies": [
+            {"hero": "winston", "reason": "Dive pair; DM protects Winston during engages"},
+            {"hero": "tracer", "reason": "DM enables aggressive flanks; joint dive pressure"},
+            {"hero": "ana", "reason": "DM protects Ana; Nano mech is strong"}
+        ]
+    },
+    "mercy": {
+        "role": "support",
+        "countered_by": {
+            "hard": [
+                {"hero": "sombra", "reason": "Hack prevents Guardian Angel; easy kill without escape"},
+                {"hero": "widowmaker", "reason": "One-shot during Valkyrie or predictable GA paths"}
+            ],
+            "soft": [
+                {"hero": "tracer", "reason": "Can chase and kill through GA; Pulse Bomb guarantees kill"},
+                {"hero": "dva", "reason": "Fly to chase Mercy; boosters match Guardian Angel"},
+                {"hero": "echo", "reason": "Aerial mobility matches Mercy; Sticky Bombs burst her down"}
+            ]
+        },
+        "counters": {
+            "hard": [],
+            "soft": [
+                {"hero": "pharah", "reason": "Pocket Pharah creates oppressive aerial combo"},
+                {"hero": "ashe", "reason": "Damage boost + Dynamite is devastating; Rez enables aggressive positioning"}
+            ]
+        },
+        "synergies": [
+            {"hero": "pharah", "reason": "Pharmacy is one of the most iconic duos; constant aerial pressure"},
+            {"hero": "ashe", "reason": "Damage-boosted Dynamite and one-shot potential"},
+            {"hero": "genji", "reason": "Damage boost + Dragonblade; Rez enables aggression"}
+        ]
+    },
+    "roadhog": {
+        "role": "tank",
+        "countered_by": {
+            "hard": [
+                {"hero": "ana", "reason": "Anti-nade completely shuts down Take a Breather and all healing"},
+                {"hero": "reaper", "reason": "Shotgun shreds Hog at close range; lifesteal sustains through hooks"}
+            ],
+            "soft": [
+                {"hero": "dva", "reason": "DM eats hooks and shots; can peel teammates from hooks"},
+                {"hero": "echo", "reason": "Aerial pressure; Sticky Bombs exploit Hog's large hitbox"},
+                {"hero": "junkrat", "reason": "Spam damage feeds Hog ult but also melts HP; mines create distance"}
+            ]
+        },
+        "counters": {
+            "hard": [
+                {"hero": "tracer", "reason": "Hook + shot is instant kill; large spread catches Blinks"},
+                {"hero": "zenyatta", "reason": "Hook + shot is guaranteed kill; no escape"}
+            ],
+            "soft": [
+                {"hero": "genji", "reason": "Hook catches Genji out of Deflect; right-click burst"},
+                {"hero": "lucio", "reason": "Hook catches in Sound Barrier; large hitbox easy to hit"},
+                {"hero": "widowmaker", "reason": "Hook at medium range is lethal"}
+            ]
+        },
+        "synergies": [
+            {"hero": "ana", "reason": "Nade + hook combo; Nano Hog is terrifying"},
+            {"hero": "kiriko", "reason": "Cleanse removes anti-nade; Suzu saves from burst"},
+            {"hero": "zarya", "reason": "Bubble before hook for extra damage; Grav + Whole Hog combo"}
+        ]
+    },
+    "widowmaker": {
+        "role": "damage",
+        "countered_by": {
+            "hard": [
+                {"hero": "winston", "reason": "Dive closes distance instantly; Tesla auto-aims; bubble blocks shots"},
+                {"hero": "dva", "reason": "Fly to contest; DM blocks shots; forces reposition"}
+            ],
+            "soft": [
+                {"hero": "genji", "reason": "Mobility to close distance; Deflect returns shots"},
+                {"hero": "tracer", "reason": "Blinks close distance; too fast to snipe reliably"},
+                {"hero": "sombra", "reason": "Hack removes Grapple escape; invisible approach"}
+            ]
+        },
+        "counters": {
+            "hard": [
+                {"hero": "pharah", "reason": "Hitscan demolishes Pharah at any range; one-shot potential"},
+                {"hero": "mercy", "reason": "Predictable Guardian Angel paths; can snipe during Valkyrie"}
+            ],
+            "soft": [
+                {"hero": "zenyatta", "reason": "No mobility; easy headshot target"},
+                {"hero": "ana", "reason": "Counter-sniper; can challenge at range"},
+                {"hero": "echo", "reason": "Hitscan pressure; aerial target is predictable at range"}
+            ]
+        },
+        "synergies": [
+            {"hero": "mercy", "reason": "Damage boost enables one-shot body shots on 200hp heroes"},
+            {"hero": "zarya", "reason": "Graviton groups enemies for easy headshots"},
+            {"hero": "hanzo", "reason": "Dual sniper comp creates oppressive sightline control"}
+        ]
+    },
+    "pharah": {
+        "role": "damage",
+        "countered_by": {
+            "hard": [
+                {"hero": "widowmaker", "reason": "Hitscan one-shot at any range; Pharah is a big aerial target"},
+                {"hero": "soldier-76", "reason": "Sustained hitscan damage; Helix burst; auto-aim Visor"}
+            ],
+            "soft": [
+                {"hero": "dva", "reason": "Can fly to contest; DM eats rockets; boosters close distance"},
+                {"hero": "cassidy", "reason": "Hitscan + Magnetic Grenade at mid range"},
+                {"hero": "ashe", "reason": "Hitscan + Dynamite DOT; ADS picks off Pharah"}
+            ]
+        },
+        "counters": {
+            "hard": [
+                {"hero": "reinhardt", "reason": "Can't reach Pharah; rockets splash behind and around shield"},
+                {"hero": "junkrat", "reason": "Grenades are useless vs aerial target; free damage from above"}
+            ],
+            "soft": [
+                {"hero": "mei", "reason": "Freeze is useless at range; rockets splash freely"},
+                {"hero": "reaper", "reason": "Short range only; can't contest aerial Pharah"},
+                {"hero": "symmetra", "reason": "Turrets and beam useless at range"}
+            ]
+        },
+        "synergies": [
+            {"hero": "mercy", "reason": "Pharmacy is iconic; pocket healing + damage boost from the sky"},
+            {"hero": "juno", "reason": "Speed boost and orbital ray complement aerial play"},
+            {"hero": "zarya", "reason": "Graviton + Barrage is a team wipe"}
+        ]
+    },
+    "kiriko": {
+        "role": "support",
+        "countered_by": {
+            "hard": [
+                {"hero": "sombra", "reason": "Hack prevents Swift Step teleport; assassinates without escape"}
+            ],
+            "soft": [
+                {"hero": "tracer", "reason": "Can chase and pressure before Swift Step cooldown"},
+                {"hero": "widowmaker", "reason": "Can one-shot; Kiriko's hitbox is small but predictable"},
+                {"hero": "cassidy", "reason": "Magnetic Grenade forces Suzu usage defensively"}
+            ]
+        },
+        "counters": {
+            "hard": [],
+            "soft": [
+                {"hero": "ana", "reason": "Suzu cleanses Anti-nade; Swift Step escapes dives"},
+                {"hero": "reinhardt", "reason": "Kunai headshots bypass shield; Suzu cleanses Earthshatter stun"}
+            ]
+        },
+        "synergies": [
+            {"hero": "genji", "reason": "Swift Step follows dive; cleanse during Dragonblade is clutch"},
+            {"hero": "winston", "reason": "Teleport into bubble; sustain dive with heals + cleanse"},
+            {"hero": "tracer", "reason": "Can teleport to Tracer's location for dive support"}
+        ]
+    },
+    "lucio": {
+        "role": "support",
+        "countered_by": {
+            "hard": [
+                {"hero": "sombra", "reason": "Hack removes wallride, speed, and crossfade; easy kill"}
+            ],
+            "soft": [
+                {"hero": "pharah", "reason": "Aerial spam is hard to contest; can't wallride away from rockets"},
+                {"hero": "echo", "reason": "Aerial pressure; Sticky Bombs hard to dodge even with speed"},
+                {"hero": "mei", "reason": "Freeze slows through speed boost; wall blocks Sound Barrier"}
+            ]
+        },
+        "counters": {
+            "hard": [],
+            "soft": [
+                {"hero": "reinhardt", "reason": "Speed boost closes distance for team; boop disrupts positioning"},
+                {"hero": "sigma", "reason": "Boop disrupts Sigma's positioning; speed enables team dives"}
+            ]
+        },
+        "synergies": [
+            {"hero": "reinhardt", "reason": "Speed boost is Rein's best friend; close distance to swing"},
+            {"hero": "dva", "reason": "Speed + dive creates overwhelming aggression"},
+            {"hero": "moira", "reason": "Rush comp duo; both enable fast aggressive play"}
+        ]
+    },
+    "sombra": {
+        "role": "damage",
+        "countered_by": {
+            "hard": [
+                {"hero": "torbjorn", "reason": "Turret reveals and damages through stealth; Overload survives hack"},
+                {"hero": "brigitte", "reason": "Shield Bash + Whip Shot; Repair Pack sustains through hack damage"}
+            ],
+            "soft": [
+                {"hero": "cassidy", "reason": "Magnetic Grenade forces Translocate; flashbang zone control"},
+                {"hero": "moira", "reason": "Fade cleanses hack; beam auto-tracks; orbs reveal position"},
+                {"hero": "mei", "reason": "Freeze can catch post-decloak; Cryo-Freeze cleanses hack"}
+            ]
+        },
+        "counters": {
+            "hard": [
+                {"hero": "lucio", "reason": "Hack removes wallride and all songs; easy assassination"},
+                {"hero": "mercy", "reason": "Hack prevents Guardian Angel; no escape"}
+            ],
+            "soft": [
+                {"hero": "zenyatta", "reason": "Hack removes Transcendence; vulnerable without abilities"},
+                {"hero": "ana", "reason": "Hack disables all abilities; backline assassinate"},
+                {"hero": "kiriko", "reason": "Hack prevents Swift Step; vulnerable in backline"}
+            ]
+        },
+        "synergies": [
+            {"hero": "dva", "reason": "Hack + DM enables clean kills; dive coordination"},
+            {"hero": "winston", "reason": "Hack target then Winston dives for guaranteed kill"},
+            {"hero": "genji", "reason": "EMP + Dragonblade wipes teams without cooldowns"}
+        ]
+    },
+    "zarya": {
+        "role": "tank",
+        "countered_by": {
+            "hard": [
+                {"hero": "pharah", "reason": "Aerial pressure; beam can't reach; splash still works but risky"},
+                {"hero": "echo", "reason": "Aerial hero; beam can't reach; Sticky Bombs bypass bubble timing"}
+            ],
+            "soft": [
+                {"hero": "reaper", "reason": "Close-range burst; can wait out bubbles then shred"},
+                {"hero": "junkrat", "reason": "Spam charges Zarya but also melts team; mines displace"},
+                {"hero": "bastion", "reason": "Melts bubbles and HP; too much sustained damage"}
+            ]
+        },
+        "counters": {
+            "hard": [
+                {"hero": "dva", "reason": "Beam ignores Defense Matrix; punishes DVa for peeking"},
+                {"hero": "genji", "reason": "Beam ignores Deflect; high charge melts Genji instantly"}
+            ],
+            "soft": [
+                {"hero": "tracer", "reason": "High-charge beam is devastating; bubbled teammate baits Tracer"},
+                {"hero": "winston", "reason": "Bubble denies Tesla value; beam shreds bubble and Winston"}
+            ]
+        },
+        "synergies": [
+            {"hero": "reinhardt", "reason": "Bubble + aggressive Rein is unstoppable; Grav + Shatter combo"},
+            {"hero": "hanzo", "reason": "Graviton + Dragonstrike is the classic team wipe combo"},
+            {"hero": "sigma", "reason": "Double barrier + bubbles; Grav + Flux combo"}
+        ]
+    },
+    "zenyatta": {
+        "role": "support",
+        "countered_by": {
+            "hard": [
+                {"hero": "tracer", "reason": "Blinks close distance; Pulse Bomb guarantees kill; no escape"},
+                {"hero": "genji", "reason": "Dash + shurikens burst Zen down; Deflect returns Orbs"}
+            ],
+            "soft": [
+                {"hero": "sombra", "reason": "Hack removes Transcendence; easy assassinate"},
+                {"hero": "winston", "reason": "Dive + Tesla shreds Zen; no escape abilities"},
+                {"hero": "dva", "reason": "Dive pressure; DM blocks orbs; boosters close distance"}
+            ]
+        },
+        "counters": {
+            "hard": [],
+            "soft": [
+                {"hero": "pharah", "reason": "Discord + charged Orb volley can two-shot Pharah"},
+                {"hero": "roadhog", "reason": "Discord makes Hog's massive hitbox a liability"},
+                {"hero": "dva", "reason": "Discord + orb volley chunks mech fast at mid range"}
+            ]
+        },
+        "synergies": [
+            {"hero": "tracer", "reason": "Discord + Tracer damage = instant kills on any target"},
+            {"hero": "genji", "reason": "Discord enables Dragonblade to one-dash targets"},
+            {"hero": "ana", "reason": "Zen/Ana provides massive burst healing + damage utility"}
+        ]
+    },
+    "soldier-76": {
+        "role": "damage",
+        "countered_by": {
+            "hard": [
+                {"hero": "dva", "reason": "DM eats all damage including Helix; dive pressure"},
+                {"hero": "genji", "reason": "Deflect returns Helix; mobility outpaces Soldier"}
+            ],
+            "soft": [
+                {"hero": "sombra", "reason": "Hack removes Sprint and Biotic Field; vulnerable"},
+                {"hero": "tracer", "reason": "Too mobile to track consistently; close-range pressure"},
+                {"hero": "winston", "reason": "Dive + bubble denies sightlines; Tesla auto-aims"}
+            ]
+        },
+        "counters": {
+            "hard": [
+                {"hero": "pharah", "reason": "Sustained hitscan pressure; Visor auto-locks aerial targets"}
+            ],
+            "soft": [
+                {"hero": "mercy", "reason": "Hitscan chips Mercy in air; Visor targets her"},
+                {"hero": "echo", "reason": "Hitscan + Helix burst at mid-range; Visor tracks aerial"},
+                {"hero": "bastion", "reason": "Helix + burst at range can contest; Sprint to reposition"}
+            ]
+        },
+        "synergies": [
+            {"hero": "ana", "reason": "Nano Visor is devastating; both play at range"},
+            {"hero": "baptiste", "reason": "Amp Matrix + Helix and primary fire doubles damage"},
+            {"hero": "mercy", "reason": "Damage boost makes hitscan oppressive"}
+        ]
+    },
+    "cassidy": {
+        "role": "damage",
+        "countered_by": {
+            "hard": [
+                {"hero": "dva", "reason": "DM eats all damage; dive pressure; mobility advantage"},
+                {"hero": "widowmaker", "reason": "Outranges Cassidy; one-shot before he can close distance"}
+            ],
+            "soft": [
+                {"hero": "pharah", "reason": "Aerial pressure is hard to contest with fall-off damage"},
+                {"hero": "tracer", "reason": "Blinks dodge Magnetic Grenade; pressure before cooldowns"},
+                {"hero": "genji", "reason": "Deflect returns shots; mobility outpaces Cassidy"}
+            ]
+        },
+        "counters": {
+            "hard": [
+                {"hero": "tracer", "reason": "Magnetic Grenade sticks through Blinks; Deadeye zones"},
+                {"hero": "reaper", "reason": "Grenade + headshot burst; mid-range pressure"}
+            ],
+            "soft": [
+                {"hero": "genji", "reason": "Grenade forces Deflect cooldown; punish in windows"},
+                {"hero": "sombra", "reason": "Grenade catches decloak; roll creates distance"},
+                {"hero": "mei", "reason": "Grenade + headshots before freeze completes"}
+            ]
+        },
+        "synergies": [
+            {"hero": "ana", "reason": "Nano Deadeye; Ana enables mid-range playstyle"},
+            {"hero": "mercy", "reason": "Damage boost enables one-shot headshots at mid range"},
+            {"hero": "zarya", "reason": "Graviton + Deadeye or Grenade spam"}
+        ]
+    },
+    "baptiste": {
+        "role": "support",
+        "countered_by": {
+            "hard": [
+                {"hero": "sombra", "reason": "Hack removes Immortality Field and Exo Boots; easy assassinate"}
+            ],
+            "soft": [
+                {"hero": "dva", "reason": "DM eats Lamp when thrown; dive pressure"},
+                {"hero": "tracer", "reason": "Pulse Bomb on Lamp; close-range pressure"},
+                {"hero": "sigma", "reason": "Accretion destroys Lamp; Flux ignores Immortality"}
+            ]
+        },
+        "counters": {
+            "hard": [],
+            "soft": [
+                {"hero": "pharah", "reason": "Hitscan burst can contest; Lamp protects from Barrage"},
+                {"hero": "bastion", "reason": "Amp Matrix + Bap primary fire doubles damage output"}
+            ]
+        },
+        "synergies": [
+            {"hero": "soldier-76", "reason": "Amp Matrix + Helix and primary doubles hitscan damage"},
+            {"hero": "bastion", "reason": "Amp Matrix + Bastion turret is devastating"},
+            {"hero": "sigma", "reason": "Double shield + Lamp; Flux + Amp combo"}
+        ]
+    },
+    "reaper": {
+        "role": "damage",
+        "countered_by": {
+            "hard": [
+                {"hero": "pharah", "reason": "Airborne target; shotguns can't reach; rockets splash freely"},
+                {"hero": "widowmaker", "reason": "One-shot at range where shotguns are useless"}
+            ],
+            "soft": [
+                {"hero": "ana", "reason": "Anti-nade denies lifesteal; Sleep stops Death Blossom"},
+                {"hero": "cassidy", "reason": "Magnetic Grenade + headshots at mid-range before Reaper closes"},
+                {"hero": "echo", "reason": "Aerial pressure; Sticky Bombs burst before shotguns connect"}
+            ]
+        },
+        "counters": {
+            "hard": [
+                {"hero": "winston", "reason": "Shotguns shred Winston's HP; lifesteal sustains easily"},
+                {"hero": "reinhardt", "reason": "Close-range shreds through barrier; lifesteal sustains"}
+            ],
+            "soft": [
+                {"hero": "dva", "reason": "Close-range shotguns melt mech; hard for DM to block all pellets"},
+                {"hero": "sigma", "reason": "Shotguns bypass Kinetic Grasp sometimes; close-range pressure"},
+                {"hero": "roadhog", "reason": "Shotguns + lifesteal contest Hog at point-blank"}
+            ]
+        },
+        "synergies": [
+            {"hero": "ana", "reason": "Nano Reaper + Death Blossom is devastating; Nade enables lifesteal"},
+            {"hero": "lucio", "reason": "Speed boost gets Reaper into range; Sound Barrier + Blossom"},
+            {"hero": "zarya", "reason": "Graviton + Death Blossom team wipe"}
+        ]
+    },
+    "bastion": {
+        "role": "damage",
+        "countered_by": {
+            "hard": [
+                {"hero": "genji", "reason": "Deflect returns Bastion's massive damage output back at him"},
+                {"hero": "sombra", "reason": "Hack forces out of turret mode; easy assassinate"}
+            ],
+            "soft": [
+                {"hero": "dva", "reason": "DM absorbs turret fire; dive to contest position"},
+                {"hero": "widowmaker", "reason": "One-shot from safe distance; Bastion is stationary"},
+                {"hero": "hanzo", "reason": "Storm Arrow burst at range; can contest sightlines"}
+            ]
+        },
+        "counters": {
+            "hard": [
+                {"hero": "reinhardt", "reason": "Shreds barrier in seconds; turret melts Rein's HP"},
+                {"hero": "roadhog", "reason": "Melts Hog's massive HP pool even through healing"}
+            ],
+            "soft": [
+                {"hero": "orisa", "reason": "Turret burns through Javelin Spin; sustained damage wins"},
+                {"hero": "winston", "reason": "Turret melts bubble and Winston before dive completes"}
+            ]
+        },
+        "synergies": [
+            {"hero": "baptiste", "reason": "Amp Matrix + turret is devastating; Lamp keeps Bastion alive"},
+            {"hero": "sigma", "reason": "Barrier protects turret; Flux combos with Artillery"},
+            {"hero": "mercy", "reason": "Damage-boosted turret is oppressive; Rez brings back DPS machine"}
+        ]
+    },
+    "sigma": {
+        "role": "tank",
+        "countered_by": {
+            "hard": [
+                {"hero": "reinhardt", "reason": "Pin catches Sigma; close-range pressure overwhelms"},
+                {"hero": "doomfist", "reason": "Close-range burst; Sigma can't barrier fast enough"}
+            ],
+            "soft": [
+                {"hero": "reaper", "reason": "Close-range shotguns bypass Kinetic Grasp timing"},
+                {"hero": "tracer", "reason": "Too mobile; hard to track; Pulse Bomb bypasses barrier"},
+                {"hero": "sombra", "reason": "Hack removes all abilities; Sigma is helpless without them"}
+            ]
+        },
+        "counters": {
+            "hard": [],
+            "soft": [
+                {"hero": "pharah", "reason": "Accretion knocks Pharah down; Hyperspheres splash"},
+                {"hero": "bastion", "reason": "Barrier + Grasp can absorb turret; Accretion interrupts"},
+                {"hero": "echo", "reason": "Accretion knocks Echo; Hyperspheres contest aerial"}
+            ]
+        },
+        "synergies": [
+            {"hero": "baptiste", "reason": "Amp Matrix + Sigma primary fire is strong; Lamp + Flux combo"},
+            {"hero": "zarya", "reason": "Graviton + Gravitic Flux double-displacement combo"},
+            {"hero": "hanzo", "reason": "Flux + Dragonstrike; shield supports sightlines"}
+        ]
+    },
+    "moira": {
+        "role": "support",
+        "countered_by": {
+            "hard": [],
+            "soft": [
+                {"hero": "ana", "reason": "Anti-nade shuts down Moira's healing; outranges her"},
+                {"hero": "widowmaker", "reason": "One-shot at range; Moira can't contest at distance"},
+                {"hero": "pharah", "reason": "Aerial pressure; Biotic Grasp can't reach"}
+            ]
+        },
+        "counters": {
+            "hard": [
+                {"hero": "genji", "reason": "Biotic Grasp auto-tracks through Deflect; Fade escapes Blade"}
+            ],
+            "soft": [
+                {"hero": "tracer", "reason": "Damage orb + grasp can pressure; Fade matches mobility"},
+                {"hero": "sombra", "reason": "Fade cleanses hack; orbs reveal position"}
+            ]
+        },
+        "synergies": [
+            {"hero": "lucio", "reason": "Rush comp duo; speed + healing enables aggressive brawl"},
+            {"hero": "reinhardt", "reason": "Brawl comp; Coalescence through Rein's team"},
+            {"hero": "zarya", "reason": "Brawl synergy; Coalescence through Graviton"}
+        ]
+    },
+    "orisa": {
+        "role": "tank",
+        "countered_by": {
+            "hard": [
+                {"hero": "bastion", "reason": "Turret shreds Orisa's health even through Fortify"},
+                {"hero": "reaper", "reason": "Close-range shreds; lifesteal sustains through Javelin"}
+            ],
+            "soft": [
+                {"hero": "junkrat", "reason": "Spam damage overwhelms; mines displace even in Fortify"},
+                {"hero": "ana", "reason": "Anti-nade denies Fortify healing; Sleep interrupts Terra Surge"},
+                {"hero": "sigma", "reason": "Range advantage; Accretion interrupts Terra Surge"}
+            ]
+        },
+        "counters": {
+            "hard": [],
+            "soft": [
+                {"hero": "reinhardt", "reason": "Javelin + spin disrupts charge; Fortify contests close range"},
+                {"hero": "dva", "reason": "Javelin Spin reflects DM; sustain wins extended fights"},
+                {"hero": "genji", "reason": "Fortify makes Orisa hard to burst; Javelin interrupts Blade"}
+            ]
+        },
+        "synergies": [
+            {"hero": "baptiste", "reason": "Lamp + Fortify is nearly unkillable; Amp Matrix + primary fire"},
+            {"hero": "juno", "reason": "Speed boost + heals for aggressive Orisa pushes"},
+            {"hero": "bastion", "reason": "Both hold angles; Orisa pulls enemies into turret fire"}
+        ]
+    },
+    "domina": {
+        "role": "tank",
+        "countered_by": {
+            "hard": [],
+            "soft": [
+                {"hero": "zarya", "reason": "Beam ignores Domina's abilities; high charge punishes aggression"},
+                {"hero": "reaper", "reason": "Close-range shotguns shred; lifesteal sustains through Domina's kit"}
+            ]
+        },
+        "counters": {
+            "hard": [],
+            "soft": [
+                {"hero": "widowmaker", "reason": "Closes distance and disrupts snipers effectively"},
+                {"hero": "ana", "reason": "Can pressure backline; forces defensive cooldowns"}
+            ]
+        },
+        "synergies": [
+            {"hero": "kiriko", "reason": "Cleanse + teleport supports aggressive plays"},
+            {"hero": "ana", "reason": "Nano amplifies Domina's engage potential"}
+        ]
+    },
+    "emre": {
+        "role": "damage",
+        "countered_by": {
+            "hard": [],
+            "soft": [
+                {"hero": "dva", "reason": "DM eats projectiles; boosters close distance"},
+                {"hero": "winston", "reason": "Dive pressure; Tesla auto-aims"}
+            ]
+        },
+        "counters": {
+            "hard": [],
+            "soft": [
+                {"hero": "reinhardt", "reason": "Can pressure from angles Rein's shield can't cover"},
+                {"hero": "widowmaker", "reason": "Pressure and area denial disrupts sniper sightlines"}
+            ]
+        },
+        "synergies": [
+            {"hero": "zarya", "reason": "Graviton groups enemies for Emre's area abilities"},
+            {"hero": "ana", "reason": "Nano enables aggressive damage output"}
+        ]
+    },
+    "mizuki": {
+        "role": "support",
+        "countered_by": {
+            "hard": [],
+            "soft": [
+                {"hero": "sombra", "reason": "Hack disables abilities; easy backline assassinate"},
+                {"hero": "tracer", "reason": "Close-range pressure; Blinks dodge Mizuki's kit"}
+            ]
+        },
+        "counters": {
+            "hard": [],
+            "soft": [
+                {"hero": "dva", "reason": "Abilities bypass Defense Matrix from unusual angles"},
+                {"hero": "reinhardt", "reason": "Healing and utility work well against brawl comps"}
+            ]
+        },
+        "synergies": [
+            {"hero": "reinhardt", "reason": "Strong brawl support; sustain through close-range fights"},
+            {"hero": "ramattra", "reason": "Healing supports Nemesis form aggression"}
+        ]
+    },
+    "anran": {
+        "role": "damage",
+        "countered_by": {
+            "hard": [],
+            "soft": [
+                {"hero": "dva", "reason": "DM eats projectiles; boosters chase down Anran"},
+                {"hero": "winston", "reason": "Dive pressure; Tesla auto-aims through mobility"}
+            ]
+        },
+        "counters": {
+            "hard": [],
+            "soft": [
+                {"hero": "widowmaker", "reason": "Mobility to close distance; pressure forces reposition"},
+                {"hero": "ana", "reason": "Pressure disrupts backline; mobility dodges Sleep Dart"},
+                {"hero": "kiriko", "reason": "Can pressure Kiriko before Swift Step cooldown"}
+            ]
+        },
+        "synergies": [
+            {"hero": "dva", "reason": "DM enables aggressive plays; joint dive coordination"},
+            {"hero": "mercy", "reason": "Damage boost amplifies burst; Rez enables aggression"}
+        ]
+    },
+    "jetpack-cat": {
+        "role": "support",
+        "countered_by": {
+            "hard": [],
+            "soft": [
+                {"hero": "widowmaker", "reason": "Can snipe Jetpack Cat out of the air"},
+                {"hero": "soldier-76", "reason": "Hitscan tracks aerial movement; Visor auto-locks"}
+            ]
+        },
+        "counters": {
+            "hard": [],
+            "soft": [
+                {"hero": "reinhardt", "reason": "Aerial mobility bypasses shield; pressure from above"},
+                {"hero": "sombra", "reason": "Mobility makes hack difficult to complete; peels for team"}
+            ]
+        },
+        "synergies": [
+            {"hero": "pharah", "reason": "Aerial duo creates oppressive sky pressure"},
+            {"hero": "echo", "reason": "Both operate in the air; hard for ground comps to contest"}
+        ]
+    }
+}

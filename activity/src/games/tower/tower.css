@@ -1,0 +1,286 @@
+/* The Tower — scoped styles. All selectors live under .tower-game so they
+   don't leak into the shared activity styles. */
+
+.tower-game {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 16px;
+}
+
+/* ── screen shake on bust ── */
+.tower-game.shaking {
+  animation: tw-shake 0.55s cubic-bezier(.36, .07, .19, .97) both;
+}
+@keyframes tw-shake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-8px); }
+  40%, 60% { transform: translateX(8px); }
+}
+
+/* ── red flash overlay ── */
+.tower-game .tw-flash {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(235, 69, 69, 0.45), rgba(180, 20, 20, 0.7));
+  pointer-events: none;
+  z-index: 50;
+  animation: tw-flash-fade 0.6s ease-out forwards;
+}
+@keyframes tw-flash-fade {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ── stage: ladder + side panel ── */
+.tower-game .tw-stage {
+  display: flex;
+  gap: 14px;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.tower-game .tw-ladder {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 auto;
+  max-width: 420px;
+}
+
+/* ── a single rung ── */
+.tower-game .tw-rung {
+  position: relative;
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  min-height: 38px;
+}
+
+.tower-game .tw-rung.dim {
+  opacity: 0.45;
+}
+
+.tower-game .tw-rung.lit {
+  opacity: 1;
+  background: linear-gradient(90deg, rgba(87, 242, 135, 0.16), rgba(87, 242, 135, 0.04));
+  border-color: rgba(87, 242, 135, 0.5);
+  box-shadow: 0 0 10px rgba(87, 242, 135, 0.2);
+}
+
+.tower-game .tw-rung.next {
+  border-color: rgba(88, 101, 242, 0.7);
+  box-shadow: 0 0 14px rgba(88, 101, 242, 0.35);
+  background: linear-gradient(90deg, rgba(88, 101, 242, 0.18), rgba(88, 101, 242, 0.04));
+}
+
+.tower-game .tw-rung.gold {
+  border-color: #f2c94c;
+  background: linear-gradient(90deg, rgba(242, 201, 76, 0.3), rgba(242, 201, 76, 0.08));
+  box-shadow: 0 0 22px rgba(242, 201, 76, 0.6);
+  animation: tw-gold-pulse 1.4s ease-in-out infinite;
+}
+@keyframes tw-gold-pulse {
+  0%, 100% { box-shadow: 0 0 16px rgba(242, 201, 76, 0.5); }
+  50% { box-shadow: 0 0 30px rgba(242, 201, 76, 0.85); }
+}
+
+.tower-game .tw-rung-num {
+  font-size: 0.78rem;
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+}
+.tower-game .tw-rung-mult {
+  font-weight: 700;
+  font-size: 1.0rem;
+  font-variant-numeric: tabular-nums;
+}
+.tower-game .tw-rung-odds {
+  font-size: 0.74rem;
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+  justify-self: end;
+}
+
+/* ── climber token ── */
+.tower-game .tw-climber {
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
+  z-index: 2;
+}
+.tower-game .tw-climber.base {
+  position: static;
+  transform: none;
+}
+
+.tower-game .tw-climber.hop {
+  animation: tw-hop 0.42s cubic-bezier(.34, 1.56, .64, 1);
+}
+@keyframes tw-hop {
+  0% { transform: translateY(-50%) scale(1); }
+  40% { transform: translateY(-130%) scale(1.18); }
+  100% { transform: translateY(-50%) scale(1); }
+}
+
+.tower-game .tw-climber.falling {
+  animation: tw-fall 0.85s ease-in forwards;
+}
+@keyframes tw-fall {
+  0% { transform: translateY(-50%) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(220px) rotate(540deg); opacity: 0; }
+}
+
+.tower-game .tw-climber.cashed {
+  animation: tw-cash-spin 0.7s ease-out;
+}
+@keyframes tw-cash-spin {
+  0% { transform: translateY(-50%) scale(1) rotate(0); }
+  50% { transform: translateY(-50%) scale(1.4) rotate(-15deg); }
+  100% { transform: translateY(-50%) scale(1) rotate(0); }
+}
+
+/* ── base platform ── */
+.tower-game .tw-base {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+}
+.tower-game .tw-base.active {
+  border-color: rgba(88, 101, 242, 0.6);
+  background: rgba(88, 101, 242, 0.1);
+}
+.tower-game .tw-base-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  opacity: 0.6;
+}
+
+/* ── side live panel ── */
+.tower-game .tw-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 110px;
+}
+.tower-game .tw-live {
+  text-align: center;
+  padding: 14px 10px;
+  border-radius: var(--glass-radius);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+.tower-game .tw-current-mult {
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #57f287;
+  font-variant-numeric: tabular-nums;
+}
+.tower-game .tw-cash-value {
+  margin-top: 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #f2c94c;
+  font-variant-numeric: tabular-nums;
+}
+.tower-game .tw-progress {
+  margin-top: 6px;
+  font-size: 0.78rem;
+}
+
+/* ── messages / receipt ── */
+.tower-game .tw-msg {
+  text-align: center;
+  min-height: 1.2em;
+  margin: 4px 0;
+}
+.tower-game .tw-receipt {
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+/* ── action buttons ── */
+.tower-game .tw-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.tower-game .tw-actions button {
+  flex: 1 1 auto;
+  min-width: 160px;
+  padding: 14px 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.tower-game .tw-btn-climb {
+  background: linear-gradient(135deg, #5865f2, #4752c4);
+  color: #fff;
+  border: 1px solid #6b76f5;
+}
+.tower-game .tw-btn-climb:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.tower-game .tw-btn-cash {
+  background: linear-gradient(135deg, #f2c94c, #d9a826);
+  color: #2b2200;
+  border: 1px solid #f7d873;
+}
+.tower-game .tw-btn-cash:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.tower-game .tw-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.tower-game .tw-btn-start {
+  padding: 12px 22px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 10px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #57f287, #2fb866);
+  color: #06210f;
+  border: 1px solid #74f59c;
+}
+.tower-game .tw-btn-start:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── reduced motion: disable all animation, keep state styling ── */
+@media (prefers-reduced-motion: reduce) {
+  .tower-game,
+  .tower-game * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

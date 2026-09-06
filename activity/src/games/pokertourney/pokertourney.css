@@ -1,0 +1,245 @@
+/* Scoped styles for the Poker Sit-n-Go tournament client.
+   Reuses .card-table / .seats / .pcard / .cf-actions / .topbar from
+   components/cardtable.css; everything below is .ptny-prefixed. */
+
+.ptny {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+}
+
+/* ── Lobby ───────────────────────────────────────────────────────────── */
+.ptny-lobby h1 {
+  margin-bottom: 0.5rem;
+}
+
+.ptny-rules {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto 1rem;
+  max-width: 360px;
+  text-align: left;
+  color: #b5bac1;
+  font-size: 0.9rem;
+}
+
+.ptny-rules li {
+  padding: 0.2rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.ptny-prizepool {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+  font-weight: 600;
+  color: #f2c94c;
+}
+
+.ptny-entrants {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem auto 1rem;
+  max-width: 300px;
+}
+
+.ptny-entrants li {
+  padding: 0.35rem 0.6rem;
+  border-radius: 8px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  margin-bottom: 0.35rem;
+}
+
+.ptny-entrants li.me {
+  background: rgba(88, 101, 242, 0.25);
+  font-weight: 600;
+}
+
+/* ── Tournament HUD ──────────────────────────────────────────────────── */
+.ptny-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+
+.ptny-level-badge {
+  background: linear-gradient(135deg, #5865f2, #404eed);
+  color: #fff;
+  font-weight: 700;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.ptny-countdown {
+  font-size: 0.85rem;
+}
+
+.ptny-pool {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  color: #f2c94c;
+  font-size: 0.9rem;
+}
+
+.ptny-elim-ticker {
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: #ed4245;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* ── Action bar / raise slider ───────────────────────────────────────── */
+.ptny-actionbar {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.ptny-raise-slider {
+  flex: 1 1 140px;
+  min-width: 120px;
+  accent-color: #5865f2;
+}
+
+/* ── Elimination toast ───────────────────────────────────────────────── */
+.ptny-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translateX(-50%);
+  background: var(--glass-bg-strong);
+  border: 1px solid #ed4245;
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: var(--glass-radius);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  font-weight: 600;
+  z-index: 50;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  animation: ptny-toast-in 0.25s ease-out;
+}
+
+@keyframes ptny-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* ── Game over ───────────────────────────────────────────────────────── */
+.ptny-champ-banner {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #f2c94c;
+  margin: 1rem 0;
+  text-shadow: 0 2px 8px rgba(242, 201, 76, 0.4);
+}
+
+.ptny-champ-banner.you {
+  animation: ptny-pulse 1.2s ease-in-out infinite;
+}
+
+.ptny-champ-sub {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #57f287;
+  margin-top: 0.25rem;
+}
+
+@keyframes ptny-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+.ptny-podium {
+  list-style: none;
+  padding: 0;
+  margin: 1rem auto;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.ptny-podium li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+
+.ptny-podium li.place-1 {
+  background: linear-gradient(90deg, rgba(242, 201, 76, 0.3), transparent);
+}
+.ptny-podium li.place-2 {
+  background: linear-gradient(90deg, rgba(180, 190, 200, 0.25), transparent);
+}
+.ptny-podium li.place-3 {
+  background: linear-gradient(90deg, rgba(205, 127, 50, 0.25), transparent);
+}
+
+.ptny-podium .medal {
+  font-size: 1.3rem;
+}
+
+.ptny-podium .pname {
+  font-weight: 600;
+}
+
+.ptny-settle {
+  margin: 0.75rem 0;
+  font-size: 1.1rem;
+}
+
+.ptny-settle .net-up {
+  color: #57f287;
+  font-weight: 700;
+}
+
+.ptny-settle .net-down {
+  color: #ed4245;
+  font-weight: 700;
+}
+
+/* ── Reduced motion ──────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .ptny-toast,
+  .ptny-champ-banner.you {
+    animation: none;
+  }
+}

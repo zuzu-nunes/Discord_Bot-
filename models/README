@@ -1,0 +1,1 @@
+# models/ is a host-side volume mount — whisper and kokoro model caches live here.

@@ -1,0 +1,229 @@
+/* cardtable.css — immersive casino card-table skin for the card games.
+   Owned by the card-table re-skin; do NOT put theme picker rules here.
+   --felt is the felt tint; falls back to a green derived to harmonize with
+   the app's dark themes (overridable per game via inline style). */
+
+.card-table {
+  --felt: #1f6b46;
+  --felt-deep: color-mix(in srgb, var(--felt) 62%, #04120b);
+  --felt-edge: color-mix(in srgb, var(--felt) 50%, #020a06);
+  --rail: #5a3a1e;
+
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin: 14px auto;
+  padding: 26px 22px 30px;
+  border-radius: 140px / 96px;
+  box-sizing: border-box;
+
+  /* Wood-grain rail border (layered gradients, no images). */
+  background:
+    repeating-linear-gradient(
+      92deg,
+      rgba(0, 0, 0, 0.16) 0px,
+      rgba(0, 0, 0, 0) 3px,
+      rgba(255, 255, 255, 0.05) 6px,
+      rgba(0, 0, 0, 0) 9px
+    ),
+    linear-gradient(160deg, #7a4f29, var(--rail) 45%, #3a2412);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 2px rgba(0, 0, 0, 0.35);
+}
+
+/* The felt playing surface sits inside the rail. */
+.card-table__felt {
+  position: relative;
+  border-radius: 118px / 80px;
+  padding: 30px 18px 22px;
+  background:
+    radial-gradient(120% 88% at 50% 8%, color-mix(in srgb, var(--felt) 88%, #fff 6%), transparent 60%),
+    radial-gradient(135% 110% at 50% 40%, var(--felt), var(--felt-deep) 78%, var(--felt-edge) 100%);
+  box-shadow:
+    inset 0 0 60px rgba(0, 0, 0, 0.55),       /* vignette */
+    inset 0 2px 4px rgba(255, 255, 255, 0.08),
+    0 0 0 3px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-height: 120px;
+}
+
+/* Dealer arc + lettering at the top of the felt. */
+.card-table__dealer-arc {
+  align-self: stretch;
+  text-align: center;
+  margin-bottom: 2px;
+}
+.card-table__dealer-arc::before {
+  content: "";
+  display: block;
+  height: 26px;
+  margin: 0 8% -14px;
+  border-radius: 50%;
+  border-top: 2px dashed rgba(255, 255, 255, 0.28);
+}
+.card-table__dealer-arc span {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: rgba(255, 255, 255, 0.55);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* Generic label for non-dealer felts (e.g. VIDEO POKER machine). */
+.card-table__label {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  color: rgba(255, 255, 255, 0.6);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  margin-bottom: 4px;
+}
+
+/* Felt rows: re-skin the dealer/community/player card areas. */
+.card-table__row {
+  width: 100%;
+}
+.card-table__row .lbl {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 4px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+.card-table__row .row-cards {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+  min-height: 60px;
+}
+
+/* Betting circle near the player area; the ChipStack/bet renders inside it. */
+.card-table__bet-circle {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 96px;
+  min-height: 96px;
+  padding: 10px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 255, 255, 0.4);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.4);
+  margin-top: 4px;
+}
+.card-table__bet-circle .bet-amount {
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+.card-table__bet-circle .bet-label {
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* The result line, themed to read on felt. */
+.card-table__result {
+  font-weight: 800;
+  min-height: 22px;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+  margin: 2px 0;
+}
+
+/* ---- ChipStack ---- */
+.chip-stack {
+  display: inline-flex;
+  flex-direction: column-reverse;
+  align-items: center;
+}
+/* Horizontal variant for compact HUD bars (e.g. the Risk pot) — chips overlap
+   left-to-right so the stack fits a single row instead of growing tall. */
+.chip-stack--row {
+  flex-direction: row;
+  align-items: flex-end;
+}
+.chip-stack--row .chip { margin-top: 0; margin-left: -26px; }
+.chip-stack--row .chip:first-child { margin-left: 0; }
+.chip-stack .chip {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  margin-top: -26px; /* overlap into a stack */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  /* Edge-dash ring via repeating-conic-gradient + solid center via radial. */
+  background:
+    radial-gradient(circle at 50% 50%, var(--chip-face) 0 56%, transparent 57%),
+    repeating-conic-gradient(
+      var(--chip-edge) 0deg 18deg,
+      #ffffff 18deg 36deg
+    );
+}
+.chip-stack .chip:first-child {
+  margin-top: 0;
+  transition: transform 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+/* subtle "drop" when a fresh stack mounts */
+@keyframes chip-drop {
+  from { transform: translateY(-10px); opacity: 0.4; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+.chip-stack .chip:first-child { animation: chip-drop 0.22s ease-out backwards; }
+@media (prefers-reduced-motion: reduce) {
+  .chip-stack .chip:first-child { animation: none; }
+}
+
+/* Responsive: shrink the felt + cards for narrow Discord panels (~400px). */
+@media (max-width: 480px) {
+  .card-table {
+    max-width: 100%;
+    padding: 16px 10px 20px;
+    border-radius: 90px / 70px;
+  }
+  .card-table__felt {
+    padding: 22px 8px 16px;
+    border-radius: 74px / 58px;
+  }
+  .card-table__row .row-cards .pcard,
+  .card-table__row .row-cards .vp-card {
+    min-width: 32px;
+    height: 46px;
+    font-size: 15px;
+  }
+  .card-table__bet-circle {
+    min-width: 78px;
+    min-height: 78px;
+  }
+  .chip-stack .chip { width: 28px; height: 28px; margin-top: -21px; }
+}
+
+/* Scale up on expanded windows — bigger felt, bigger cards. */
+@media (min-width: 980px) and (min-height: 720px) {
+  .card-table {
+    max-width: 780px;
+    padding: 32px 30px 38px;
+    border-radius: 170px / 116px;
+  }
+  .card-table__row .row-cards .pcard,
+  .card-table__row .row-cards .vp-card {
+    min-width: 52px;
+    height: 74px;
+    font-size: 23px;
+  }
+  .card-table__bet-circle {
+    min-width: 110px;
+    min-height: 110px;
+  }
+  .chip-stack .chip { width: 40px; height: 40px; margin-top: -29px; }
+}

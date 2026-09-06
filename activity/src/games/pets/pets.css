@@ -1,0 +1,268 @@
+/* Pets battle scene — immersive, Pokemon-style arena.
+ * All pet-battle styling lives here (imported from PetBattle.tsx).
+ * Uses the app's CSS variables (var(--surface), var(--border), ...) so it
+ * follows whatever theme is active. Does NOT touch the shared styles.css. */
+
+/* ── Arena ──────────────────────────────────────────────────────────────── */
+.pb-arena {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 420px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(circle at 75% 22%, rgba(88, 101, 242, 0.18), transparent 45%),
+    radial-gradient(circle at 25% 80%, rgba(235, 69, 158, 0.12), transparent 45%),
+    linear-gradient(180deg, var(--surface-3) 0%, var(--surface) 55%, var(--surface-2) 100%);
+  user-select: none;
+}
+
+/* faint horizon line */
+.pb-arena::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 52%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  opacity: 0.5;
+}
+
+/* ── Combatant slots ────────────────────────────────────────────────────── */
+.pb-slot {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 40%;
+  z-index: 2;
+}
+.pb-slot.foe  { top: 6%;  right: 4%; }
+.pb-slot.mine { bottom: 8%; left: 4%; }
+
+/* platform disc the pet stands on */
+.pb-platform {
+  position: absolute;
+  width: 56%;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.45), transparent 70%);
+  z-index: 1;
+}
+.pb-slot.foe  .pb-platform { top: 30%; }
+.pb-slot.mine .pb-platform { bottom: 8%; }
+
+.pb-sprite {
+  font-size: 72px;
+  line-height: 1;
+  position: relative;
+  transition: transform 220ms ease, filter 120ms ease, opacity 600ms ease;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.5));
+  will-change: transform, filter;
+}
+.pb-slot.mine .pb-sprite { transform: scaleX(-1); } /* face the foe */
+
+/* idle bob */
+.pb-sprite.idle { animation: pb-bob 2.4s ease-in-out infinite; }
+.pb-slot.mine .pb-sprite.idle { animation: pb-bob-flip 2.4s ease-in-out infinite; }
+
+/* lunge toward the target while attacking */
+.pb-sprite.lunge-foe  { transform: translate(-26px, 30px) scale(1.06); }
+.pb-sprite.lunge-mine { transform: scaleX(-1) translate(-26px, -30px) scale(1.06); }
+
+/* getting hit: shake + red flash */
+.pb-sprite.hit { animation: pb-shake 360ms ease; filter: drop-shadow(0 0 10px #ff5555) brightness(1.8) saturate(1.4); }
+
+/* defeat: fade + topple */
+.pb-sprite.faint { opacity: 0; transform: translateY(24px) rotate(28deg) scale(0.85); }
+.pb-slot.mine .pb-sprite.faint { transform: scaleX(-1) translateY(24px) rotate(28deg) scale(0.85); }
+
+/* victory bounce */
+.pb-sprite.cheer { animation: pb-cheer 700ms ease infinite; }
+.pb-slot.mine .pb-sprite.cheer { animation: pb-cheer-flip 700ms ease infinite; }
+
+/* shiny shimmer overlay */
+.pb-shiny {
+  position: absolute;
+  top: -6px; right: -6px;
+  font-size: 24px;
+  animation: pb-sparkle 1.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ── HP plate ───────────────────────────────────────────────────────────── */
+.pb-plate {
+  width: 100%;
+  max-width: 220px;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: 7px 10px;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  z-index: 3;
+}
+.pb-slot.foe  .pb-plate { margin-bottom: 6px; }
+.pb-slot.mine .pb-plate { order: -1; margin-bottom: 6px; }
+
+.pb-plate-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.pb-plate-lvl { font-size: 11px; font-weight: 600; opacity: 0.7; }
+
+.pb-hpbar {
+  margin-top: 5px;
+  height: 9px;
+  border-radius: 5px;
+  background: var(--surface-3);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.pb-hpfill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 650ms cubic-bezier(0.4, 0, 0.2, 1), background 400ms ease;
+}
+.pb-hp-num { font-size: 10px; opacity: 0.65; margin-top: 2px; text-align: right; }
+
+/* ── Floating damage number ─────────────────────────────────────────────── */
+.pb-dmg {
+  position: absolute;
+  top: 28%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 800;
+  font-size: 22px;
+  color: #ff6b6b;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+  animation: pb-dmgpop 900ms ease forwards;
+  pointer-events: none;
+  z-index: 4;
+  white-space: nowrap;
+}
+.pb-dmg.super { color: #ffd23f; font-size: 26px; }
+.pb-dmg.weak  { color: #9aa3b2; font-size: 18px; }
+
+/* ── Crowd hype meter (the twist) ───────────────────────────────────────── */
+.pb-hype {
+  position: absolute;
+  top: 8px; left: 50%;
+  transform: translateX(-50%);
+  width: 56%;
+  z-index: 3;
+  text-align: center;
+}
+.pb-hype-label {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  opacity: 0.75;
+  margin-bottom: 3px;
+}
+.pb-hype-track {
+  height: 7px;
+  border-radius: 5px;
+  background: var(--surface-3);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.pb-hype-fill {
+  height: 100%;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #ffd23f, #eb459e, #ff5555);
+  background-size: 200% 100%;
+  transition: width 500ms ease;
+  animation: pb-hype-shift 1.2s linear infinite;
+}
+.pb-hype.maxed .pb-hype-label { color: #ffd23f; opacity: 1; animation: pb-pulse 0.5s ease infinite; }
+
+/* slow-mo dramatic flash on the final blow */
+.pb-arena.finalblow { animation: pb-slowmo 700ms ease; }
+.pb-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.85), transparent 60%);
+  z-index: 5;
+  pointer-events: none;
+  animation: pb-flashfade 700ms ease forwards;
+}
+
+/* ── Pokemon-style text box ─────────────────────────────────────────────── */
+.pb-textbox {
+  margin-top: 12px;
+  min-height: 58px;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 15px;
+  line-height: 1.4;
+  box-shadow: inset 0 0 0 2px var(--surface-3);
+  display: flex;
+  align-items: center;
+}
+.pb-textbox .pb-caret {
+  display: inline-block;
+  width: 8px;
+  animation: pb-blink 0.8s step-end infinite;
+}
+
+/* ── Controls ───────────────────────────────────────────────────────────── */
+.pb-controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.pb-skip {
+  position: absolute;
+  bottom: 8px; right: 10px;
+  z-index: 4;
+  background: var(--glass-bg-2);
+  border: 1px solid var(--glass-border);
+  padding: 5px 12px;
+  font-size: 12px;
+  border-radius: 8px;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.pb-skip:hover { background: var(--glass-hover-bg); border-color: var(--glass-border-strong); box-shadow: var(--glass-shadow-hover); }
+
+/* ── Keyframes ──────────────────────────────────────────────────────────── */
+@keyframes pb-bob       { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes pb-bob-flip  { 0%,100% { transform: scaleX(-1) translateY(0); } 50% { transform: scaleX(-1) translateY(-6px); } }
+@keyframes pb-shake     { 0%,100% { } 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
+@keyframes pb-sparkle   { 0%,100% { opacity: 0.4; transform: scale(0.85) rotate(-8deg); } 50% { opacity: 1; transform: scale(1.15) rotate(8deg); } }
+@keyframes pb-dmgpop    { 0% { opacity: 0; transform: translate(-50%, 6px) scale(0.7); } 25% { opacity: 1; transform: translate(-50%, -8px) scale(1.15); } 100% { opacity: 0; transform: translate(-50%, -34px) scale(1); } }
+@keyframes pb-cheer     { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px) scale(1.05); } }
+@keyframes pb-cheer-flip{ 0%,100% { transform: scaleX(-1) translateY(0); } 50% { transform: scaleX(-1) translateY(-14px) scale(1.05); } }
+@keyframes pb-blink     { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes pb-pulse     { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+@keyframes pb-hype-shift{ 0% { background-position: 0% 0; } 100% { background-position: 200% 0; } }
+@keyframes pb-slowmo    { 0% { filter: brightness(2.2) saturate(0.4); } 100% { filter: none; } }
+@keyframes pb-flashfade { 0% { opacity: 1; } 100% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pb-sprite,
+  .pb-sprite.idle,
+  .pb-slot.mine .pb-sprite.idle,
+  .pb-sprite.cheer,
+  .pb-slot.mine .pb-sprite.cheer,
+  .pb-shiny,
+  .pb-hype-fill,
+  .pb-hype.maxed .pb-hype-label {
+    animation: none !important;
+  }
+  .pb-hpfill { transition: none; }
+  .pb-arena.finalblow, .pb-flash, .pb-dmg { animation: none; }
+}

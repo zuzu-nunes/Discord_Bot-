@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.env
+.idea/
+.claude/
+.git/
+data/
+log.txt
+*.tmp
+**/*.tmp
+tests/
+docs/
+CLAUDE.md
+AGENTS.md
+pytest.ini

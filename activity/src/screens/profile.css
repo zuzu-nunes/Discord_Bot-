@@ -1,0 +1,149 @@
+/* Richer Profile "player card". Base .profile/.pstats/.records/.ach-grid live
+   in styles.css; this layers the hero card + attributes + tweaks on top. */
+
+.pcard {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 8px 20px 14px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--surface-2) 55%, transparent), transparent),
+    var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+.pcard-glow {
+  position: absolute;
+  inset: -50% 40% 30% -20%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%);
+  filter: blur(26px);
+  pointer-events: none;
+}
+.pcard-avatar {
+  position: relative;
+  flex: none;
+}
+.pcard-avatar .avatar {
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.pcard-level {
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--accent);
+  color: #11140d;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 1px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+.pcard-id {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pcard-name {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pcard-title {
+  font-size: 13px;
+  color: #f2c94c;
+  font-weight: 700;
+}
+.pcard-rank {
+  font-size: 13px;
+  color: #d9cca8;
+}
+.pcard-rank b {
+  color: #ffe08a;
+  font-variant-numeric: tabular-nums;
+}
+.pcard-xp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 11px;
+}
+.pcard-xp-bar {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+.pcard-xp-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), #57f287);
+  transition: width 0.4s ease;
+}
+
+/* Headline stat tiles get an icon line. */
+.pstat-icon { display: block; font-size: 18px; line-height: 1; margin-bottom: 2px; }
+.pstat-v { font-variant-numeric: tabular-nums; }
+
+/* RPG attributes row */
+.pattrs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  padding: 4px 20px 8px;
+}
+.pattr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 10px 4px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  border-radius: 10px;
+}
+.pattr-emoji { font-size: 18px; }
+.pattr-val { font-size: 18px; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+.pattr-label { font-size: 10px; color: #b5bac1; }
+
+/* Per-game win-rate bar in the records list */
+.records li { gap: 10px; align-items: center; }
+.rec-bar {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+  max-width: 160px;
+}
+.rec-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ed6b6b, #57f287);
+}
+
+@media (max-width: 460px) {
+  .pattrs { grid-template-columns: repeat(3, 1fr); }
+  .rec-bar { display: none; }
+}

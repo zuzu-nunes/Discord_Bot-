@@ -1,0 +1,353 @@
+/* Custom Wheel — a shared spinning-wheel lobby. Scoped under .cw / .cw-* so it
+   never leaks into other games. Each .cw-theme-<name> sets the lobby accent + bg
+   (the wheel segment colors come from themes.ts). v1 ships the "classic" look;
+   v3 lets the wheelmaster switch themes (the other classes are already here). */
+
+.cw {
+  --cw-accent: #ffd24a;
+  --cw-bg-a: #11131f;
+  --cw-bg-b: #0a0b12;
+  --cw-chip: rgba(255, 255, 255, 0.07);
+  /* Fill the viewport: the screen renders straight into <body>, which only has
+     min-height (not a definite height), so a 100% child would collapse to its
+     content and the gradient would stop short. 100vh keeps the bg full-height. */
+  min-height: 100vh;
+  color: var(--text, #e7e9f0);
+  background: radial-gradient(120% 90% at 50% -10%, var(--cw-bg-a), var(--cw-bg-b));
+  padding-bottom: 24px;
+}
+.cw-theme-neon   { --cw-accent: #19f0ff; --cw-bg-a: #190a2e; --cw-bg-b: #08020f; }
+.cw-theme-casino { --cw-accent: #e6c050; --cw-bg-a: #1a0a0e; --cw-bg-b: #08060a; }
+.cw-theme-sunset { --cw-accent: #ffd166; --cw-bg-a: #2a1330; --cw-bg-b: #140a1c; }
+.cw-theme-forest { --cw-accent: #c9a227; --cw-bg-a: #0f2418; --cw-bg-b: #07120c; }
+/* Anime / sakura set — the lobby chrome stays dark (the panel + chips assume
+   light text); the theme tints it rather than going pale. */
+.cw-theme-sakura   { --cw-accent: #ffb7c5; --cw-bg-a: #2c1620; --cw-bg-b: #130a10; }
+.cw-theme-yozakura { --cw-accent: #ff8fd0; --cw-bg-a: #1b1030; --cw-bg-b: #0a0616; }
+.cw-theme-matcha   { --cw-accent: #cfe0a3; --cw-bg-a: #1d2416; --cw-bg-b: #0b0f07; }
+.cw-theme-koi      { --cw-accent: #ff6b57; --cw-bg-a: #0e1730; --cw-bg-b: #060a16; }
+
+/* ── Top bar ── */
+.cw-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: linear-gradient(to bottom, rgba(8, 10, 18, 0.88), rgba(8, 10, 18, 0));
+}
+.cw-topbar button {
+  background: var(--cw-chip);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: inherit;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.cw-title { font-weight: 700; }
+.cw-count { font-size: 13px; opacity: 0.85; }
+
+/* ── Landing ── */
+.cw-landing {
+  max-width: 460px;
+  margin: 6vh auto 0;
+  text-align: center;
+  padding: 0 20px;
+}
+.cw-landing-emoji { font-size: 64px; }
+.cw-landing h2 { margin: 6px 0 10px; }
+
+/* ── Body layout ── */
+.cw-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12px 16px;
+}
+.cw-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  /* Grow into spare row space (so the wheel can scale up when maximized) yet
+     drop to full width and wrap below the panel on small screens. */
+  flex: 1 1 320px;
+  min-width: 0;
+  max-width: 620px;
+}
+
+/* ── Wheel + pointer ── */
+/* Responsive square: fills the stage up to `--cw-wheel-max` (set per-instance),
+   but never taller than the viewport. vmin lets it grow when the window is
+   maximized while staying nicely sized on small screens. */
+.cw-wheel {
+  position: relative;
+  width: 100%;
+  max-width: min(86vmin, var(--cw-wheel-max, 340px));
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+}
+.cw-wheel canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.45));
+}
+.cw-pointer {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 13px solid transparent;
+  border-right: 13px solid transparent;
+  border-top: 22px solid var(--cw-accent);
+  z-index: 2;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
+}
+.cw-result {
+  font-size: 18px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: var(--cw-chip);
+  border: 1px solid var(--cw-accent);
+  animation: cw-pop 0.3s ease;
+}
+@keyframes cw-pop { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.cw-await { font-size: 14px; }
+
+/* ── Buttons ── */
+.cw-primary {
+  background: var(--cw-accent);
+  color: #0c0e16;
+  font-weight: 800;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 28px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+}
+.cw-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.cw-spin { font-size: 18px; min-width: 200px; }
+.cw-shuffle { margin-top: 8px; }
+.cw-secondary {
+  background: var(--cw-chip);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: inherit;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+.cw-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+.cw-clear { margin-left: auto; }
+/* Quick-add game dropdown — matches the secondary-button look. */
+.cw-quickadd {
+  background: var(--cw-chip);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: inherit;
+  border-radius: 8px;
+  padding: 7px 10px;
+  cursor: pointer;
+  width: 100%;
+  font-size: 13px;
+}
+.cw-quickadd option { color: #0c0e16; }
+
+/* ── Lobby panel ── */
+.cw-panel {
+  width: min(420px, 100%);
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cw-players { display: flex; flex-wrap: wrap; gap: 6px; }
+.cw-chip {
+  font-size: 12px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--cw-chip);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.cw-chip.master { border-color: var(--cw-accent); color: var(--cw-accent); }
+.cw-chip.you { font-weight: 700; }
+/* Wheelmaster-only: hand the crown to another member. */
+.cw-crown-btn {
+  margin-left: 5px;
+  padding: 0 3px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.55;
+  filter: grayscale(1);
+}
+.cw-crown-btn:hover { opacity: 1; filter: none; }
+
+.cw-section-head { font-weight: 700; margin-top: 4px; }
+.cw-muted { opacity: 0.6; font-weight: 400; }
+
+/* ── Theme picker (wheelmaster only) ── */
+.cw-themes { display: flex; flex-direction: column; gap: 6px; }
+.cw-theme-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.cw-theme-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  background: var(--cw-chip);
+  border: 2px solid transparent;
+  cursor: pointer;
+  color: inherit;
+}
+.cw-theme-btn.sel { border-color: var(--cw-accent); }
+.cw-theme-emoji { font-size: 18px; line-height: 1; }
+.cw-theme-dots { display: flex; gap: 2px; }
+.cw-theme-dots span { width: 8px; height: 8px; border-radius: 50%; }
+.cw-theme-label { font-size: 13px; }
+
+/* ── Saved wheels (your own slots, server-side) ── */
+.cw-saved-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.cw-saved {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 4px 2px 2px;
+  border-radius: 999px;
+  background: var(--cw-chip);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.cw-saved.armed { border-color: var(--cw-accent); color: var(--cw-accent); }
+.cw-saved-load {
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 3px 7px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.cw-saved-load:disabled { cursor: default; }
+.cw-saved-x { width: 20px; height: 20px; font-size: 11px; }
+.cw-saved-note { font-size: 12px; }
+
+.cw-items, .cw-proposals { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 240px; overflow-y: auto; }
+.cw-items li, .cw-proposals li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--cw-chip);
+}
+.cw-proposals li.mine { border: 1px dashed var(--cw-accent); }
+.cw-item-label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cw-by { font-size: 11px; opacity: 0.6; }
+.cw-empty { opacity: 0.55; font-size: 13px; background: none !important; padding: 4px 0 !important; }
+
+.cw-input-row { display: flex; gap: 6px; align-items: center; }
+.cw-input-row input {
+  flex: 1;
+  min-width: 0;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: inherit;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.cw-x, .cw-dup, .cw-accept, .cw-deny {
+  border: none;
+  border-radius: 6px;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+.cw-x, .cw-deny { background: rgba(255, 91, 91, 0.18); color: #ff8c8c; }
+.cw-accept { background: rgba(87, 242, 135, 0.18); color: #57f287; }
+.cw-dup { background: rgba(87, 242, 135, 0.18); color: #57f287; }
+.cw-dup:disabled { opacity: 0.35; cursor: not-allowed; }
+.cw-prop-actions, .cw-item-actions { display: flex; gap: 4px; }
+
+.cw-panel-foot { margin-top: 4px; }
+
+/* ── Steam (v2) ── */
+.cw-steam-row { display: flex; align-items: center; gap: 10px; }
+.cw-steam-ok { color: #57f287; font-weight: 700; flex: 1; }
+.cw-shared-btn { width: 100%; }
+
+/* ── Shared-games modal ── */
+.cw-modal-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(4, 5, 10, 0.66);
+}
+.cw-shared-modal {
+  width: min(440px, 100%);
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--cw-bg-a);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.cw-shared-modal h2 { margin: 0; }
+.cw-shared-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cw-shared-list label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.cw-shared-list label:hover { background: var(--cw-chip); }
+.cw-shared-note { font-size: 12px; margin: 0; }
+.cw-shared-foot { display: flex; gap: 8px; justify-content: flex-end; margin-top: 4px; }
+
+/* ── Errors ── */
+.cw-error { color: #ff8c8c; }
+.cw-error-float {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(20, 8, 8, 0.92);
+  padding: 8px 16px;
+  border-radius: 10px;
+  z-index: 20;
+}

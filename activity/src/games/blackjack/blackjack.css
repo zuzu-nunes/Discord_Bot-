@@ -1,0 +1,101 @@
+/* blackjack.css — scoped styling for split hands + insurance UI on the felt.
+   Owned by Blackjack.tsx; layers on top of cardtable.css. */
+
+/* Two split hands sit side by side on the felt. */
+.bj-hands {
+  display: flex;
+  width: 100%;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.bj-hand {
+  flex: 1 1 0;
+  min-width: 130px;
+  max-width: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+/* The hand currently being played glows. */
+.bj-hand--active {
+  border-color: rgba(255, 215, 96, 0.9);
+  box-shadow:
+    0 0 0 2px rgba(255, 215, 96, 0.5),
+    0 0 18px rgba(255, 215, 96, 0.55);
+}
+
+.bj-hand__tag {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.75);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.bj-hand__turn {
+  color: #ffd760;
+}
+
+.bj-hand__score {
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.bj-hand__outcome {
+  font-weight: 900;
+}
+.bj-hand__outcome.bj-win,
+.bj-hand__outcome.bj-blackjack {
+  color: #6ee787;
+}
+.bj-hand__outcome.bj-loss {
+  color: #ff7b72;
+}
+.bj-hand__outcome.bj-push {
+  color: #d0d7de;
+}
+
+/* Small shield chip shown next to the dealer label when insured. */
+.bj-insure-chip {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 13px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+}
+
+/* Insurance outcome line under the main result. */
+.bj-insurance-line {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+@media (max-width: 480px) {
+  .bj-hands {
+    gap: 8px;
+  }
+  .bj-hand {
+    min-width: 0;
+    padding: 8px 5px;
+  }
+  .bj-hand__tag {
+    letter-spacing: 1px;
+    font-size: 10px;
+  }
+}

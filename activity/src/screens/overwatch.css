@@ -1,0 +1,223 @@
+/* Overwatch activity screen — uses the global theme vars (--surface, --border,
+   --accent-theme) so it inherits whatever theme the player has picked. */
+
+.ow-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 8px 0;
+  margin-bottom: 8px;
+  -webkit-overflow-scrolling: touch;
+}
+.ow-tab {
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  color: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.ow-tab:hover:not(.active) {
+  background: var(--glass-hover-bg);
+  border-color: var(--glass-border-strong);
+  box-shadow: var(--glass-shadow-hover);
+}
+.ow-tab.active {
+  background: var(--accent-theme, #fa9c1e);
+  color: var(--accent-contrast, #111);
+  border-color: var(--accent-theme, #fa9c1e);
+}
+
+.ow-pane { display: flex; flex-direction: column; gap: 12px; }
+.ow-err { color: #E74C3C; }
+
+.ow-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ow-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.ow-chip:hover:not(.active) {
+  background: var(--glass-hover-bg);
+  border-color: var(--glass-border-strong);
+  box-shadow: var(--glass-shadow-hover);
+}
+.ow-chip.active { background: var(--accent-theme, #fa9c1e); color: var(--accent-contrast, #111); }
+
+/* hero grid */
+.ow-hero-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+}
+.ow-hero-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  border-left-width: 3px;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.2s, border-color 0.2s;
+}
+.ow-hero-card:hover { transform: translateY(-2px); box-shadow: var(--glass-shadow-hover); border-color: var(--glass-border-strong); }
+.ow-hero-card img { width: 64px; height: 64px; border-radius: 8px; object-fit: cover; }
+.ow-hero-name { font-weight: 600; font-size: 0.85rem; }
+.ow-hero-role { font-size: 0.72rem; text-transform: capitalize; }
+
+/* hero detail */
+.ow-detail-head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border-radius: var(--glass-radius);
+  border: 1px solid var(--glass-border);
+  border-left-width: 4px;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+.ow-detail-portrait { width: 84px; height: 84px; border-radius: 12px; object-fit: cover; }
+.ow-hp { margin-top: 4px; }
+.ow-desc { line-height: 1.4; }
+
+.ow-card {
+  padding: 12px;
+  border-radius: var(--glass-radius);
+  border: 1px solid var(--glass-border);
+  border-left: 3px solid var(--accent-theme, #fa9c1e);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ow-ability { padding: 4px 0; border-bottom: 1px solid var(--border, #2a2a33); }
+.ow-ability:last-child { border-bottom: none; }
+.ow-ability-name { font-weight: 600; }
+.ow-ability-name a { font-size: 0.78rem; color: var(--accent-theme, #fa9c1e); }
+
+/* stat bars */
+.ow-statline { display: flex; align-items: center; gap: 8px; padding: 3px 0; font-size: 0.88rem; }
+.ow-statline > span:first-child { flex: 0 0 38%; text-transform: capitalize; }
+.ow-statline > b { flex: 0 0 56px; text-align: right; }
+.ow-bar { flex: 1; height: 8px; border-radius: 999px; background: var(--surface-2, #24242e); overflow: hidden; }
+.ow-bar-fill { height: 100%; border-radius: 999px; }
+
+/* meta selectors */
+.ow-selectors { display: flex; flex-wrap: wrap; gap: 8px; }
+.ow-select { display: flex; flex-direction: column; gap: 2px; font-size: 0.78rem; }
+.ow-select-wide { width: 100%; max-width: 320px; }
+.ow-select select {
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  color: inherit;
+}
+.ow-meta-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ow-meta-h { font-weight: 700; font-size: 0.8rem; opacity: 0.85; margin-bottom: 4px; }
+@media (max-width: 520px) { .ow-meta-cols { grid-template-columns: 1fr; } }
+
+/* maps */
+.ow-map-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.ow-map-card { border-radius: var(--glass-radius); overflow: hidden; border: 1px solid var(--glass-border); background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); }
+.ow-map-card img { width: 100%; height: 120px; object-fit: cover; display: block; }
+.ow-map-body { padding: 8px 10px; }
+.ow-map-name { font-weight: 600; }
+.ow-map-modes { font-size: 0.78rem; opacity: 0.8; margin-top: 2px; }
+
+/* players */
+.ow-search { display: flex; gap: 8px; }
+.ow-search input { flex: 1; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--glass-border); background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); color: inherit; }
+.ow-result {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 12px; border-radius: 10px;
+  border: 1px solid var(--glass-border); background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  color: inherit; cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.ow-result:hover { background: var(--glass-hover-bg); border-color: var(--glass-border-strong); box-shadow: var(--glass-shadow-hover); }
+.ow-profile-head {
+  display: flex; gap: 12px; align-items: center;
+  padding: 16px; border-radius: 14px;
+  background-size: cover; background-position: center;
+  border: 1px solid var(--border, #333);
+  position: relative;
+}
+.ow-profile-head::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,0.45); border-radius: 14px; }
+.ow-avatar { width: 72px; height: 72px; border-radius: 12px; position: relative; z-index: 1; }
+.ow-profile-meta { position: relative; z-index: 1; }
+.ow-ranks { margin-bottom: 8px; }
+
+/* quiz */
+.ow-quiz { align-items: center; text-align: center; }
+.ow-quiz-portrait { width: 84px; height: 84px; border-radius: 12px; object-fit: cover; }
+.ow-quiz-ability { margin: 4px 0; }
+
+.ow-counter-group { margin-bottom: 8px; }
+.ow-counter-row { padding: 2px 0; font-size: 0.9rem; }
+
+.ow-sort { margin-left: auto; }
+
+/* modal */
+.ow-modal-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: 24px 12px; overflow-y: auto;
+}
+.ow-modal {
+  position: relative;
+  width: 100%; max-width: 560px;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex; flex-direction: column; gap: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.ow-modal-close {
+  position: absolute; top: 8px; right: 8px;
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg); color: inherit;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  cursor: pointer; font-size: 0.9rem; line-height: 1;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.ow-modal-close:hover { background: var(--glass-hover-bg); border-color: var(--glass-border-strong); box-shadow: var(--glass-shadow-hover); }
+.ow-map-detail { display: flex; flex-direction: column; gap: 8px; }
+.ow-map-detail img { width: 100%; border-radius: 12px; }

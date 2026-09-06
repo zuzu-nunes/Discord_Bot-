@@ -1,0 +1,364 @@
+.mr {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* full-bleed 3D race canvas sits behind the HUD */
+.mr-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.mr-canvas canvas { display: block; width: 100% !important; height: 100% !important; }
+
+.mr .topbar { position: relative; z-index: 2; }
+
+/* ── pre-join + lobby panels ───────────────────────────────────────────── */
+.mr-join { gap: 14px; }
+.mr-howto { max-width: 540px; line-height: 1.5; }
+.mr-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.mr-lobby {
+  position: relative;
+  z-index: 2;
+  margin: auto;
+  width: min(560px, 92%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+}
+
+.mr-roster {
+  background: var(--glass-bg, rgba(20, 24, 40, 0.6));
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.12));
+  border-radius: 12px;
+  padding: 12px 16px;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.mr-roster-head { font-weight: 700; margin-bottom: 8px; }
+.mr-roster ul { list-style: none; margin: 0; padding: 0; }
+.mr-roster li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.mr-roster li:last-child { border-bottom: 0; }
+.mr-roster li.you { color: #6fe0ff; font-weight: 700; }
+.mr-wager { margin-left: auto; opacity: 0.8; font-variant-numeric: tabular-nums; }
+
+.mr-start {
+  background: linear-gradient(135deg, #39d98a, #21a567);
+  color: #04130c;
+  font-weight: 800;
+  border: 0;
+}
+.mr-start:disabled { filter: grayscale(0.7) brightness(0.7); cursor: not-allowed; }
+
+.mr-watchers { font-size: 13px; opacity: 0.8; }
+
+/* ── racing HUD ────────────────────────────────────────────────────────── */
+.mr-countdown {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(72px, 18vw, 200px);
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 0 30px rgba(111, 224, 255, 0.9), 0 6px 18px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  animation: mr-pop 0.25s ease-out;
+}
+@keyframes mr-pop { from { transform: scale(1.4); opacity: 0.2; } to { transform: scale(1); opacity: 1; } }
+
+.mr-watching {
+  position: absolute;
+  z-index: 2;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(10, 13, 26, 0.55);
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.12));
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+/* ── results ───────────────────────────────────────────────────────────── */
+.mr-results {
+  position: relative;
+  z-index: 2;
+  margin: auto;
+  width: min(440px, 92%);
+  background: var(--glass-bg, rgba(14, 17, 30, 0.82));
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.14));
+  border-radius: 16px;
+  padding: 20px 22px;
+  text-align: center;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.mr-results h2 { margin: 0 0 12px; }
+.mr-podium { list-style: none; margin: 0 0 16px; padding: 0; }
+.mr-podium li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.mr-podium li.you { background: rgba(111, 224, 255, 0.1); border-radius: 8px; }
+.mr-place { width: 32px; font-size: 20px; text-align: center; }
+.mr-name { flex: 1; text-align: left; font-weight: 600; }
+.mr-net { font-variant-numeric: tabular-nums; font-weight: 700; opacity: 0.8; }
+.mr-net.win { color: #39d98a; opacity: 1; }
+.mr-net.loss { color: #ff6b6b; opacity: 1; }
+
+.mr-err { position: relative; z-index: 2; text-align: center; }
+
+/* admin-only test controls, tucked in the corner */
+.mr-test-bar {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.mr-course-pick {
+  font-size: 12px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(10, 13, 26, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #e6e9f2;
+}
+.mr-test {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(255, 122, 59, 0.18);
+  border: 1px solid rgba(255, 122, 59, 0.6);
+  color: #ffb27a;
+}
+.mr-test:hover { background: rgba(255, 122, 59, 0.3); }
+
+/* live running order (right side, during a race) */
+.mr-legend {
+  position: absolute;
+  z-index: 3;
+  top: 64px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(10, 13, 26, 0.55);
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.12));
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  max-width: 46vw;
+  min-width: 176px;
+}
+.mr-legend-head {
+  font-size: 11px;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin-bottom: 2px;
+}
+.mr-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  transition: opacity 0.2s ease;
+}
+.mr-legend-row.you { font-weight: 800; color: #fff; }
+.mr-legend-row.done .mr-legend-name { opacity: 0.65; }
+.mr-pos {
+  width: 18px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  opacity: 0.75;
+}
+.mr-prog {
+  width: 42px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+.mr-prog i { display: block; height: 100%; border-radius: 2px; transition: width 0.18s linear; }
+
+/* winner call-out, the instant the line is broken */
+.mr-winner {
+  position: absolute;
+  z-index: 4;
+  top: 42%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 30px;
+  border-radius: 14px;
+  font-size: clamp(20px, 4.2vw, 38px);
+  font-weight: 900;
+  color: #fff;
+  white-space: nowrap;
+  background: linear-gradient(135deg, rgba(255, 210, 74, 0.95), rgba(255, 140, 40, 0.92));
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  animation: mr-win-in 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.mr-flag { font-size: 1.1em; }
+@keyframes mr-win-in {
+  from { transform: translateX(-50%) scale(0.6); opacity: 0; }
+  to { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+.mr-swatch {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+.mr-legend-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ── camera toggle ─────────────────────────────────────────────────────────
+   Top-LEFT under the Leave button: the running order owns the right side and
+   the course banner owns the middle. */
+.mr-viewbar {
+  position: absolute;
+  z-index: 3;
+  top: 64px;
+  left: 12px;
+  display: flex;
+  gap: 6px;
+}
+.mr-camtoggle {
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  background: rgba(10, 13, 26, 0.55);
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.12));
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+}
+.mr-camtoggle:hover { background: rgba(20, 25, 46, 0.75); }
+.mr-camtoggle.on { color: #57f287; border-color: rgba(87, 242, 135, 0.45); }
+
+.mr-camhint {
+  position: absolute;
+  z-index: 3;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: #c9cdd4;
+  background: rgba(10, 13, 26, 0.6);
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.12));
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  /* The canvas underneath needs the drags — this is a caption, not a control. */
+  pointer-events: none;
+  white-space: nowrap;
+}
+.mr-camhint b { color: #fff; font-weight: 800; }
+
+@media (max-width: 560px) {
+  .mr-camhint { font-size: 10.5px; padding: 5px 10px; }
+  .mr-camtoggle { font-size: 12px; padding: 6px 11px; }
+}
+
+/* ── name pings ────────────────────────────────────────────────────────────
+   A tag offset up-and-right of each marble with a leader line back to it,
+   rather than a banner sat on its head — at speed a label ON the ball hides
+   the ball, and in a clump they merge into one unreadable stack. */
+.mr-nametags {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;   /* never eats a free-cam drag */
+  overflow: hidden;
+}
+.mr-nameleads {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.mr-nametag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px 2px 6px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+  color: #f2f4f8;
+  background: rgba(10, 13, 26, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  /* Readable against pale deck and dark sky alike. */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+  will-change: transform;
+}
+.mr-nametag i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.mr-nametag.you {
+  color: #fff;
+  border-color: rgba(255, 214, 102, 0.75);
+  background: rgba(46, 34, 8, 0.8);
+}
+
+@media (max-width: 560px) {
+  .mr-nametag { font-size: 10px; padding: 1px 6px 1px 5px; }
+}
+
+/* MEGA badge on the course banner — a mega race is twice the commitment, so
+   say so up front rather than letting people discover it at 90 seconds. */
+.mr-megatag {
+  margin: 0 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  color: #10121a;
+  background: linear-gradient(180deg, #ffd76a, #f0a93c);
+  vertical-align: 1px;
+}

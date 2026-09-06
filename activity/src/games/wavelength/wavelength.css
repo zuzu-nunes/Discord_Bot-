@@ -1,0 +1,589 @@
+/* Wavelength — dark arcade aesthetic, mirrors the app's CSS variables. */
+
+.wl {
+  min-height: 100%;
+}
+
+.wl-howto {
+  max-width: 560px;
+  margin: 0 auto 12px;
+  line-height: 1.5;
+}
+
+.wl-body {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 12px 16px 24px;
+  flex-wrap: wrap;
+}
+
+.wl-main {
+  flex: 1 1 420px;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.wl-center-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.wl-role {
+  font-weight: 700;
+  color: #f2c94c;
+  text-align: center;
+  margin: 0;
+}
+
+.wl-clue {
+  font-size: 18px;
+  text-align: center;
+  margin: 0;
+}
+
+.wl-clue b {
+  color: var(--accent);
+}
+
+/* ── gauge ── */
+.wl-gauge {
+  width: 100%;
+  max-width: min(64vmin, 560px);
+}
+
+.wl-gauge-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  touch-action: none;
+}
+
+.wl-gauge-svg.interactive {
+  cursor: grab;
+}
+
+.wl-gauge-svg.interactive:active {
+  cursor: grabbing;
+}
+
+.wl-gauge-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.wl-concept {
+  flex: 1;
+  color: #b5bac1;
+}
+
+.wl-concept.left {
+  text-align: left;
+}
+
+.wl-concept.right {
+  text-align: right;
+}
+
+/* reveal animations — `backwards` so per-zone/marker stagger delays (inline
+   animation-delay) hold them invisible until their turn */
+.wl-wedge-reveal {
+  animation: wl-wedge-in 0.5s ease-out backwards;
+  transform-origin: center bottom;
+}
+
+.wl-target-reveal {
+  animation: wl-fade-in 0.6s ease-out backwards;
+  animation-delay: 0.35s;
+}
+
+.wl-marker {
+  animation: wl-marker-in 0.4s cubic-bezier(0.2, 1.5, 0.4, 1) backwards;
+}
+
+@keyframes wl-marker-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes wl-wedge-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+}
+
+@keyframes wl-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── clue form ── */
+.wl-clue-form {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  max-width: 420px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.wl-clue-form input {
+  flex: 1 1 220px;
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: #f2f3f5;
+  padding: 10px 12px;
+  font-size: 15px;
+}
+
+.wl-charcount {
+  margin: 0;
+  font-size: 12px;
+}
+
+/* ── spectrum reroll (psychic) ── */
+.wl-reroll-row {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.wl-reroll-btn {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  border-radius: 8px;
+  color: #f2f3f5;
+  padding: 7px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.wl-reroll-btn:hover:not(:disabled) {
+  background: var(--glass-hover-bg);
+  border-color: var(--glass-border-strong);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+.wl-reroll-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ── dial controls ── */
+.wl-dial-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.wl-dial-controls input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+/* ── results ── */
+.wl-results {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  width: 100%;
+  max-width: 460px;
+}
+
+.wl-results li {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.wl-r-pts {
+  font-weight: 800;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.wl-results li.you {
+  background: var(--surface-2);
+  border-radius: 8px;
+}
+
+.wl-r-name {
+  font-weight: 600;
+}
+
+.wl-r-guess {
+  color: #b5bac1;
+}
+
+.wl-r-band {
+  font-weight: 600;
+}
+
+.wl-r-bucks {
+  text-align: right;
+  font-weight: 700;
+  color: #b5bac1;
+}
+
+.wl-r-bucks.win {
+  color: #57f287;
+}
+
+/* ── players strip ── */
+.wl-players {
+  flex: 0 0 200px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.wl-players h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: #b5bac1;
+}
+
+.wl-player {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  grid-template-areas:
+    "name pts bucks"
+    "status status status";
+  gap: 2px 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.wl-player:last-child {
+  border-bottom: none;
+}
+
+.wl-player.ready {
+  opacity: 0.7;
+}
+
+.wl-p-name {
+  grid-area: name;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.wl-p-status {
+  grid-area: status;
+  font-size: 12px;
+  color: #b5bac1;
+}
+
+.wl-p-bucks {
+  grid-area: bucks;
+  font-weight: 700;
+  color: #f2c94c;
+  font-size: 14px;
+}
+
+/* points + race-to-10 progress bar (ffa scoreboard) */
+.wl-p-pts {
+  grid-area: pts;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--accent);
+}
+
+.wl-p-bar {
+  display: block;
+  width: 38px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.wl-p-bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #57f287);
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+/* ── mode picker (lobby) ── */
+.wl-mode-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 460px;
+}
+
+.wl-mode-btn {
+  flex: 1 1 180px;
+  max-width: 230px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  background: var(--glass-bg);
+  border: 2px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-weight: 800;
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.wl-mode-btn small {
+  font-size: 11px;
+  font-weight: 600;
+  color: #b5bac1;
+  line-height: 1.35;
+}
+
+.wl-mode-btn:hover {
+  background: var(--glass-hover-bg);
+  border-color: var(--glass-border-strong);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+.wl-mode-btn.active {
+  border-color: var(--accent);
+  background: var(--glass-bg-2);
+  box-shadow: 0 0 12px rgba(88, 101, 242, 0.3);
+}
+
+/* ── team score strip ── */
+.wl-teamscore {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  padding: 0 16px 4px;
+}
+
+.wl-teamscore-side {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 12px;
+  border: 2px solid var(--glass-border);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+
+.wl-teamscore-side.blue { border-color: #3d6db8; }
+.wl-teamscore-side.red { border-color: #b84a3d; }
+
+.wl-teamscore-side.active {
+  box-shadow: 0 0 12px rgba(242, 201, 76, 0.35);
+  outline: 1px solid #f2c94c;
+}
+
+.wl-ts-name { font-weight: 700; font-size: 13px; }
+.wl-ts-pts { font-weight: 900; font-size: 26px; }
+.wl-ts-target { font-size: 12px; color: #b5bac1; }
+
+/* team groups in the sidebar */
+.wl-team-group {
+  border-left: 3px solid var(--border);
+  padding-left: 8px;
+  margin-bottom: 10px;
+}
+
+.wl-team-group.blue { border-left-color: #3d6db8; }
+.wl-team-group.red { border-left-color: #b84a3d; }
+
+.wl-team-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #b5bac1;
+  margin: 4px 0 2px;
+}
+
+.wl-switch {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  padding: 3px 8px;
+  font-size: 11px;
+  border-radius: 6px;
+}
+
+/* ── counter (LEFT/RIGHT) buttons ── */
+.wl-counter-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 460px;
+}
+
+.wl-counter-btn {
+  flex: 1 1 160px;
+  max-width: 220px;
+  padding: 14px 16px;
+  font-size: 15px;
+  font-weight: 800;
+  border-radius: 12px;
+  background: var(--glass-bg);
+  border: 2px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  color: inherit;
+  transition: background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.wl-counter-btn:hover {
+  background: var(--glass-hover-bg);
+  border-color: var(--glass-border-strong);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+.wl-counter-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ── round/match banners ── */
+.wl-teamround {
+  text-align: center;
+  font-size: 15px;
+  margin: 0;
+}
+
+.wl-sudden {
+  text-align: center;
+  font-weight: 900;
+  color: #f2c94c;
+  margin: 0;
+  animation: wl-fade-in 0.4s ease-out;
+}
+
+.wl-victory {
+  text-align: center;
+  margin: 6px 0 0;
+  font-size: 24px;
+  color: #f2c94c;
+  text-shadow: 0 0 14px rgba(242, 201, 76, 0.45);
+}
+
+/* ── clue timer / notices / voice tips ── */
+.wl-timer {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  color: #b5bac1;
+  margin-left: 8px;
+}
+
+.wl-timer.urgent {
+  color: #ed4245;
+  animation: wl-timer-pulse 1s ease-in-out infinite;
+}
+
+@keyframes wl-timer-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.wl-mute-note {
+  margin: -6px 0 0;
+  font-size: 12px;
+}
+
+.wl-spectating {
+  text-align: center; margin: 0 0 6px; padding: 7px 14px; border-radius: 10px;
+  background: linear-gradient(135deg, #2a2440, #1c1830);
+  border: 1px solid #6c5cc4; color: #c9bdf5; font-weight: 700; font-size: 14px;
+}
+.wl-watchers {
+  text-align: center; margin: 0 0 6px; font-size: 12px; color: #9aa0aa;
+}
+
+.wl-notice {
+  text-align: center;
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid #8a6d1f;
+  color: #ffd27a;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+
+@media (max-width: 640px) {
+  .wl-players {
+    flex: 1 1 100%;
+    order: -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wl-wedge-reveal,
+  .wl-target-reveal,
+  .wl-marker,
+  .wl-sudden,
+  .wl-timer.urgent {
+    animation: none;
+  }
+}

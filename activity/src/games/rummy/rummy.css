@@ -1,0 +1,199 @@
+/* rummy.css — Gin Rummy activity styles. All rules scoped under .rummy. */
+
+.rummy .rummy-blurb {
+  max-width: 420px;
+  margin: 8px auto 14px;
+  line-height: 1.5;
+}
+
+/* ── Pot ──────────────────────────────────────────────────────────── */
+.rummy .rummy-pot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 2px;
+}
+.rummy .rummy-pot-amt {
+  font-size: 12px;
+  font-weight: 800;
+  color: #f2c94c;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+/* ── Stock + discard piles ────────────────────────────────────────── */
+.rummy .rummy-piles {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+}
+.rummy .rummy-pile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.rummy .rummy-pile .lbl {
+  margin-bottom: 0;
+}
+
+/* ── Deadwood badge ───────────────────────────────────────────────── */
+.rummy .rummy-deadwood {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  background: rgba(0, 0, 0, 0.35);
+  color: rgba(255, 255, 255, 0.85);
+}
+.rummy .rummy-deadwood.ok {
+  background: rgba(87, 242, 135, 0.22);
+  color: #57f287;
+}
+.rummy .rummy-deadwood.gin {
+  background: rgba(242, 201, 76, 0.28);
+  color: #f2c94c;
+}
+
+/* ── Hand cards (selectable buttons wrapping PlayingCard) ──────────── */
+.rummy .rummy-hand {
+  gap: 4px;
+}
+.rummy .rummy-card {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: default;
+  border-radius: 6px;
+  /* base underline transparent so meld cards line up evenly */
+  border-bottom: 3px solid transparent;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+.rummy .rummy-card.selectable {
+  cursor: pointer;
+}
+.rummy .rummy-card.selectable:hover {
+  transform: translateY(-4px);
+}
+.rummy .rummy-card.selected {
+  background: rgba(88, 101, 242, 0.3);
+  transform: translateY(-6px);
+  box-shadow: 0 0 0 2px #5865f2;
+}
+.rummy .rummy-card:disabled {
+  opacity: 1; /* deadwood is still fully visible, just not clickable */
+}
+
+/* Meld accent underlines — three distinguishable hues. */
+.rummy .rummy-card.rummy-meld-0 {
+  border-bottom-color: #57f287;
+}
+.rummy .rummy-card.rummy-meld-1 {
+  border-bottom-color: #5fa8ff;
+}
+.rummy .rummy-card.rummy-meld-2 {
+  border-bottom-color: #eb6fe0;
+}
+
+/* ── Turn indicator ───────────────────────────────────────────────── */
+.rummy .rummy-turn {
+  text-align: center;
+  font-weight: 700;
+  margin: 10px 0 4px;
+  color: rgba(255, 255, 255, 0.85);
+}
+.rummy .rummy-turn.flash {
+  animation: rummy-flash 0.6s ease;
+}
+@keyframes rummy-flash {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.rummy .rummy-hint {
+  text-align: center;
+  margin: 2px 0 8px;
+}
+
+/* ── Controls ─────────────────────────────────────────────────────── */
+.rummy .rummy-controls {
+  justify-content: center;
+}
+.rummy .rummy-knock {
+  background: linear-gradient(160deg, #f6d365, #d4a017);
+  color: #2a1c00;
+  font-weight: 800;
+  border: 1px solid #b8860b;
+}
+.rummy .rummy-knock:disabled {
+  background: rgba(180, 150, 60, 0.25);
+  color: rgba(255, 255, 255, 0.4);
+  cursor: not-allowed;
+}
+
+/* ── Gameover ─────────────────────────────────────────────────────── */
+.rummy .rummy-over {
+  text-align: center;
+  margin-top: 12px;
+}
+.rummy .rummy-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 24px;
+  border-radius: 12px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+.rummy .rummy-banner-head {
+  font-size: 22px;
+}
+.rummy .rummy-banner-tag {
+  font-size: 14px;
+  padding: 2px 10px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.3);
+}
+.rummy .rummy-banner-pts {
+  font-size: 14px;
+  opacity: 0.9;
+}
+.rummy .rummy-banner.win {
+  background: linear-gradient(160deg, #2f9e54, #1c6e3a);
+  color: #fff;
+}
+.rummy .rummy-banner.loss {
+  background: linear-gradient(160deg, #b23a3a, #7a2222);
+  color: #fff;
+}
+.rummy .rummy-banner.draw {
+  background: linear-gradient(160deg, #555a66, #383c47);
+  color: #fff;
+}
+.rummy .rummy-settle {
+  font-weight: 800;
+  font-size: 16px;
+  margin: 10px 0 4px;
+  color: #f2c94c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rummy .rummy-card,
+  .rummy .rummy-card.selectable:hover,
+  .rummy .rummy-card.selected {
+    transition: none;
+  }
+  .rummy .rummy-turn.flash {
+    animation: none;
+  }
+}

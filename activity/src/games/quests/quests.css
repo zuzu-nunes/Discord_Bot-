@@ -1,0 +1,179 @@
+/* Quests — immersive adventure scene. EVERY rule is scoped under .quest-scene
+   because Trivia reuses the global .quest-* classes (styles.css) and this file
+   becomes global once bundled — we must not bleed into it. A mood class
+   (mood-dungeon/forest/cavern/ruins/abyss, or victory/defeat/evil on the
+   result) drives the palette via CSS variables. */
+
+.quest-scene {
+  --q-accent: #c9893c;
+  --q-deep: #1a120a;
+  --q-mid: #2a1d10;
+  position: relative;
+  max-width: min(720px, 96vw);
+  margin: 0 auto;
+  min-height: 100%;
+  text-align: center;
+  isolation: isolate;
+}
+
+.quest-scene.mood-dungeon { --q-accent: #d2933f; --q-deep: #1a1206; --q-mid: #2c1f0e; }
+.quest-scene.mood-forest  { --q-accent: #5fb868; --q-deep: #0c1a0f; --q-mid: #14301c; }
+.quest-scene.mood-cavern  { --q-accent: #5fa6d0; --q-deep: #0a1620; --q-mid: #12303f; }
+.quest-scene.mood-ruins   { --q-accent: #e0b85a; --q-deep: #1a1408; --q-mid: #322712; }
+.quest-scene.mood-abyss   { --q-accent: #9a6fe0; --q-deep: #0d0814; --q-mid: #1c1230; }
+.quest-scene.mood-victory { --q-accent: #f2c94c; --q-deep: #14210f; --q-mid: #20381a; }
+.quest-scene.mood-defeat  { --q-accent: #e07a7a; --q-deep: #1c0d0d; --q-mid: #341818; }
+.quest-scene.mood-evil    { --q-accent: #c264ff; --q-deep: #150818; --q-mid: #2a1030; }
+
+/* ── atmospheric backdrop ── */
+.quest-scene .quest-bg {
+  position: absolute; inset: 0; z-index: -1; overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(180deg, var(--q-mid), var(--q-deep) 70%);
+}
+.quest-scene .quest-bg-glow {
+  position: absolute; inset: -20% -10% 30%;
+  background: radial-gradient(60% 50% at 50% 0%, color-mix(in srgb, var(--q-accent) 40%, transparent), transparent 70%);
+  filter: blur(8px);
+  animation: q-flicker 4s ease-in-out infinite;
+}
+.quest-scene .quest-bg-vignette {
+  position: absolute; inset: 0;
+  background: radial-gradient(120% 90% at 50% 30%, transparent 50%, rgba(0,0,0,0.55));
+}
+@keyframes q-flicker {
+  0%, 100% { opacity: 0.85; }
+  45% { opacity: 1; }
+  70% { opacity: 0.7; }
+}
+
+.quest-scene .quest-motes { position: absolute; inset: 0; }
+.quest-scene .quest-motes .mote {
+  position: absolute; bottom: -8px;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--q-accent);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--q-accent) 80%, white);
+  opacity: 0; will-change: transform, opacity;
+  animation-name: q-mote; animation-timing-function: linear; animation-iteration-count: infinite;
+}
+@keyframes q-mote {
+  0% { transform: translateY(0) translateX(0) scale(0.6); opacity: 0; }
+  15% { opacity: 0.9; }
+  85% { opacity: 0.7; }
+  100% { transform: translateY(-360px) translateX(18px) scale(1); opacity: 0; }
+}
+.quest-scene .quest-motif {
+  position: absolute; right: 14px; top: 10px;
+  font-size: 40px; opacity: 0.16; filter: saturate(0.6);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quest-scene .quest-bg-glow, .quest-scene .quest-motes .mote { animation: none; }
+  .quest-scene .quest-motes .mote { opacity: 0.5; }
+}
+
+/* ── stat chips ── */
+.quest-scene .quest-stats {
+  display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+  padding: 2px 16px 8px;
+}
+.quest-scene .quest-statchip {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: rgba(0, 0, 0, 0.35); border: 1px solid color-mix(in srgb, var(--q-accent) 45%, transparent);
+  border-radius: 999px; padding: 4px 10px; font-size: 13px; font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.quest-scene .quest-statchip i { font-style: normal; font-size: 13px; }
+
+/* ── stage / title ── */
+.quest-scene .quest-stage { padding: 0 16px 8px; }
+.quest-scene .quest-banner {
+  text-align: center; margin: 6px 0 12px;
+  font-size: 21px; font-weight: 900; color: #fff;
+  text-shadow: 0 2px 10px color-mix(in srgb, var(--q-accent) 70%, transparent);
+}
+.quest-scene .quest-banner-biome {
+  display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--q-accent); margin-bottom: 2px;
+  text-shadow: none;
+}
+
+/* ── parchment scroll panel ── */
+.quest-scene .quest-scroll {
+  position: relative;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(255, 248, 230, 0.06), transparent 60%),
+    linear-gradient(165deg, rgba(20, 16, 10, 0.82), rgba(10, 8, 6, 0.9));
+  border: 1px solid color-mix(in srgb, var(--q-accent) 40%, transparent);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5), inset 0 0 40px rgba(0, 0, 0, 0.3);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+.quest-scene .quest-scroll::before {
+  content: ""; position: absolute; left: 14%; right: 14%; top: -1px; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--q-accent), transparent);
+  opacity: 0.8;
+}
+
+.quest-scene .quest-text {
+  margin: 0 0 4px; line-height: 1.6; font-size: 16px; color: #ece3d2;
+  text-align: center; padding: 0;
+}
+.quest-scene .quest-idle { margin: 0; text-align: center; color: #c9c2b4; line-height: 1.5; }
+
+/* ── choices ── */
+.quest-scene .quest-choices { display: flex; flex-direction: column; gap: 9px; margin-top: 14px; padding: 0; }
+.quest-scene .quest-choice {
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(0, 0, 0, 0.32);
+  border: 1px solid color-mix(in srgb, var(--q-accent) 35%, transparent);
+  border-radius: 10px; padding: 12px 14px; font-size: 15px; text-align: left;
+  color: #f2ece0; transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.quest-scene .quest-choice:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--q-accent) 18%, rgba(0,0,0,0.3));
+  border-color: var(--q-accent);
+  transform: translateX(3px);
+}
+.quest-scene .quest-choice:disabled { cursor: default; }
+.quest-scene .quest-choice.locked { opacity: 0.5; }
+.quest-scene .quest-rune { color: var(--q-accent); font-weight: 900; flex: 0 0 auto; }
+.quest-scene .quest-choice-label { flex: 1; }
+.quest-scene .quest-req {
+  font-size: 11px; font-family: ui-monospace, monospace; white-space: nowrap;
+  color: #8fe0a0; background: rgba(0, 0, 0, 0.3); padding: 2px 7px; border-radius: 6px;
+}
+.quest-scene .quest-req.locked { color: #eb8c8c; }
+
+/* ── result ── */
+.quest-scene .quest-result { margin-top: 12px; text-align: center; padding: 0; animation: q-rise 0.4s ease-out; }
+@keyframes q-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.quest-scene .quest-verdict { font-size: 20px; font-weight: 900; margin: 0 0 8px; }
+.quest-scene .quest-result.win .quest-verdict { color: #8ff0b0; }
+.quest-scene .quest-result.fail .quest-verdict { color: #ff9d9d; }
+.quest-scene .quest-rewards { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.quest-scene .quest-reward {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: rgba(0, 0, 0, 0.35); border: 1px solid var(--border);
+  border-radius: 999px; padding: 5px 12px; font-size: 14px; font-weight: 700;
+}
+.quest-scene .quest-reward.good { color: #57f287; border-color: #2f7d4f; }
+.quest-scene .quest-reward.bad { color: #ff9d9d; border-color: #8c2f2f; }
+.quest-scene .quest-reward.loot { color: #ffe08a; border-color: #8a6d1f; }
+.quest-scene .quest-level { color: #f2c94c; font-weight: 800; margin: 10px 0 0; }
+
+/* ── begin / new quest ── */
+.quest-scene .quest-cta { display: flex; justify-content: center; padding: 16px; }
+.quest-scene .quest-cta button {
+  padding: 12px 28px; font-size: 16px; font-weight: 800;
+  background: linear-gradient(135deg, var(--q-accent), color-mix(in srgb, var(--q-accent) 60%, #000));
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--q-accent) 40%, transparent);
+}
+.quest-scene .quest-cta button:hover:not(:disabled) { filter: brightness(1.1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .quest-scene .quest-result { animation: none; }
+}

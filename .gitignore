@@ -1,0 +1,59 @@
+# Environment File(s)
+.env
+
+# PyCharm Configs
+.idea/
+
+# Pycache Files
+__pycache__/
+
+# Generated at image-build time by utils.build_meta (version + LOC stamp)
+build_info.json
+
+# Claude Code local settings (machine-specific)
+.claude/settings.local.json
+
+# Live bot data (all JSON persistence files live in data/)
+data/*
+# Exception: commit template files so new setups have them
+!data/templates/
+
+# Python virtual environment
+.venv/
+
+# Voice Professor model caches (downloaded at runtime, host-side volume mounts)
+models/whisper/
+models/kokoro/
+
+# Discord Activity web stack (activity/) — JS build artifacts & deps
+activity/node_modules/
+activity/**/node_modules/
+activity/**/dist/
+activity/**/.turbo/
+activity/.env
+activity/**/.env
+activity/**/*.local
+# RVC model weights — stored outside repo at /home/<you>/models/rvc/
+# (never commit binary model weights)
+models/rvc/
+*.pth
+*.index
+
+# ---- Template additions: never commit secrets, local data, or caches ----
+.env.*
+!.env.example
+venv/
+*.pyc
+.pytest_cache/
+*.db
+*.sqlite
+*.sqlite3
+logs/
+*.log
+cookies.txt
+# Vector stores / voice model weights
+chroma/
+.chroma/
+mem0/
+*.safetensors
+*.ckpt

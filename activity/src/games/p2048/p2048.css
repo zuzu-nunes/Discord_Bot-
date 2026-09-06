@@ -1,0 +1,276 @@
+/* Scoped styles for the daily 2048 game. Imported by P2048.tsx so it never
+   touches the global stylesheet. All selectors are namespaced under .p2048. */
+
+.p2048 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 12px 24px;
+  max-width: 520px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.p2048-topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+.p2048-topbar h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+.p2048-daily-note {
+  color: var(--muted, #9aa0b4);
+  font-size: 0.78rem;
+  margin-left: auto;
+  font-style: italic;
+}
+
+/* ── Stats ────────────────────────────────────────────────────────────────── */
+.p2048-stats {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  max-width: 360px;
+}
+.p2048-stat {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 6px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+.p2048-stat-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted, #9aa0b4);
+}
+.p2048-stat-val {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text, #e7e9f0);
+}
+
+/* ── Milestone ladder chips ──────────────────────────────────────────────── */
+.p2048-ladder {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  max-width: 360px;
+}
+.p2048-chip {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border-radius: 8px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  opacity: 0.65;
+  transition: opacity 200ms ease, box-shadow 200ms ease;
+}
+.p2048-chip.lit {
+  opacity: 1;
+  border-color: #f2c94c;
+  background: linear-gradient(180deg, rgba(242, 201, 76, 0.18), rgba(242, 201, 76, 0.04));
+  box-shadow: 0 0 10px rgba(242, 201, 76, 0.3);
+}
+.p2048-chip-tile {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text, #e7e9f0);
+}
+.p2048-chip.lit .p2048-chip-tile { color: #f6d873; }
+.p2048-chip-reward {
+  font-size: 0.68rem;
+  color: var(--muted, #9aa0b4);
+}
+.p2048-chip.lit .p2048-chip-reward { color: #f2c94c; font-weight: 700; }
+
+/* ── Board ──────────────────────────────────────────────────────────────── */
+.p2048-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 8px;
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 1 / 1;
+  padding: 8px;
+  box-sizing: border-box;
+  background: var(--surface-3, #1e1f2a);
+  border-radius: 10px;
+  touch-action: none;
+  user-select: none;
+}
+
+/* The 16 static background cells fill the grid in DOM order. */
+.p2048-cell {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 6px;
+}
+
+/* Value tiles overlay the grid, placed by explicit row/column start.
+   They live in the same grid track gutter (gap inherited). */
+.p2048-tile {
+  /* span a single cell; placed via inline grid-row/column-start */
+  grid-row-end: span 1;
+  grid-column-end: span 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-weight: 800;
+  z-index: 1;
+}
+.p2048-tile.sliding {
+  transition: transform 120ms ease;
+}
+.p2048-tile-val {
+  font-size: clamp(0.9rem, 6vw, 1.8rem);
+  line-height: 1;
+}
+
+/* Spawn scale-in. */
+.p2048-tile.spawned {
+  animation: p2048-spawn 140ms ease-out;
+}
+@keyframes p2048-spawn {
+  0%   { transform: scale(0); }
+  100% { transform: scale(1); }
+}
+
+/* Merge pop. */
+.p2048-tile.merged {
+  animation: p2048-pop 140ms ease-out;
+  z-index: 2;
+}
+@keyframes p2048-pop {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+/* ── Tile palette — dark, theme-harmonious low tiles; bright high tiles ──── */
+.p2048-tile.v2    { background: #2f3346; color: #cdd1e0; }
+.p2048-tile.v4    { background: #3a3f57; color: #dfe3f0; }
+.p2048-tile.v8    { background: #4a5285; color: #ffffff; }
+.p2048-tile.v16   { background: #5865f2; color: #ffffff; }
+.p2048-tile.v32   { background: #7a55e0; color: #ffffff; }
+.p2048-tile.v64   { background: #9b3fd1; color: #ffffff; }
+.p2048-tile.v128  { background: #d14fa6; color: #ffffff; font-size: clamp(0.8rem, 5.4vw, 1.6rem); }
+.p2048-tile.v256  { background: #eb459e; color: #ffffff; font-size: clamp(0.8rem, 5.4vw, 1.6rem); }
+.p2048-tile.v512  { background: #f2772f; color: #ffffff; font-size: clamp(0.8rem, 5.4vw, 1.6rem);
+                    box-shadow: 0 0 12px rgba(242, 119, 47, 0.5); }
+.p2048-tile.v1024 { background: #f2a72f; color: #2a1c00; font-size: clamp(0.7rem, 4.8vw, 1.4rem);
+                    box-shadow: 0 0 14px rgba(242, 167, 47, 0.6); }
+.p2048-tile.v2048 { background: #f2c94c; color: #2a1c00; font-size: clamp(0.7rem, 4.8vw, 1.4rem);
+                    box-shadow: 0 0 18px rgba(242, 201, 76, 0.75); }
+.p2048-tile.vsuper {
+  background: linear-gradient(135deg, #57f287, #f2c94c);
+  color: #1a1400;
+  font-size: clamp(0.65rem, 4.4vw, 1.3rem);
+  box-shadow: 0 0 22px rgba(87, 242, 135, 0.8);
+}
+
+/* ── Game-over overlay ──────────────────────────────────────────────────── */
+.p2048-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+  padding: 16px;
+  border-radius: 10px;
+  background: rgba(15, 16, 24, 0.88);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  animation: p2048-fade 240ms ease;
+}
+@keyframes p2048-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.p2048-overlay h2 {
+  margin: 0 0 4px;
+  font-size: 1.6rem;
+  color: #ff6b6b;
+}
+.p2048-final-score { margin: 0; font-size: 1.15rem; font-weight: 800; color: var(--text, #e7e9f0); }
+.p2048-final-best { margin: 0; color: var(--text, #e7e9f0); }
+.p2048-final-milestones { margin: 4px 0 0; color: #f2c94c; font-weight: 700; }
+
+/* ── Status / hint ──────────────────────────────────────────────────────── */
+.p2048-status,
+.p2048-hint {
+  margin: 0;
+  text-align: center;
+  min-height: 1.2em;
+  color: var(--muted, #9aa0b4);
+  font-size: 0.85rem;
+}
+.muted { color: var(--muted, #9aa0b4); }
+
+/* ── Milestone toasts ───────────────────────────────────────────────────── */
+.p2048-toasts {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.p2048-toast {
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f2c94c, #f2a72f);
+  color: #2a1c00;
+  font-size: 0.9rem;
+  box-shadow: 0 6px 20px rgba(242, 201, 76, 0.45);
+  animation: p2048-toast-in 240ms ease;
+}
+.p2048-toast strong { font-weight: 900; }
+.p2048-toast-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+@keyframes p2048-toast-in {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Reduced motion: instant moves, no pops/slides/animations ───────────── */
+@media (prefers-reduced-motion: reduce) {
+  .p2048-tile.sliding,
+  .p2048-tile.spawned,
+  .p2048-tile.merged,
+  .p2048-overlay,
+  .p2048-toast { animation: none; transition: none; }
+}

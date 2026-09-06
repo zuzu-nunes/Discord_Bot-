@@ -1,0 +1,18 @@
+{
+    "_instructions": "Copy this file to data/ow_emojis.json and fill in your server's custom emoji IDs. To get an emoji ID, type \\:emoji_name: in Discord, send it, and copy the <:name:id> result. Leave a value as empty string \"\" to use the Unicode fallback. Download OW emojis from: https://emoji.gg (search 'overwatch') or https://discadia.com/emojis/?q=overwatch",
+    "roles": {
+        "tank":    "",
+        "damage":  "",
+        "support": ""
+    },
+    "divisions": {
+        "bronze":      "",
+        "silver":      "",
+        "gold":        "",
+        "platinum":    "",
+        "diamond":     "",
+        "master":      "",
+        "grandmaster": "",
+        "ultimate":    ""
+    }
+}

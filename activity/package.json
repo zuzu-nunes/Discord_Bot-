@@ -1,0 +1,42 @@
+{
+  "name": "bot-activity-client",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Discord Activity (embedded web app) client for the Bot Bucks bot — multi-game arcade home screen, driving sim, visual card games, and a bank/investments dashboard. The server side (auth, economy API, realtime game rooms) is hosted by the Python bot (cogs/activity_api.py) and exposed through a single Cloudflare tunnel.",
+  "scripts": {
+    "dev": "vite",
+    "fetch-assets": "node scripts/fetch-assets.mjs",
+    "prebuild": "node scripts/fetch-assets.mjs",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@discord/embedded-app-sdk": "^2.0.0",
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "phaser": "^3.90.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "hls.js": "^1.5.0",
+    "three": "^0.169.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@types/three": "^0.169.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "fflate": "^0.8.3",
+    "jsdom": "^29.1.1",
+    "typescript": "^5.4.0",
+    "vite": "^5.4.0",
+    "vitest": "^2.1.9"
+  }
+}

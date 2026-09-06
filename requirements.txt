@@ -1,0 +1,65 @@
+# Canonical requirements file for the Discord bot.
+# All dependencies are pinned. Keep sorted alphabetically.
+aiohappyeyeballs==2.6.1
+aiohttp==3.13.4
+aiosignal==1.4.0
+attrs==26.1.0
+cffi==2.0.0
+davey==0.1.5
+discord.py==2.7.1
+frozenlist==1.8.0
+google-genai==1.69.0
+idna==3.11
+multidict==6.7.1
+ollama==0.6.1
+propcache==0.4.1
+pycparser==3.0
+PyNaCl>=1.5.0,<1.6
+python-dotenv==1.2.2
+yfinance>=0.2.36
+treys==0.1.8
+tzdata==2025.3
+yarl==1.23.0
+yt-dlp==2026.8.19
+# EJS challenge-solver scripts for yt-dlp's YouTube extraction — executed by
+# the deno runtime installed in the Containerfile. Both are required: without
+# them yt-dlp can't solve YouTube's JS challenges and playback intermittently 403s.
+yt-dlp-ejs==0.8.0
+
+# Assistant memory — Mem0 with local Ollama LLM + embedder, ChromaDB vector store
+mem0ai>=0.1.100
+chromadb>=0.5.0
+
+# Voice Professor — STT pipeline (Phase 1)
+# torch is NOT listed here — it is installed separately in the Containerfile
+# with the PyTorch CUDA 12.8 wheel index so the CUDA build is selected.
+# Pin these to exact versions after the first successful `podman build`:
+#   podman run --rm discord-bot:latest pip freeze | grep -E 'voice-recv|faster|silero|numpy|soxr'
+discord-ext-voice-recv==0.5.2a179
+faster-whisper>=1.0,<2
+silero-vad>=5.1,<6
+numpy>=1.26,<2
+soxr==1.1.0
+
+# Voice Professor — TTS pipeline (Phase 3)
+# tts_module itself is NOT installed here — it is bind-mounted at runtime:
+#   -v /home/<you>/tts_module/tts_module:/app/tts_module:Z
+# These are its pip dependencies, installed into the image at build time.
+kokoro==0.9.4
+misaki[en]>=0.9.4
+
+# RVC (Phase 5) — vendored Applio inference dependencies.
+# fairseq is intentionally absent: fails to build on Python 3.12.
+# The vendored rvc/ directory uses transformers for ContentVec instead.
+faiss-cpu>=1.7.4
+librosa>=0.10
+scipy>=1.11
+soundfile>=0.12
+torchcrepe>=0.0.22
+torchfcpe
+wget
+
+# dev/test dependencies
+pytest==9.0.2
+pytest-asyncio==1.3.0
+pytest-cov==7.1.0

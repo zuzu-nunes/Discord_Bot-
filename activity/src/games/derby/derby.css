@@ -1,0 +1,255 @@
+/* Live Derby — pari-mutuel horse betting. Scoped under .derby. */
+
+.derby {
+  --derby-gold: #f5c451;
+  --derby-green: #2f9e54;
+  --derby-red: #d8434b;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 760px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.derby .derby-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+.derby .derby-race-no {
+  font-weight: 700;
+  color: var(--derby-gold);
+}
+.derby .derby-pool {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.derby .derby-watchers {
+  opacity: 0.85;
+  font-size: 0.9rem;
+}
+
+/* ── Betting phase ─────────────────────────────────────────── */
+.derby .derby-horses {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.derby .derby-horse {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  padding: 10px 14px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  cursor: pointer;
+  color: inherit;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.derby .derby-horse:hover:not(:disabled) {
+  background: var(--glass-hover-bg);
+  border-color: var(--glass-border-strong);
+  box-shadow: var(--glass-shadow-hover);
+}
+.derby .derby-horse.picked {
+  border-color: var(--derby-gold);
+  background: var(--glass-bg-2);
+}
+.derby .derby-horse.mine {
+  border-color: var(--derby-green);
+}
+.derby .derby-horse:disabled {
+  cursor: default;
+}
+.derby .derby-horse-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.derby .derby-horse-emoji {
+  font-size: 1.5rem;
+}
+.derby .derby-horse-name {
+  font-weight: 700;
+  flex: 1;
+}
+.derby .derby-horse-odds {
+  font-weight: 600;
+  color: var(--derby-gold);
+}
+.derby .derby-horse-pool {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  opacity: 0.95;
+}
+.derby .derby-backers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.derby .derby-backer {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  font-size: 0.82rem;
+}
+.derby .derby-backer small {
+  opacity: 0.7;
+}
+
+.derby .derby-betform {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.derby .derby-yourbet {
+  text-align: center;
+  font-weight: 600;
+  color: var(--derby-green);
+}
+
+.derby .derby-start {
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 10px 22px;
+}
+
+/* ── Race track / lane animation ──────────────────────────── */
+.derby .derby-track {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #1d3b22, #224a2a);
+  border: 1px solid var(--border, #3a3c41);
+  transition: box-shadow 0.2s;
+}
+.derby .derby-track.photo-finish {
+  box-shadow: 0 0 0 3px var(--derby-gold), 0 0 24px var(--derby-gold);
+  animation: derby-flash 0.45s ease-out;
+}
+@keyframes derby-flash {
+  0% { background: linear-gradient(90deg, #1d3b22, #224a2a); }
+  40% { background: linear-gradient(90deg, #5a531f, #6e6326); }
+  100% { background: linear-gradient(90deg, #1d3b22, #224a2a); }
+}
+.derby .derby-lane {
+  position: relative;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.18);
+}
+.derby .derby-lane:last-child {
+  border-bottom: none;
+}
+.derby .derby-lane-name {
+  position: absolute;
+  left: 6px;
+  font-size: 0.78rem;
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 0;
+}
+.derby .derby-runner {
+  position: absolute;
+  font-size: 1.5rem;
+  z-index: 2;
+  will-change: left;
+}
+.derby .derby-finish {
+  position: absolute;
+  right: 4px;
+  font-size: 1.2rem;
+  z-index: 1;
+}
+.derby .derby-lane.winner .derby-lane-name {
+  color: var(--derby-gold);
+  opacity: 0.9;
+}
+
+/* ── Results ──────────────────────────────────────────────── */
+.derby .derby-results {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.derby .derby-winner-banner {
+  text-align: center;
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--derby-gold);
+  padding: 10px;
+  border-radius: var(--glass-radius);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+.derby .derby-refund {
+  text-align: center;
+  color: var(--derby-gold);
+  font-weight: 600;
+}
+.derby .derby-payouts {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.derby .derby-payouts th,
+.derby .derby-payouts td {
+  padding: 6px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border, #3a3c41);
+}
+.derby .derby-payouts th {
+  opacity: 0.7;
+  font-weight: 600;
+}
+.derby .derby-payouts tr.win td {
+  color: var(--derby-green);
+}
+.derby .derby-payouts tr.loss td {
+  color: var(--derby-red);
+}
+.derby .derby-settle {
+  text-align: center;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .derby .derby-runner {
+    transition: none !important;
+  }
+  .derby .derby-track.photo-finish {
+    animation: none;
+  }
+}

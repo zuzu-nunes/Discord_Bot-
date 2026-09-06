@@ -1,0 +1,437 @@
+% =============================================================================
+%  Open MCEconomic API --- setup guide for the Discord bot (server side)
+%
+%  Build:  pdflatex OPEN_MCECONOMIC_API_SETUP.tex   (twice, for the contents)
+%
+%  The wire protocol lives in the SUM mod repo as
+%  docs/OPEN_MCECONOMIC_API_SPECIFICATION. This document is operational: what to
+%  set on THIS side, and what each setting protects you from.
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage[margin=2.4cm,headheight=24pt]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{parskip}
+\usepackage[hidelinks]{hyperref}
+
+% ------------------------------------------------------------------ palette --
+\definecolor{omceInk}{HTML}{16232B}
+\definecolor{omceAccent}{HTML}{4A5BC4}
+\definecolor{omceAccentDark}{HTML}{3B49A0}
+\definecolor{omceRule}{HTML}{CFD3E8}
+\definecolor{omceWash}{HTML}{F3F4FB}
+\definecolor{omceWarnWash}{HTML}{FDF3E7}
+\definecolor{omceCodeBg}{HTML}{F8F9FC}
+\definecolor{omceString}{HTML}{9A3A2E}
+\definecolor{omceMuted}{HTML}{63687F}
+
+\color{omceInk}
+\hypersetup{colorlinks=true, linkcolor=omceAccentDark, urlcolor=omceAccentDark,
+  pdftitle={Open MCEconomic API --- Discord Bot Setup Guide}}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{omceAccentDark}}{\thesection}{0.7em}{}
+  [\vspace{-0.55em}{\color{omceRule}\rule{\linewidth}{0.6pt}}]
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{omceInk}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.6em}{0.7em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{omceRule}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\small\color{omceMuted}Open MCEconomic API --- Bot Setup}
+\fancyhead[R]{\small\color{omceMuted}Protocol 1.0}
+\fancyfoot[C]{\small\color{omceMuted}\thepage}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\keybox}[2]{%
+  \par\vspace{0.5em}\noindent
+  \colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+  \vspace{0.35em}\small #2\vspace{0.35em}\end{minipage}}\par\vspace{0.5em}}
+\newcommand{\note}[1]{\keybox{omceWash}{#1}}
+\newcommand{\warn}[1]{\keybox{omceWarnWash}{#1}}
+
+\setlist[itemize]{leftmargin=1.3em,itemsep=0.15em,topsep=0.35em}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=0.15em,topsep=0.35em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.25}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize\color{omceInk},
+  stringstyle=\color{omceString},
+  backgroundcolor=\color{omceCodeBg},
+  frame=leftline, framerule=1.6pt, rulecolor=\color{omceRule},
+  framesep=7pt, xleftmargin=10pt, aboveskip=0.9em, belowskip=0.9em,
+  columns=fullflexible, keepspaces=true, breaklines=true,
+}
+
+% =============================================================================
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{3.2cm}
+{\color{omceRule}\rule{\linewidth}{1.2pt}}\\[1.2em]
+{\Huge\bfseries\color{omceAccentDark} Open MCEconomic API\par}
+\vspace{0.6em}
+{\LARGE\color{omceInk} Discord Bot Setup Guide\par}
+\vspace{0.9em}
+{\color{omceRule}\rule{\linewidth}{1.2pt}}\\[2.6em]
+
+\begin{tabular}{r@{\hspace{1.2em}}l}
+\color{omceMuted}Role        & Economy \textbf{service} (the authority)\\
+\color{omceMuted}Protocol    & Open MCEconomic API 1.0\\
+\color{omceMuted}Specification & SUM repo, \code{docs/OPEN\_MCECONOMIC\_API\_SPECIFICATION}\\
+\color{omceMuted}Companion   & \code{docs/MINECRAFT\_ECONOMY.md}\\
+\end{tabular}
+
+\vspace{3.2cm}
+\begin{minipage}{0.82\linewidth}
+\small\color{omceMuted}
+This bot can act as the authoritative owner of player \textbf{bank accounts} for a Minecraft
+server, so one balance is reachable from Discord and from an in-game ATM. This guide covers
+turning that on, the policy switches that decide which servers you will serve, and how Minecraft
+money is kept out of the game statistics.
+\end{minipage}
+\vfill
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =============================================================================
+\section{What gets connected}
+
+There are two wallets and one shared bank:
+
+\begin{lstlisting}
+Minecraft wallet  <--in-game ATM-->  BANK  <--!deposit / !withdraw-->  Discord wallet
+\end{lstlisting}
+
+\begin{tabularx}{\linewidth}{L{3.6cm} X}
+\toprule
+\textbf{Balance} & \textbf{What it is}\\
+\midrule
+Minecraft wallet & Bills in a player's inventory and their in-game spending money. Local to the
+  game; this bot never sees it.\\
+\textbf{Bank}    & \code{EconomyLedger} bank balance. \textbf{The only thing the bridge touches.}\\
+Discord wallet   & \code{ServerLeaderboard} currency --- what casino games stake.\\
+\bottomrule
+\end{tabularx}
+
+The bank is the meeting point because both sides already treat it the same way: savings you
+deliberately move in and out of.
+
+\warn{Bridging the \emph{wallets} instead would mean a shop purchase in Minecraft could change a
+player's gambling stake mid-hand, and every casino game would be racing a Minecraft server for the
+same number.}
+
+\note{\textbf{Inflation surface.} Connecting the economies makes Minecraft both a faucet and a
+sink for this one. Money earned in game can be deposited here, and money earned here can be
+withdrawn into the game. Watch \code{!bank} totals after enabling it.}
+
+% =============================================================================
+\section{Turning it on}
+
+\subsection{Environment variables}
+
+\begin{tabularx}{\linewidth}{L{6.4cm} L{2.0cm} X}
+\toprule
+\textbf{Variable} & \textbf{Default} & \textbf{Meaning}\\
+\midrule
+\code{MC\_ECONOMY\_SECRET} & \emph{unset} &
+  Bearer token the Minecraft server must send. \textbf{The bridge is inert until this is set.}\\
+\code{MC\_ECONOMY\_REQUIRE\_ONLINE\_MODE} & \code{true} &
+  Refuse servers running \code{online-mode=false}.\\
+\code{MC\_ECONOMY\_ALLOW\_INTEGRATED} & \code{false} &
+  Refuse single-player and LAN worlds.\\
+\bottomrule
+\end{tabularx}
+
+Generate a token:
+
+\begin{lstlisting}
+python -c "import secrets; print(secrets.token_urlsafe(32))"
+\end{lstlisting}
+
+Use a \textbf{different token per Minecraft server}, so one compromised server can be revoked on
+its own.
+
+\subsection{It rides on the Activity API}
+
+Routes are served under \code{/api/economic/v1} by the Activity API's aiohttp app, so one tunnel
+covers the Activity client and the game server.
+
+\warn{\code{ACTIVITY\_API\_SECRET} must therefore \emph{also} be set, or nothing is listening at
+all. The two tokens are separate and the Minecraft server never learns the Activity's.}
+
+\begin{tabularx}{\linewidth}{L{6.4cm} L{2.6cm} X}
+\toprule
+\textbf{Variable} & \textbf{Default} & \textbf{Meaning}\\
+\midrule
+\code{ACTIVITY\_API\_SECRET} & \emph{unset} & Starts the HTTP server at all.\\
+\code{ACTIVITY\_API\_HOST}   & \code{127.0.0.1} & Bind address.\\
+\code{ACTIVITY\_API\_PORT}   & \code{8765} & Port.\\
+\bottomrule
+\end{tabularx}
+
+The default bind is loopback, so put a reverse proxy or tunnel in front of it for TLS. The
+Minecraft client refuses a plaintext URL unless its operator deliberately opts out, so in practice
+you need \textbf{HTTPS terminated somewhere}.
+
+\subsection{Verifying it works}
+
+\begin{lstlisting}
+curl -s https://your-host/api/economic/v1/health \
+  -H "Authorization: Bearer $MC_ECONOMY_SECRET" \
+  -H "X-MCE-Protocol-Version: 1.0" \
+  -H "X-MCE-Environment: dedicated" \
+  -H "X-MCE-Online-Mode: true"
+\end{lstlisting}
+
+A healthy response declares the currency, capabilities and limits. Without the headers you should
+get \code{401} or \code{403} --- both are correct, and worth checking, because \code{/health}
+deliberately requires authentication so capabilities are not readable anonymously.
+
+% =============================================================================
+\section{Policy: which servers you will serve}
+
+\subsection{Online mode}
+
+\warn{A Minecraft server running \code{online-mode=false} does \textbf{not} authenticate players
+against Mojang. Anyone can join under any username and receive that username's UUID, so a UUID
+from such a server is an unverified claim and ``whose balance is this'' has no answer.}
+
+This is refused by default. Turning it off means trusting the server operator completely --- their
+players can claim each other's accounts.
+
+\subsection{Single-player worlds}
+
+Opening a single-player world starts a full server inside the game client. Refused by default so a
+local save cannot spend a shared balance. Enable it only for testing an integration.
+
+Either refusal returns \code{403 ENVIRONMENT\_REJECTED} with \code{details.reason} naming which
+policy applied, and applies to \code{/health} too --- so a server you will never serve finds out at
+startup rather than on a player's first purchase.
+
+% =============================================================================
+\section{Linking accounts}
+
+A Minecraft UUID must be bound to a Discord user before money can move.
+
+\begin{tabularx}{\linewidth}{L{4.4cm} X}
+\toprule
+\textbf{Command} & \textbf{Effect}\\
+\midrule
+\code{!mclink <uuid>} & Bind a Minecraft account.\\
+\code{!mclink}        & Show the current link.\\
+\code{!mclink help}   & Usage and where to find a UUID.\\
+\code{!mcunlink}      & Remove it. The balance is untouched.\\
+\bottomrule
+\end{tabularx}
+
+\note{It takes a \textbf{UUID}, not a username. Minecraft names change and are re-issued, so
+resolving one at link time would silently bind the wrong account later. Players can find theirs at
+\href{https://namemc.com}{namemc.com}.}
+
+The mapping is strictly one-to-one in both directions, and re-linking retires the previous UUID.
+Money moves between these two identities: a many-to-one mapping would either let two people spend
+one balance or strand funds under an identity nobody owns.
+
+An unlinked player is not an error. \code{/resolveAccounts} returns \code{resolved: false} with a
+linking instruction, which the Minecraft server relays verbatim into the player's chat.
+
+Store: \code{data/minecraft\_links.json}, owned by the Economy cog as \code{self.mc\_links}.
+
+% =============================================================================
+\section{Keeping game statistics clean}
+
+Minecraft money is real, but it is not \emph{play}. Three mechanisms keep it out of the numbers
+that describe how people are doing at games.
+
+\begin{tabularx}{\linewidth}{L{5.0cm} X}
+\toprule
+\textbf{Surface} & \textbf{Mechanism}\\
+\midrule
+\code{!house} profit & Audit entries use the \code{minecraft} game key, listed in
+  \code{GamblingAudit.\_NON\_GAMBLING\_KEYS}.\\
+Interest, realised P\&L, investment figures & Ledger entries use their own \code{minecraft\_*}
+  transaction types. Every aggregation in \code{cogs/economy.py} filters by a \emph{named} type, so
+  these are invisible to all of them.\\
+Per-game win/loss records & Never written. Those are updated by the games themselves; the bridge
+  does not call them.\\
+\bottomrule
+\end{tabularx}
+
+\code{minecraft} is deliberately \textbf{not} in \code{KNOWN\_GAMES} --- it is not playable, so it
+must not appear in game enable/disable state or anything keyed off that dict.
+
+\note{\textbf{Wealth leaderboards do include this money}, which is correct: it is genuinely the
+player's balance, however they earned it.}
+
+\subsection{Transaction types}
+
+\begin{tabularx}{\linewidth}{L{5.0cm} X}
+\toprule
+\textbf{Type} & \textbf{Meaning}\\
+\midrule
+\code{minecraft\_deposit}    & Money moved from the game into the bank.\\
+\code{minecraft\_withdrawal} & Money moved from the bank into the game.\\
+\code{minecraft\_reversal}   & A transaction the game asked to void.\\
+\bottomrule
+\end{tabularx}
+
+The game's own type (\code{atm\_deposit}, \code{shop\_payout}, \ldots) is preserved verbatim in the
+entry's \code{details} and the audit entry's \code{outcome}. Reducing every movement to a signed
+integer would lose \emph{why} it happened, which is most of the value of an audit trail.
+
+These appear in a player's \code{!bank} history and in \code{!audit} --- exactly where an audit
+trail belongs. They are invisible only to the \emph{statistical} aggregations above.
+
+\subsection{Adding a new non-game key later}
+
+If you add another audit key that is not a wager, add it to \code{\_NON\_GAMBLING\_KEYS} too, or
+\code{!house} will start counting it as casino profit. That frozenset is the single control point.
+
+% =============================================================================
+\section{Currency scale}
+
+Bucks are whole numbers, so the protocol's minor unit \emph{is} a Buck and this service declares
+\code{minorUnitDigits: 0}.
+
+The Minecraft client reads that from \code{/health} and snaps every transfer \textbf{down} to a
+whole Buck before either side moves, leaving the odd change in the player's in-game wallet. A
+player depositing \$354.50 moves \$354 here and keeps 50c in game.
+
+\warn{Do not declare a finer scale than the ledger actually stores. \code{EconomyLedger} is integer
+throughout (\code{get\_bank\_balance() -> int}, \code{deposit(amount: int)}), so claiming
+\code{minorUnitDigits: 2} would silently floor every fractional deposit to zero cents. A capability
+declaration must never be able to lie about what the storage does.}
+
+Supporting cents would mean converting the ledger to integer cents throughout --- bank, bonds,
+stocks, casino stakes and leaderboards --- after which the declaration could change truthfully.
+
+% =============================================================================
+\section{Correctness notes}
+
+\subsection{Idempotency}
+
+A Minecraft server times out and retries. Without idempotency a retried purchase is
+indistinguishable from a new one and the player is charged twice.
+
+Keys are stored with the response they produced (\code{data/mc\_idempotency.json}, 72 hours). A
+replay returns the stored answer; a key reused with a \emph{different} body is rejected outright.
+Bodies are compared by a hash of the meaningful fields rather than raw bytes, because the protocol
+does not guarantee stable JSON key ordering across retries --- a byte comparison would reject a
+client's own honest retry.
+
+\subsection{Recovery must be definitive}
+
+\code{GET /getTransaction} is how a client asks ``did this actually apply?'' after a timeout. A
+\code{404} is its signal that it may safely retry from scratch, so that response must only ever
+mean \emph{never applied}. If the store were unreadable the correct answer would be \code{503}.
+
+\subsection{Account versions}
+
+Every balance change bumps \code{accounts[uid]["version"]} inside \code{EconomyLedger.\_record\_tx},
+which all mutations already funnel through. The protocol requires it so a Minecraft server can
+discard a balance response that arrives out of order --- without it, a slow batch read landing
+after a fast transaction would roll a player's balance backwards in game.
+
+\subsection{Rollback detection}
+
+\code{X-MCE-World-Seq} is a counter stored in the Minecraft world save. A restored backup takes it
+back down, so a sequence at or below one already recorded means in-world state reverted while this
+ledger did not --- the classic duplication exploit.
+
+\note{The bridge \textbf{logs an error and keeps serving} rather than refusing. A legitimate
+restore after hardware failure produces an identical signal and needs a human decision. Watch for
+\code{[mc-economy] World \ldots reported sequence} in the logs.}
+
+% =============================================================================
+\section{What is implemented}
+
+Core profile plus \code{void} and \code{events}:
+
+\begin{tabularx}{\linewidth}{L{5.4cm} X}
+\toprule
+\textbf{Endpoint} & \textbf{Notes}\\
+\midrule
+\code{GET /health}              & Currency, capabilities, limits. Requires auth.\\
+\code{GET /getRequiredHeaders}  & Publishes the header policy.\\
+\code{POST /resolveAccounts}    & UUID $\to$ Discord id.\\
+\code{POST /getBalances}        & Batch read.\\
+\code{GET /getBalance}          & Single-account read.\\
+\code{POST /processTransaction} & The core operation. Idempotent.\\
+\code{GET /getTransaction}      & Recovery after a timeout.\\
+\code{POST /voidTransaction}    & Reversal, as its own append-only entry.\\
+\code{GET /getEvents}           & Change feed, so Discord-side changes reach the game.\\
+\bottomrule
+\end{tabularx}
+
+Declared \code{false} in \code{/health} so clients use their own fallbacks: \code{holds},
+\code{fees}, \code{setBalance}, \code{ledger}, \code{leaderboard}, \code{preflight},
+\code{negativeBalances}.
+
+% =============================================================================
+\section{Troubleshooting}
+
+\begin{longtable}{L{5.4cm} L{9.8cm}}
+\toprule
+\textbf{Symptom} & \textbf{Cause and fix}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symptom} & \textbf{Cause and fix}\\
+\midrule
+\endhead
+\code{404} on every endpoint &
+  \code{MC\_ECONOMY\_SECRET} is unset, so routes were never registered. Restart after setting it.\\
+Nothing listening at all &
+  \code{ACTIVITY\_API\_SECRET} is unset --- the HTTP server itself never starts.\\
+\code{401 UNAUTHENTICATED} &
+  Token mismatch between this bot and the Minecraft server's \code{authToken}.\\
+\code{403 ENVIRONMENT\_REJECTED} &
+  Policy refused that server. \code{details.reason} says \code{online\_mode\_required} or
+  \code{integrated\_server\_refused}.\\
+\code{409 ACCOUNT\_NOT\_LINKED} &
+  Expected for a new player. They run \code{!mclink <uuid>}.\\
+In-game ATM says \emph{Bank unavailable} &
+  Same cause: no account resolved yet for that player.\\
+\code{!house} looks wrong after enabling &
+  Check \code{minecraft} is still in \code{\_NON\_GAMBLING\_KEYS}.\\
+\code{[mc-economy] World \ldots reported sequence} &
+  Possible world rollback on the Minecraft side. Investigate before trusting further transactions
+  from that world.\\
+\bottomrule
+\end{longtable}
+
+% =============================================================================
+\section{Before going live}
+
+\begin{itemize}[label=$\square$]
+\item \code{MC\_ECONOMY\_SECRET} is set, and is \textbf{not} the same token as any other Minecraft
+      server's.
+\item \code{MC\_ECONOMY\_REQUIRE\_ONLINE\_MODE} is \code{true}.
+\item \code{MC\_ECONOMY\_ALLOW\_INTEGRATED} is \code{false}.
+\item HTTPS is terminated in front of the bot; nothing reaches it in plaintext from outside.
+\item \code{minecraft} is in \code{\_NON\_GAMBLING\_KEYS} and \textbf{not} in \code{KNOWN\_GAMES}.
+\item A test player has linked, deposited and withdrawn, and the amounts match on both sides.
+\item \code{!house} is unchanged by that test.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,137 @@
+/* Sign-in page for the arcade's public web address (no Discord iframe, so the
+   SDK can't run — see WebLanding.tsx). Shares the splash's brand vocabulary:
+   the gold wordmark, the bobbing slot machine and the suit row, so arriving here
+   from a link feels like the same product as the activity itself. */
+.wl {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px 18px calc(24px + env(safe-area-inset-bottom, 0px));
+  overflow: hidden;
+}
+.wl-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(90vw, 620px);
+  height: min(90vw, 620px);
+  transform: translate(-50%, -60%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242, 201, 76, 0.22), transparent 65%);
+  filter: blur(24px);
+  animation: wl-pulse 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes wl-pulse {
+  0%, 100% { opacity: 0.55; transform: translate(-50%, -60%) scale(0.96); }
+  50%      { opacity: 1;    transform: translate(-50%, -60%) scale(1.05); }
+}
+
+.wl-card {
+  position: relative;
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 34px 26px 26px;
+  text-align: center;
+  background: var(--glass-bg-strong, rgba(35, 37, 51, 0.92));
+  border: 1px solid var(--glass-border, #3a3d4d);
+  border-radius: 18px;
+  box-shadow: var(--glass-shadow, 0 6px 22px rgba(0, 0, 0, 0.34));
+}
+
+.wl-emoji {
+  font-size: 68px;
+  line-height: 1;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.6));
+  animation: wl-bob 2.6s ease-in-out infinite;
+}
+@keyframes wl-bob {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50%      { transform: translateY(-8px) rotate(4deg); }
+}
+
+.wl-word {
+  margin: 0;
+  font-size: clamp(26px, 7vw, 38px);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  background: linear-gradient(100deg, #f2c94c 0%, #fff3c4 18%, #f2c94c 36%, #e0922f 60%, #f2c94c 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 24px rgba(242, 201, 76, 0.22);
+  animation: wl-shimmer 2.8s linear infinite;
+}
+@keyframes wl-shimmer { to { background-position: -250% 0; } }
+
+.wl-suit { display: flex; gap: 13px; font-size: 15px; }
+.wl-suit span:nth-child(1), .wl-suit span:nth-child(4) { color: #cfd3dc; opacity: 0.55; }
+.wl-suit span:nth-child(2), .wl-suit span:nth-child(3) { color: #e2575f; opacity: 0.55; }
+
+.wl-tag {
+  margin: 0 0 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #c9cdd6;
+}
+
+/* ── Buttons ── */
+.wl-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 18px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.wl-btn-discord { background: #5865f2; }
+.wl-btn-discord:hover:not(:disabled) { background: #4752c4; }
+.wl-btn-discord:disabled { opacity: 0.45; cursor: not-allowed; }
+.wl-discord-mark { width: 22px; height: 22px; flex: 0 0 auto; }
+
+.wl-btn-ghost {
+  background: transparent;
+  border-color: var(--border, #3a3d4d);
+  color: #e7e9f0;
+  font-weight: 500;
+}
+.wl-btn-ghost:hover { background: rgba(255, 255, 255, 0.06); border-color: #4d5162; }
+
+.wl-soon {
+  margin: -6px 0 0;
+  font-size: 12px;
+  color: var(--muted, #9aa3b2);
+}
+.wl-note {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted, #9aa3b2);
+}
+.wl-foot {
+  position: relative;
+  font-size: 12px;
+  color: var(--muted, #9aa3b2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wl-glow, .wl-emoji, .wl-word { animation: none; }
+  .wl-word { background-position: 0 0; }
+}

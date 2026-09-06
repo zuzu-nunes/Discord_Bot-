@@ -1,0 +1,352 @@
+.og-root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-height: 100dvh;
+  background: #04040f;
+  color: #e8e8ff;
+  font-family: inherit;
+  user-select: none;
+}
+
+/* ── Lobby / picker ─────────────────────────────────────────────────────────── */
+
+.og-lobby {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 28px 20px;
+  max-width: 480px;
+  width: 100%;
+}
+
+.og-title {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-align: center;
+  background: linear-gradient(135deg, #4af, #af4fff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.og-subtitle {
+  font-size: 0.85rem;
+  color: #99a;
+  text-align: center;
+  margin-top: -10px;
+}
+
+.og-mode-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  width: 100%;
+}
+
+.og-mode-card {
+  background: var(--glass-bg);
+  border: 1.5px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 20px 14px;
+  cursor: pointer;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  transition: border-color 0.15s, transform 0.1s, background 0.2s ease, box-shadow 0.2s ease;
+  text-align: center;
+}
+
+.og-mode-card:hover {
+  background: var(--glass-hover-bg);
+  border-color: var(--glass-border-strong);
+  box-shadow: var(--glass-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.og-mode-card .emoji { font-size: 2.2rem; display: block; margin-bottom: 8px; }
+.og-mode-card .label { font-weight: 600; font-size: 1rem; }
+.og-mode-card .desc  { font-size: 0.75rem; color: #889; margin-top: 4px; }
+
+/* ── Stake row ──────────────────────────────────────────────────────────────── */
+
+.og-stake-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  justify-content: center;
+}
+
+.og-stake-row label { font-size: 0.85rem; color: #99a; }
+
+.og-stake-input {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  color: #e8e8ff;
+  font-size: 1rem;
+  padding: 6px 12px;
+  width: 90px;
+  text-align: center;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.og-stake-input:focus { outline: none; border-color: var(--glass-border-strong); }
+
+/* ── Buttons ────────────────────────────────────────────────────────────────── */
+
+.og-btn {
+  padding: 10px 26px;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.15s;
+}
+
+.og-btn:active { transform: scale(0.96); }
+.og-btn:disabled { opacity: 0.4; cursor: default; }
+
+.og-btn-primary {
+  background: linear-gradient(135deg, #448cf0, #9a44f0);
+  color: #fff;
+}
+
+.og-btn-secondary {
+  background: var(--glass-bg-2);
+  color: #b8b8ee;
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.og-btn-secondary:hover:not(:disabled) {
+  background: var(--glass-hover-bg);
+  border-color: var(--glass-border-strong);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+.og-btn-danger {
+  background: #3a1a1a;
+  color: #f88;
+  border: 1px solid #633;
+}
+
+/* ── Player list (lobby) ────────────────────────────────────────────────────── */
+
+.og-player-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.og-player-row {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+
+.og-player-row .you-badge {
+  font-size: 0.7rem;
+  background: #224;
+  color: #88f;
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+/* ── HUD (in-game overlay) ──────────────────────────────────────────────────── */
+
+.og-game-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+}
+
+.og-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 760px;
+  padding: 8px 14px;
+  background: #07071a;
+  border-bottom: 1px solid #1a1a3a;
+  font-size: 0.82rem;
+  flex-wrap: wrap;
+  gap: 6px;
+  position: relative;
+  z-index: 20;
+  pointer-events: auto;
+}
+
+.og-hud-hole {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #88bbff;
+}
+
+.og-hud-par { color: #99a; }
+
+.og-hud-strokes {
+  font-weight: 600;
+  color: #fff;
+}
+
+.og-hud-scores {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.og-score-chip {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.og-score-chip.is-you {
+  border-color: var(--glass-border-strong);
+  background: var(--glass-bg-2);
+  color: #aaf;
+}
+
+.og-score-chip.is-turn { border-color: var(--glass-border-strong); color: #ccf; }
+.og-score-chip.is-done { color: #6a6a8a; }
+
+/* ── Turn banner ─────────────────────────────────────────────────────────────  */
+
+.og-turn-banner {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 6px 18px;
+  font-size: 0.82rem;
+  color: #99a;
+  text-align: center;
+  width: 100%;
+  max-width: 760px;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+
+.og-turn-banner.is-yours { border-color: var(--glass-border-strong); color: #aaf; }
+
+/* ── Level info bar ─────────────────────────────────────────────────────────── */
+
+.og-level-bar {
+  width: 100%;
+  max-width: 760px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 14px;
+  font-size: 0.78rem;
+  color: #668;
+  background: #04040e;
+}
+
+.og-level-name { color: #8898cc; font-weight: 600; }
+
+/* ── Scorecard (gameover) ───────────────────────────────────────────────────── */
+
+.og-scorecard {
+  width: 100%;
+  max-width: 540px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  overflow: hidden;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+
+.og-scorecard table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.og-scorecard th {
+  background: #0e0e28;
+  padding: 8px 10px;
+  color: #778;
+  font-weight: 600;
+  border-bottom: 1px solid #223;
+}
+
+.og-scorecard td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #1a1a2e;
+  color: #ccd;
+  text-align: center;
+}
+
+.og-scorecard tr:last-child td { border-bottom: none; }
+.og-scorecard .winner-row td { color: #aaf; background: #0d0d26; }
+
+.og-scorecard .under-par { color: #4af; font-weight: 600; }
+.og-scorecard .over-par  { color: #f88; }
+.og-scorecard .at-par    { color: #aaa; }
+
+/* ── Canvas wrapper ─────────────────────────────────────────────────────────── */
+
+.og-canvas-wrap {
+  width: 100%;
+  max-width: 760px;
+  aspect-ratio: 760 / 520;
+  overflow: hidden;
+  border-radius: 0 0 8px 8px;
+}
+
+.og-canvas-wrap canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* ── Solo best-score strip ──────────────────────────────────────────────────── */
+
+.og-best-strip {
+  font-size: 0.75rem;
+  color: #667;
+  text-align: center;
+  padding: 4px;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────────── */
+
+@media (max-width: 480px) {
+  .og-title { font-size: 1.5rem; }
+  .og-mode-cards { grid-template-columns: 1fr; }
+  .og-hud { font-size: 0.74rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .og-mode-card { transition: none; }
+}

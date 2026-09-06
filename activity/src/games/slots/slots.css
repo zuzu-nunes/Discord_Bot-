@@ -1,0 +1,136 @@
+/* Slot machine cabinet — gold frame, glass window, 3 rolling reel columns.
+   The middle row is the payline; neighbors give the strip depth. */
+
+.slot-cabinet {
+  max-width: 360px;
+  margin: 16px auto 6px;
+  padding: 14px 16px 16px;
+  border-radius: 18px;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.10), rgba(0, 0, 0, 0.25)),
+    linear-gradient(180deg, #8a6d1f, #5a4413);
+  border: 1px solid #b08d2e;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 235, 170, 0.35),
+    0 10px 28px rgba(0, 0, 0, 0.5);
+}
+
+.slot-marquee {
+  text-align: center;
+  font-weight: 900;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  color: #ffe08a;
+  text-shadow: 0 0 8px rgba(242, 201, 76, 0.55), 0 1px 2px rgba(0, 0, 0, 0.8);
+  margin-bottom: 10px;
+}
+
+.slot-window {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  padding: 10px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #101218, #1c1f2a 30%, #1c1f2a 70%, #101218);
+  border: 2px solid #2c2410;
+  box-shadow: inset 0 4px 14px rgba(0, 0, 0, 0.7);
+}
+
+/* Payline markers on the glass */
+.slot-window::before,
+.slot-window::after {
+  content: "▸";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-54%);
+  font-size: 16px;
+  color: #f2c94c;
+  text-shadow: 0 0 6px rgba(242, 201, 76, 0.8);
+  pointer-events: none;
+  z-index: 2;
+}
+.slot-window::before { left: 3px; }
+.slot-window::after { right: 3px; content: "◂"; }
+
+.slot-reel {
+  display: flex;
+  flex-direction: column;
+  width: 84px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #b9bec9, #f4f6fa 28%, #ffffff 50%, #f4f6fa 72%, #b9bec9);
+  box-shadow: inset 0 0 0 1px #80869404, inset 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.slot-cell {
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+}
+
+.slot-cell.mid {
+  font-size: 38px;
+  height: 62px;
+}
+
+.slot-cell.dim { opacity: 0.45; filter: saturate(0.7); }
+
+.slot-reel.spinning .slot-cell { filter: blur(1.6px); }
+.slot-reel.spinning { animation: slot-shake 0.09s linear infinite alternate; }
+@keyframes slot-shake {
+  from { transform: translateY(-2px); }
+  to { transform: translateY(2px); }
+}
+
+.slot-reel.landed { animation: slot-land 0.3s cubic-bezier(0.2, 1.6, 0.4, 1); }
+@keyframes slot-land {
+  0% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+/* Winning payline flash */
+.slot-cabinet.win .slot-cell.mid {
+  animation: slot-win 0.5s ease-in-out 3;
+  border-radius: 6px;
+}
+@keyframes slot-win {
+  0%, 100% { background: transparent; box-shadow: none; }
+  50% { background: rgba(242, 201, 76, 0.45); box-shadow: 0 0 14px rgba(242, 201, 76, 0.8); }
+}
+
+.slot-legend {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: #f7e3ad;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slot-reel.spinning, .slot-reel.landed, .slot-cabinet.win .slot-cell.mid {
+    animation: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .slot-cabinet { max-width: 300px; }
+  .slot-reel { width: 68px; }
+  .slot-cell { height: 44px; font-size: 24px; }
+  .slot-cell.mid { height: 52px; font-size: 31px; }
+}
+
+/* Scale up on expanded windows */
+@media (min-width: 980px) and (min-height: 720px) {
+  .slot-cabinet { max-width: 460px; padding: 18px 20px 20px; }
+  .slot-marquee { font-size: 18px; }
+  .slot-window { gap: 10px; padding: 13px; }
+  .slot-reel { width: 110px; }
+  .slot-cell { height: 70px; font-size: 40px; }
+  .slot-cell.mid { height: 80px; font-size: 50px; }
+  .slot-legend { font-size: 14px; }
+}

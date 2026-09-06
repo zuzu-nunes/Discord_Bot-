@@ -1,0 +1,408 @@
+/* solitaire.css — scoped styles for Daily Solitaire (Klondike on felt).
+   All rules are prefixed .sol- so nothing leaks into other games. */
+
+.sol-root {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 8px;
+}
+.sol-loading {
+  text-align: center;
+  color: var(--text-muted, #9aa0aa);
+  margin: 40px 0;
+}
+
+/* ── HUD bar ───────────────────────────────────────────────────────────── */
+.sol-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.sol-hud {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 13px;
+}
+.sol-stat {
+  font-weight: 700;
+  color: #ffd27a;
+}
+.sol-deal {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 12px;
+  font-style: italic;
+}
+
+.sol-btn {
+  background: var(--glass-bg);
+  color: #fff;
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  padding: 6px 12px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.sol-btn:hover:not(:disabled) {
+  background: var(--glass-hover-bg);
+  border-color: var(--glass-border-strong);
+  box-shadow: var(--glass-shadow-hover);
+}
+.sol-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.sol-btn.primary {
+  background: #2f7d4f;
+  border-color: #37a063;
+}
+.sol-btn.primary:hover:not(:disabled) {
+  background: #37a063;
+  border-color: #4ec27e;
+}
+.sol-link {
+  background: none;
+  border: none;
+  color: #8fb4ff;
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: 12px;
+  margin-left: 6px;
+}
+
+/* ── felt overrides ────────────────────────────────────────────────────── */
+.sol-table {
+  --felt: #186b3e;
+  max-width: 720px;
+}
+.sol-felt {
+  padding: 16px 12px 20px;
+  border-radius: 96px / 64px;
+  gap: 14px;
+}
+
+/* ── slots & cards ─────────────────────────────────────────────────────── */
+.sol-card {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 56px;
+  border-radius: 6px;
+}
+.sol-back {
+  background: repeating-linear-gradient(45deg, #2a3f7a, #2a3f7a 5px, #1c2c57 5px, #1c2c57 10px);
+  border: 1px solid #4159a8;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+.sol-back.sm {
+  height: 22px;
+  min-width: 40px;
+}
+
+.sol-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-width: 44px;
+  height: 60px;
+  border-radius: 8px;
+  border: 1px dashed rgba(255, 255, 255, 0.28);
+  background: rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  padding: 2px;
+  color: rgba(255, 255, 255, 0.5);
+}
+.sol-slot.sel {
+  outline: 3px solid #ffd54a;
+  outline-offset: 1px;
+  box-shadow: 0 0 14px rgba(255, 213, 74, 0.6);
+}
+.sol-stock {
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+.sol-count {
+  position: absolute;
+  bottom: 2px;
+  right: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 1px 2px #000;
+}
+.sol-recycle {
+  font-size: 24px;
+  color: rgba(255, 255, 255, 0.7);
+}
+.sol-empty,
+.sol-suit-ghost,
+.sol-empty-col {
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.4);
+}
+.sol-foundation.red .sol-suit-ghost {
+  color: rgba(255, 120, 120, 0.5);
+}
+
+/* ── top row layout ────────────────────────────────────────────────────── */
+.sol-top {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.sol-stock-area,
+.sol-foundations {
+  display: flex;
+  gap: 8px;
+}
+
+/* ── tableau ───────────────────────────────────────────────────────────── */
+.sol-tableau {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  width: 100%;
+  align-items: start;
+}
+.sol-col {
+  position: relative;
+  min-height: 80px;
+  display: flex;
+  flex-direction: column;
+}
+.sol-col.empty {
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  min-height: 60px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+/* Fanned overlap: each stacked card peeks below the one above it. */
+.sol-stacked {
+  margin-top: -38px;
+}
+.sol-col > .sol-stacked:first-child {
+  margin-top: 0;
+}
+.sol-up {
+  cursor: pointer;
+  border-radius: 6px;
+}
+.sol-up.sel .pcard {
+  outline: 3px solid #ffd54a;
+  box-shadow: 0 0 12px rgba(255, 213, 74, 0.7);
+}
+.sol-up:hover:not(.sel) .pcard {
+  filter: brightness(1.08);
+}
+
+/* ── controls ──────────────────────────────────────────────────────────── */
+.sol-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 10px 0;
+  min-height: 24px;
+}
+.sol-selnote {
+  font-size: 13px;
+  color: #ffd27a;
+  font-weight: 600;
+}
+.sol-error {
+  color: #ff9d9d;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* ── stuck banner ──────────────────────────────────────────────────────── */
+.sol-stuck {
+  margin: 8px auto;
+  max-width: 460px;
+  text-align: center;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #332811;
+  border: 1px solid #8a6d1f;
+  color: #ffd27a;
+  font-weight: 700;
+}
+
+/* ── win / leaderboard overlay ─────────────────────────────────────────── */
+.sol-winwrap {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  overflow: hidden;
+}
+.sol-wincard {
+  position: relative;
+  z-index: 2;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+  padding: 22px 26px;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+}
+.sol-wincard h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+.sol-reward {
+  font-size: 22px;
+  font-weight: 900;
+  color: #57f287;
+  margin: 6px 0;
+}
+.sol-receipt {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted, #9aa0aa);
+  margin-top: 2px;
+}
+.sol-winmoves {
+  color: var(--text-muted, #9aa0aa);
+  margin: 0 0 12px;
+}
+.sol-winbtns {
+  margin-top: 14px;
+}
+
+/* cascade celebration */
+.sol-cascade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.sol-bouncer {
+  position: absolute;
+  top: -10%;
+  font-size: 34px;
+  animation: sol-bounce 1.8s cubic-bezier(0.3, 0, 0.4, 1) infinite;
+}
+@keyframes sol-bounce {
+  0% {
+    transform: translateY(-20vh) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  60% {
+    transform: translateY(70vh) rotate(220deg);
+  }
+  75% {
+    transform: translateY(55vh) rotate(260deg);
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0.4;
+  }
+}
+
+/* ── leaderboard table ─────────────────────────────────────────────────── */
+.sol-board {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 4px 0;
+}
+.sol-board th,
+.sol-board td {
+  padding: 5px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--border, #2c2f38);
+}
+.sol-board th {
+  color: var(--text-muted, #9aa0aa);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.sol-board td:last-child,
+.sol-board th:last-child {
+  text-align: right;
+  font-weight: 700;
+}
+.sol-board tr.me {
+  background: rgba(88, 101, 242, 0.18);
+}
+.sol-noboard {
+  color: var(--text-muted, #9aa0aa);
+  font-style: italic;
+  margin: 10px 0;
+}
+
+/* ── reduced motion ────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .sol-bouncer {
+    animation: none;
+    display: none;
+  }
+}
+
+/* ── responsive (~400px Discord panels): smaller cards & tighter fan ────── */
+@media (max-width: 480px) {
+  .sol-felt {
+    padding: 12px 6px 16px;
+  }
+  .sol-tableau {
+    gap: 3px;
+  }
+  .sol-card,
+  .sol-slot {
+    min-width: 30px;
+  }
+  .sol-slot {
+    height: 48px;
+  }
+  .sol-card {
+    height: 44px;
+  }
+  .sol-back.sm {
+    height: 16px;
+    min-width: 30px;
+  }
+  .sol-stacked {
+    margin-top: -32px;
+  }
+  /* PlayingCard faces inside the solitaire tree shrink to fit 7 columns. */
+  .sol-root .pcard {
+    min-width: 30px;
+    height: 44px;
+    font-size: 13px;
+    padding: 0 3px;
+  }
+  .sol-hud {
+    font-size: 11px;
+    gap: 6px;
+  }
+}

@@ -1,0 +1,201 @@
+/* Scoped styles for the daily Wordle game. Imported by Wordle.tsx so it never
+   touches the global stylesheet. All selectors are namespaced under .wdl. */
+
+.wdl {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 12px 24px;
+  max-width: 520px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.wdl-topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+.wdl-topbar h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+.wdl-daily-note {
+  color: var(--muted, #9aa0b4);
+  font-size: 0.78rem;
+  margin-left: auto;
+  font-style: italic;
+}
+
+/* ── Board ──────────────────────────────────────────────────────────────── */
+.wdl-board {
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  gap: 6px;
+  width: 100%;
+  max-width: 330px;
+}
+.wdl-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.wdl-tile {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--border, #3a3d4d);
+  background: var(--surface-3, #1e1f2a);
+  border-radius: 6px;
+  text-transform: uppercase;
+  user-select: none;
+}
+.wdl-tile.filled {
+  border-color: #565a6e;
+}
+.wdl-letter {
+  font-size: clamp(1.1rem, 7vw, 2rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text, #e7e9f0);
+}
+
+/* "pop" when a letter is typed into the current row. */
+.wdl-tile.filled .wdl-letter {
+  animation: wdl-pop 90ms ease-out;
+}
+@keyframes wdl-pop {
+  0% { transform: scale(0.85); }
+  100% { transform: scale(1); }
+}
+
+/* Resolved colors (also applied instantly under prefers-reduced-motion). */
+.wdl-tile.correct { background: #538d4e; border-color: #538d4e; }
+.wdl-tile.present { background: #b59f3b; border-color: #b59f3b; }
+.wdl-tile.absent  { background: #3a3c45; border-color: #3a3c45; }
+.wdl-tile.correct .wdl-letter,
+.wdl-tile.present .wdl-letter,
+.wdl-tile.absent  .wdl-letter { color: #ffffff; }
+
+/* ── Flip reveal ────────────────────────────────────────────────────────── */
+/* The whole tile flips; the color class is applied alongside `.reveal` and the
+   flip starts from a neutral face, revealing the scored color at the halfway
+   point. Stagger is set inline via animation-delay. */
+.wdl-row.flipping .wdl-tile.reveal {
+  animation: wdl-flip 360ms ease forwards;
+}
+@keyframes wdl-flip {
+  0%   { transform: rotateX(0deg); }
+  50%  { transform: rotateX(-90deg); }
+  100% { transform: rotateX(0deg); }
+}
+
+/* Invalid-guess shake on the current input row. */
+.wdl-row.shake { animation: wdl-shake 420ms ease; }
+@keyframes wdl-shake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-7px); }
+  40%, 60% { transform: translateX(7px); }
+}
+
+/* ── Status / recap ─────────────────────────────────────────────────────── */
+.wdl-status {
+  margin: 0;
+  text-align: center;
+  min-height: 1.2em;
+  color: var(--text, #e7e9f0);
+}
+.wdl-recap {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.wdl-reward {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #57f287;
+}
+.wdl-receipt {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted, #9aa0b4);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.wdl-answer { margin: 0; }
+.wdl-recap .muted { margin: 0; color: var(--muted, #9aa0b4); }
+
+/* ── On-screen keyboard ─────────────────────────────────────────────────── */
+.wdl-keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  max-width: 480px;
+}
+.wdl-krow {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+}
+.wdl-key {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 14px 0;
+  border: 1px solid var(--glass-border);
+  border-radius: 5px;
+  background: var(--glass-bg);
+  color: var(--text, #e7e9f0);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  transition: background 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+.wdl-key.wide {
+  flex: 1.5 1 0;
+  font-size: 0.78rem;
+}
+.wdl-key:hover:not(:disabled) { background: var(--glass-hover-bg); border-color: var(--glass-border-strong); box-shadow: var(--glass-shadow-hover); }
+.wdl-key:disabled { opacity: 0.6; cursor: default; }
+.wdl-key.correct { background: #538d4e; color: #fff; }
+.wdl-key.present { background: #b59f3b; color: #fff; }
+.wdl-key.absent  { background: #2a2c33; color: #8a8d99; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wdl-row.flipping .wdl-tile.reveal { animation: none; }
+  .wdl-tile.filled .wdl-letter { animation: none; }
+  .wdl-row.shake { animation: none; }
+}
+
+/* ── Daily tile-grid leaderboard (shown in the recap) ── */
+.wdl-lb { margin-top: 18px; text-align: left; }
+.wdl-lb-title { font-size: 14px; font-weight: 800; margin: 0 0 10px; opacity: 0.85; }
+.wdl-lb-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.wdl-lb-row {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  min-width: 120px;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+.wdl-lb-who { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.wdl-lb-name { flex: 1; font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 90px; }
+.wdl-lb-score { font-size: 12px; font-weight: 800; opacity: 0.8; }
+.wdl-lb-grid { display: flex; flex-direction: column; gap: 1px; }
+.wdl-lb-grow { display: flex; gap: 1px; line-height: 1; }
+.wdl-lb-cell { font-size: 11px; }

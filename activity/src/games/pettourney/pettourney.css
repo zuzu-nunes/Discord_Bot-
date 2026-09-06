@@ -1,0 +1,310 @@
+/* Pet Tournament — bracket + podium styling. Scoped to .pt-* classes.
+ * Uses the app's theme CSS variables (var(--surface), var(--border), ...).
+ * The battle scene itself is the reused pets PetBattle theatre (pb-* classes
+ * from games/pets/pets.css) — nothing here overrides those. */
+
+/* ── Pre-join / lobby blurbs ────────────────────────────────────────────── */
+.pt-prejoin .pt-note {
+  color: #ffd23f;
+}
+.pt-prize-blurb {
+  margin: 0.5rem auto;
+  max-width: 460px;
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--glass-radius);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  font-size: 0.92rem;
+}
+
+/* ── Lobby ───────────────────────────────────────────────────────────────── */
+.pt-lobby,
+.pt-running,
+.pt-done {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding-bottom: 1.5rem;
+}
+.pt-lobby-meta {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.pt-chip {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.pt-entrants {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.7rem;
+}
+.pt-entrant-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.8rem 0.5rem;
+  border-radius: 12px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  text-align: center;
+}
+.pt-entrant-card.mine {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent) inset;
+}
+.pt-entrant-emoji {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+.pt-entrant-pet {
+  font-weight: 700;
+}
+.pt-entrant-lvl {
+  font-size: 0.78rem;
+  color: #57f287;
+}
+.pt-entrant-handler {
+  font-size: 0.78rem;
+}
+
+/* ── Bracket (running) ──────────────────────────────────────────────────── */
+.pt-bracket {
+  display: flex;
+  gap: 1.4rem;
+  overflow-x: auto;
+  padding: 0.5rem 0.25rem 0.75rem;
+  align-items: flex-start;
+}
+.pt-round {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 160px;
+  /* center matches vertically so advancing winners feel like they "rise" */
+  justify-content: space-around;
+  flex: 0 0 auto;
+}
+.pt-round-label {
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.pt-round-matches {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  justify-content: space-around;
+  flex: 1;
+}
+
+.pt-match-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.55rem 0.6rem;
+  border-radius: 10px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+.pt-match-card.decided {
+  border-color: #57f287;
+}
+.pt-match-card.bye {
+  opacity: 0.85;
+}
+.pt-champ-card {
+  border-color: #ffd23f;
+  background: linear-gradient(180deg, rgba(255, 210, 63, 0.15), var(--surface-2));
+}
+
+.pt-match-side {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.35rem;
+  border-radius: 7px;
+  font-size: 0.86rem;
+}
+.pt-match-side.winner {
+  background: rgba(87, 242, 135, 0.16);
+  font-weight: 700;
+  /* the "advancing" highlight line */
+  box-shadow: inset 3px 0 0 #57f287;
+}
+.pt-match-side.loser {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+.pt-match-side.mine .pt-side-name {
+  color: var(--accent);
+}
+.pt-match-side.empty {
+  justify-content: center;
+}
+.pt-side-emoji {
+  font-size: 1.25rem;
+}
+.pt-side-name {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pt-side-lvl {
+  font-size: 0.72rem;
+  opacity: 0.8;
+}
+.pt-side-advance {
+  color: #57f287;
+  font-weight: 700;
+}
+.pt-match-vs {
+  text-align: center;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  opacity: 0.6;
+}
+.pt-match-bye-tag {
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #ffd23f;
+}
+
+/* ── Battle scene wrapper (around the reused PetBattle theatre) ──────────── */
+.pt-scene {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.pt-scene-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.pt-scene-title {
+  font-weight: 700;
+}
+.pt-scene-hint {
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+/* ── Done: champion podium + prize table ────────────────────────────────── */
+.pt-podium {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 1.4rem 1rem;
+  border-radius: 16px;
+  background: radial-gradient(circle at 50% 0%, rgba(255, 210, 63, 0.22), transparent 60%),
+    var(--surface-2);
+  border: 1px solid #ffd23f;
+}
+.pt-podium-pet {
+  font-size: 4.5rem;
+  line-height: 1;
+  animation: pt-bob 2s ease-in-out infinite;
+}
+.pt-podium-crown {
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #ffd23f;
+}
+.pt-podium-name {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+@keyframes pt-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.pt-prizes h3 {
+  text-align: center;
+  margin: 0.4rem 0;
+}
+.pt-prize-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.pt-prize-table th,
+.pt-prize-table td {
+  padding: 0.45rem 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.pt-prize-table th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.7;
+}
+.pt-row-champ {
+  background: rgba(255, 210, 63, 0.12);
+  font-weight: 700;
+}
+
+.pt-settle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+.pt-settle.win {
+  border-color: #57f287;
+}
+.pt-settle.lose {
+  border-color: #ff5555;
+}
+.pt-settle-net {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.pt-settle-audit {
+  font-size: 0.82rem;
+  opacity: 0.75;
+}
+
+/* ── Reduced motion: no podium bob ──────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .pt-podium-pet {
+    animation: none;
+  }
+}

@@ -1,0 +1,687 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   RISK — World Conquest. Full-screen immersive map experience.
+   All rules scoped under .risk-game to avoid leaking into the arcade.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.risk-game {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: #e8edf4;
+  --rk-gold: #f2c14e;
+  --rk-ink: #07111f;
+  user-select: none;
+}
+
+/* ── Deep ocean background ── */
+.rk-ocean {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 30% 20%, #15334f 0%, #0c2238 38%, #061626 70%, #03101c 100%),
+    radial-gradient(80% 60% at 80% 90%, #123a4d 0%, transparent 60%);
+  z-index: 0;
+}
+.rk-ocean::after {
+  /* subtle animated shimmer */
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(40% 30% at 50% 50%, rgba(120, 200, 255, 0.06), transparent 70%);
+  animation: rk-shimmer 14s ease-in-out infinite alternate;
+}
+@keyframes rk-shimmer {
+  0% { transform: translate(-6%, -4%) scale(1); opacity: 0.5; }
+  100% { transform: translate(8%, 6%) scale(1.15); opacity: 0.9; }
+}
+
+.rk-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  box-shadow: inset 0 0 200px 60px rgba(0, 8, 20, 0.75);
+  background: radial-gradient(110% 110% at 50% 50%, transparent 55%, rgba(0, 6, 16, 0.55) 100%);
+}
+
+/* ── The SVG map ── */
+.risk-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+.rk-grid line {
+  stroke: rgba(140, 190, 230, 0.07);
+  stroke-width: 1;
+}
+
+.rk-land-rim { pointer-events: none; }
+
+.rk-cont-label {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.85;
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: rgba(0, 0, 0, 0.45);
+  stroke-width: 2.5px;
+}
+.rk-cont-bonus {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* adjacency lines */
+.rk-link {
+  stroke: rgba(180, 215, 245, 0.22);
+  stroke-width: 1.4;
+}
+.rk-link--water {
+  stroke: rgba(150, 210, 255, 0.3);
+  stroke-width: 1.4;
+  stroke-dasharray: 6 7;
+}
+
+/* territory nodes */
+.rk-node-disc { transition: transform 0.15s ease, filter 0.15s ease; }
+.rk-node-shine { pointer-events: none; }
+.rk-node-armies {
+  font-size: 14px;
+  font-weight: 800;
+  fill: #fff;
+  paint-order: stroke;
+  stroke: rgba(0, 0, 0, 0.65);
+  stroke-width: 2.5px;
+  pointer-events: none;
+}
+.rk-node--clickable { cursor: pointer; }
+.rk-node--clickable:hover .rk-node-disc { filter: brightness(1.18); }
+.rk-node--dim { opacity: 0.32; transition: opacity 0.2s; }
+.rk-node--selected .rk-node-disc {
+  filter: drop-shadow(0 0 8px var(--rk-gold)) brightness(1.15);
+  stroke: var(--rk-gold);
+  stroke-width: 3.5;
+}
+.rk-node-pulse {
+  stroke-width: 2.5;
+  opacity: 0.9;
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: rk-pulse 1.6s ease-out infinite;
+}
+@keyframes rk-pulse {
+  0% { transform: scale(0.78); opacity: 0.9; }
+  70% { transform: scale(1.35); opacity: 0; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+.rk-node--flash .rk-node-disc {
+  animation: rk-flash 0.6s ease-out;
+}
+@keyframes rk-flash {
+  0% { fill: #ff3b3b; filter: drop-shadow(0 0 14px #ff3b3b); }
+  100% {}
+}
+
+/* tooltip */
+.rk-tip-bg {
+  fill: rgba(8, 16, 28, 0.94);
+  stroke: rgba(150, 200, 240, 0.3);
+  stroke-width: 1;
+}
+.rk-tip-name { fill: #fff; font-size: 13px; font-weight: 700; }
+.rk-tip-sub { fill: #9fb4c8; font-size: 11px; }
+
+/* ───────────────────────── HUD overlays ───────────────────────── */
+.rk-topbar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  gap: 12px;
+  background: linear-gradient(180deg, rgba(4, 12, 22, 0.82), transparent);
+}
+.rk-phase-chip,
+.rk-topbar-center,
+.rk-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rk-phase-chip {
+  background: rgba(8, 18, 30, 0.7);
+  border: 1px solid rgba(150, 200, 240, 0.18);
+  border-radius: 10px;
+  padding: 7px 13px;
+  backdrop-filter: blur(6px);
+}
+.rk-phase-name {
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 13px;
+  color: var(--rk-gold);
+}
+.rk-turn { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+.rk-turn-dot { width: 11px; height: 11px; border-radius: 50%; box-shadow: 0 0 6px currentColor; }
+.rk-topbar-center { font-weight: 700; }
+.rk-pot { color: var(--rk-gold); }
+.rk-turn-timer {
+  font-size: 12px;
+  font-weight: 800;
+  color: #e7c66a;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: rgba(8, 18, 30, 0.7);
+}
+.rk-turn-timer.danger {
+  color: #ff6a6a;
+  animation: rk-timer-pulse 1s ease-in-out infinite;
+}
+@keyframes rk-timer-pulse { 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) {
+  .rk-turn-timer.danger { animation: none; }
+}
+.rk-turncount { font-size: 12px; opacity: 0.7; }
+.rk-spectating-chip {
+  font-size: 12px; font-weight: 800; color: #c9bdf5;
+  background: rgba(108, 92, 196, 0.25); border: 1px solid #6c5cc4;
+  padding: 2px 8px; border-radius: 999px;
+}
+.rk-spectating {
+  text-align: center; margin: 0 0 8px; padding: 7px 14px; border-radius: 10px;
+  background: linear-gradient(135deg, #2a2440, #1c1830);
+  border: 1px solid #6c5cc4; color: #c9bdf5; font-weight: 700; font-size: 14px;
+}
+.rk-watchers { text-align: center; margin: 0 0 8px; font-size: 12px; opacity: 0.75; }
+
+/* right rail */
+.rk-rail {
+  position: absolute;
+  top: 70px; right: 14px;
+  z-index: 10;
+  width: 230px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rk-rail-players,
+.rk-log {
+  background: rgba(8, 18, 30, 0.78);
+  border: 1px solid rgba(150, 200, 240, 0.16);
+  border-radius: 12px;
+  backdrop-filter: blur(7px);
+  overflow: hidden;
+}
+.rk-rail-player {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  font-size: 13px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.rk-rail-player:last-child { border-bottom: none; }
+.rk-rail-player.is-current {
+  background: rgba(242, 193, 78, 0.12);
+  box-shadow: inset 3px 0 0 var(--rk-gold);
+}
+.rk-rail-player.is-dead { opacity: 0.4; }
+.rk-rail-player.is-left { opacity: 0.55; }
+.rk-rail-player.is-left .rk-rail-name { font-style: italic; }
+.rk-rail-swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; box-shadow: 0 0 4px rgba(0,0,0,0.5); }
+.rk-rail-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rk-rail-stats { font-size: 11px; opacity: 0.8; white-space: nowrap; }
+
+.rk-log-toggle {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: var(--rk-gold);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  padding: 9px 11px;
+  cursor: pointer;
+}
+.rk-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 11px 10px;
+  max-height: 170px;
+  overflow-y: auto;
+  font-size: 11.5px;
+  color: #b9c8d8;
+}
+.rk-log-list li { padding: 2px 0; border-top: 1px solid rgba(255,255,255,0.04); }
+
+/* bottom action bar */
+.rk-actionbar {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 10;
+  min-width: 320px;
+  max-width: 92vw;
+}
+.rk-act {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(8, 18, 30, 0.86);
+  border: 1px solid rgba(150, 200, 240, 0.2);
+  border-radius: 14px;
+  padding: 12px 18px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(0, 6, 16, 0.5);
+}
+.rk-act-label { font-weight: 700; font-size: 14px; }
+.rk-act-hint { font-size: 12.5px; color: #9fb4c8; }
+.rk-act-num { font-weight: 800; color: var(--rk-gold); min-width: 26px; text-align: center; }
+
+.rk-stepper { display: flex; gap: 4px; }
+.rk-step {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(150, 200, 240, 0.2);
+  color: #e8edf4;
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.rk-step:hover:not(:disabled) { background: rgba(255, 255, 255, 0.13); }
+.rk-step.active { background: var(--rk-gold); color: #1a1205; border-color: var(--rk-gold); }
+.rk-step:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.rk-slider { width: 140px; accent-color: var(--rk-gold); }
+
+.rk-waiting {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(8, 18, 30, 0.82);
+  border: 1px solid rgba(150, 200, 240, 0.16);
+  border-radius: 12px;
+  padding: 11px 20px;
+  font-size: 14px;
+  color: #c4d3e2;
+  backdrop-filter: blur(6px);
+}
+.rk-spinner {
+  width: 16px; height: 16px;
+  border: 2.5px solid rgba(255, 255, 255, 0.2);
+  border-top-color: var(--rk-gold);
+  border-radius: 50%;
+  animation: rk-spin 0.8s linear infinite;
+}
+@keyframes rk-spin { to { transform: rotate(360deg); } }
+
+/* ── buttons ── */
+.rk-btn {
+  font-family: inherit;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 9px 16px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  font-size: 13.5px;
+  transition: transform 0.1s, filter 0.15s, background 0.15s;
+}
+/* No translateY on hover: moving the button under the cursor makes the
+   hover state oscillate at its edges (erratic flicker near the button). */
+.rk-btn:hover:not(:disabled) { filter: brightness(1.1); }
+.rk-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+/* Each variant repeats its background on :hover so the GLOBAL
+   `button:hover { background: var(--accent-hover) }` (higher specificity
+   than one class) can't flip a gold button blue mid-hover. */
+.rk-btn--primary,
+.rk-btn--primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #f2c14e, #d99e2a);
+  color: #1a1205;
+  box-shadow: 0 4px 14px rgba(242, 193, 78, 0.3);
+}
+.rk-btn--danger,
+.rk-btn--danger:hover:not(:disabled) {
+  background: linear-gradient(180deg, #e0414b, #b32932);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(224, 65, 75, 0.3);
+}
+.rk-btn--ghost,
+.rk-btn--ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(150, 200, 240, 0.25);
+  color: #e8edf4;
+}
+.rk-btn--link,
+.rk-btn--link:hover {
+  background: transparent;
+  border: none;
+  text-decoration: none;
+}
+.rk-btn--link { color: #9fb4c8; }
+.rk-btn--link:hover { color: #fff; transform: none; }
+.rk-leave { padding: 7px 13px; }
+
+/* ── error toast ── */
+.rk-error { color: #ff9aa0; font-size: 13px; }
+.rk-error--float {
+  position: absolute;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  background: rgba(60, 12, 16, 0.92);
+  border: 1px solid rgba(224, 65, 75, 0.5);
+  border-radius: 10px;
+  padding: 9px 16px;
+}
+
+/* ───────────────────────── Lobby / splash ───────────────────────── */
+.risk-game--splash { display: flex; align-items: center; justify-content: center; }
+.rk-lobby {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+.rk-lobby-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: min(440px, 90vw);
+  background: rgba(8, 18, 30, 0.86);
+  border: 1px solid rgba(150, 200, 240, 0.2);
+  border-radius: 20px;
+  padding: 30px 32px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 24px 60px rgba(0, 6, 16, 0.6);
+}
+.rk-title-wrap { text-align: center; }
+.rk-title {
+  margin: 0;
+  font-size: 64px;
+  font-weight: 900;
+  letter-spacing: 12px;
+  color: var(--rk-gold);
+  text-shadow: 0 4px 20px rgba(242, 193, 78, 0.4), 0 2px 0 #7a5a0f;
+}
+.rk-subtitle {
+  margin: 2px 0 0;
+  font-size: 15px;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  color: #b9c8d8;
+}
+.rk-stake-row { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.rk-stake-label strong { color: var(--rk-gold); }
+.rk-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: #9fb4c8;
+  width: 100%;
+}
+.rk-field input {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(150, 200, 240, 0.25);
+  border-radius: 9px;
+  padding: 10px 12px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.rk-seats { width: 100%; display: flex; flex-direction: column; gap: 7px; }
+.rk-seat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 13px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(150, 200, 240, 0.12);
+  border-radius: 10px;
+  font-size: 14px;
+}
+.rk-seat--you { border-color: var(--rk-gold); background: rgba(242, 193, 78, 0.1); }
+.rk-seat--empty { opacity: 0.45; }
+.rk-seat-swatch { width: 14px; height: 14px; border-radius: 4px; flex: none; box-shadow: 0 0 5px rgba(0,0,0,0.5); }
+.rk-seat-swatch--empty { background: transparent; border: 1px dashed rgba(150,200,240,0.4); box-shadow: none; }
+.rk-seat-name { flex: 1; }
+
+.rk-lobby-actions { display: flex; gap: 10px; }
+.rk-start { width: 100%; font-size: 16px; padding: 13px; }
+.rk-rules {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #9fb4c8;
+  text-align: center;
+  margin: 0;
+}
+.rk-rules strong { color: var(--rk-gold); }
+
+/* ───────────────────────── Battle theatre ───────────────────────── */
+.rk-theatre {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: rgba(3, 9, 18, 0.55);
+  cursor: pointer;
+  animation: rk-fade-in 0.18s ease;
+}
+@keyframes rk-fade-in { from { opacity: 0; } to { opacity: 1; } }
+.rk-theatre-stage {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+.rk-battle-side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.rk-battle-terr {
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+}
+.rk-battle-side--att .rk-battle-terr { color: #ff9aa0; }
+.rk-battle-side--def .rk-battle-terr { color: #9fc0ff; }
+.rk-dice-cluster { display: flex; gap: 10px; }
+.rk-vs-clash { font-size: 40px; filter: drop-shadow(0 0 12px var(--rk-gold)); animation: rk-clash 0.5s ease; }
+@keyframes rk-clash { 0% { transform: scale(0.2) rotate(-30deg); } 60% { transform: scale(1.3); } 100% { transform: scale(1); } }
+
+.rk-die {
+  width: 52px; height: 52px;
+  border-radius: 12px;
+  padding: 7px;
+  background: linear-gradient(150deg, #fdfdfd, #d6dae0);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.5), inset 0 2px 3px rgba(255,255,255,0.8), inset 0 -3px 5px rgba(0,0,0,0.18);
+  animation: rk-roll 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.rk-die--def { background: linear-gradient(150deg, #2a3340, #161d27); }
+@keyframes rk-roll {
+  0% { transform: translateY(-40px) rotate(-90deg) scale(0.5); opacity: 0; }
+  60% { transform: translateY(4px) rotate(8deg) scale(1.05); opacity: 1; }
+  100% { transform: translateY(0) rotate(0) scale(1); opacity: 1; }
+}
+.rk-die-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  width: 100%; height: 100%;
+  place-items: center;
+}
+.rk-pip { width: 9px; height: 9px; border-radius: 50%; background: transparent; }
+.rk-pip.on { background: #1a1d24; box-shadow: inset 0 1px 1px rgba(0,0,0,0.4); }
+.rk-die--def .rk-pip.on { background: #f2c14e; }
+
+.rk-floater {
+  position: absolute;
+  top: -8px;
+  font-size: 28px;
+  font-weight: 900;
+  animation: rk-float 1.1s ease-out forwards;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+}
+.rk-floater--loss { color: #ff5a5a; }
+@keyframes rk-float {
+  0% { transform: translateY(10px); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translateY(-44px); opacity: 0; }
+}
+.rk-conquer-banner {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: var(--rk-gold);
+  text-shadow: 0 0 18px rgba(242, 193, 78, 0.6);
+  animation: rk-clash 0.5s ease;
+}
+.rk-theatre-hint { font-size: 11px; color: #7d8ea0; letter-spacing: 1px; }
+
+/* ───────────────────────── Victory overlay ───────────────────────── */
+.rk-victory {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+}
+.rk-victory-wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(80% 80% at 50% 30%, var(--win-color, #f2c14e) 0%, transparent 55%),
+    rgba(3, 9, 18, 0.92);
+  opacity: 0.96;
+  animation: rk-fade-in 0.4s ease;
+}
+.rk-victory-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 40px;
+  text-align: center;
+}
+.rk-victory-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.rk-victory-title {
+  font-size: 36px;
+  font-weight: 900;
+  margin: 0;
+  text-shadow: 0 4px 24px rgba(0,0,0,0.6);
+}
+.rk-podium {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+}
+.rk-podium-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.rk-podium-medal { font-size: 28px; }
+.rk-podium-block {
+  width: 78px;
+  border-radius: 8px 8px 0 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 8px;
+  box-shadow: 0 -4px 16px rgba(0,0,0,0.4) inset, 0 6px 18px rgba(0,0,0,0.4);
+}
+.rk-podium-col--1 .rk-podium-block { height: 110px; }
+.rk-podium-col--2 .rk-podium-block { height: 78px; }
+.rk-podium-col--3 .rk-podium-block { height: 56px; }
+.rk-podium-rank { font-size: 30px; font-weight: 900; color: rgba(255,255,255,0.85); }
+.rk-podium-name { font-size: 14px; font-weight: 700; max-width: 110px; }
+.rk-podium-stat { font-size: 11px; color: #b9c8d8; }
+
+.rk-rankings { list-style: none; margin: 0; padding: 0; width: min(360px, 88vw); }
+.rk-rankings li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 8px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+.rk-rank-num { font-weight: 800; width: 18px; opacity: 0.7; }
+.rk-rank-swatch { width: 12px; height: 12px; border-radius: 3px; }
+.rk-rank-name { flex: 1; text-align: left; }
+.rk-rank-stat { opacity: 0.7; font-size: 12px; }
+
+.rk-settle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 24px;
+  border-radius: 14px;
+  font-weight: 800;
+}
+.rk-settle--win { background: rgba(54, 196, 106, 0.18); border: 1px solid rgba(54,196,106,0.5); }
+.rk-settle--loss { background: rgba(224, 65, 75, 0.16); border: 1px solid rgba(224,65,75,0.45); }
+.rk-settle-net { font-size: 22px; }
+.rk-settle--win .rk-settle-net { color: #57f287; }
+.rk-settle--loss .rk-settle-net { color: #ff7b80; }
+.rk-settle-audit { font-size: 12px; opacity: 0.75; font-weight: 600; }
+
+/* ───────────────────────── Reduced motion ───────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .rk-ocean::after,
+  .rk-node-pulse,
+  .rk-node--flash .rk-node-disc,
+  .rk-die,
+  .rk-floater,
+  .rk-vs-clash,
+  .rk-conquer-banner,
+  .rk-spinner,
+  .rk-theatre,
+  .rk-victory-wash {
+    animation: none !important;
+  }
+}
