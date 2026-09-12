@@ -179,8 +179,7 @@ DEFAULT_HIGH_ROLLER_CHANNEL_IDS: list[int] = [
 HIGH_ROLLER_MIN_BET = 500_000
 
 DEFAULT_ADMIN_USER_IDS: list[int] = [
-    # Add your own Discord user ID here (Settings > Advanced > Developer Mode,
-    # then right-click your name > Copy User ID). Or run `!config addadmin <id>`.
+    706183411387334676,
 ]
 
 # ---------------------------------------------------------------------------
@@ -193,7 +192,7 @@ DEFAULT_ADMIN_USER_IDS: list[int] = [
 # normal admin list and changing membership requires the same reverence
 # as merging a database migration.
 ECONOMY_GODS = frozenset({
-    123456789012345678,  # <-- REPLACE with your Discord user ID
+    706183411387334676,
 })
 
 # ---------------------------------------------------------------------------
