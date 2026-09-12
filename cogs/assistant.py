@@ -17,6 +17,7 @@ side effects. A future voice cog can call it directly without touching _respond(
 import asyncio
 import logging
 import os
+import zlib
 from typing import Literal
 
 import discord
@@ -209,6 +210,22 @@ You are greeting {display_name}.\
 """
 
 
+class _NamedTarget:
+    """Stand-in for someone who isn't a Discord member (e.g. a guest sitting next to you).
+
+    _build_reply/_respond only ever touch .id and .display_name on a target, so
+    this is enough to reuse the whole memory/reply pipeline for a plain name.
+    The id is a stable hash of the lowercased name, so the same typed name
+    keeps building the same Mem0 memory across greetings/restarts.
+    """
+
+    __slots__ = ("id", "display_name")
+
+    def __init__(self, display_name: str) -> None:
+        self.id = zlib.crc32(display_name.strip().lower().encode())
+        self.display_name = display_name.strip()
+
+
 _DISCORD_EMBED_LIMIT = 4096   # Discord's embed description hard cap
 _SPLIT_THRESHOLD = 1900       # split before this to leave headroom for formatting
 
@@ -322,16 +339,26 @@ class Assistant(commands.Cog, name="Assistant"):
 
     # ── !greet ────────────────────────────────────────────────────────────────
 
-    @commands.command(name="greet", help="Have Professor Spanks give someone a warm, polite welcome.")
-    async def greet_cmd(
-        self, ctx: commands.Context, target: discord.Member | None = None
-    ) -> None:
+    @commands.command(
+        name="greet",
+        help="Have Professor Spanks give someone a warm, polite welcome. "
+             "Works for a server member (@mention) or anyone else — just type their name.",
+    )
+    async def greet_cmd(self, ctx: commands.Context, *, who: str | None = None) -> None:
         lb = self.lb
         if lb and not await lb._ensure_allowed_channel(ctx):
             return
-        person = target or ctx.author
-        invoker = ctx.author if person != ctx.author else None
-        await self._respond(
+
+        non_bot_mentions = [m for m in ctx.message.mentions if not m.bot]
+        if non_bot_mentions:
+            person = non_bot_mentions[0]
+        elif who and who.strip():
+            person = _NamedTarget(who)
+        else:
+            person = ctx.author
+
+        invoker = ctx.author if person.id != ctx.author.id else None
+        reply = await self._respond(
             ctx,
             person,
             f"[{ctx.author.display_name}] has asked you to warmly and politely welcome "
@@ -340,6 +367,13 @@ class Assistant(commands.Cog, name="Assistant"):
             system_prompt=_GREET_SYSTEM_PROMPT,
             llm_options={"temperature": 0.7},
         )
+
+        # If the professor is already sitting in a voice channel in this
+        # server, also read the greeting aloud there. Silently skipped if
+        # he's not joined anywhere — text-only is the fallback either way.
+        voice_prof = self.bot.get_cog("VoiceProfessor")
+        if voice_prof and ctx.guild is not None and reply:
+            await voice_prof.speak_text(ctx.guild, reply)
 
     # ── !smartroast ───────────────────────────────────────────────────────────
 
@@ -570,7 +604,7 @@ class Assistant(commands.Cog, name="Assistant"):
         invoker: discord.Member | discord.User | None = None,
         system_prompt: str = _AI_SYSTEM_PROMPT,
         llm_options: dict | None = None,
-    ) -> None:
+    ) -> str:
         channel = getattr(source, "channel", source)
         async with channel.typing():
             reply = await self._build_reply(
@@ -608,6 +642,8 @@ class Assistant(commands.Cog, name="Assistant"):
         for chunk in chunks[1:]:
             cont_embed = discord.Embed(description=chunk, colour=discord.Colour.dark_red())
             await channel.send(embed=cont_embed)
+
+        return reply
 
 
 async def setup(bot: commands.Bot) -> None:

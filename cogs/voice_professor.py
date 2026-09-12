@@ -412,6 +412,35 @@ class VoiceProfessor(commands.Cog, name="VoiceProfessor"):
             except Exception:
                 logger.exception("RVC load failed — plain TTS will be used.")
 
+    # ── Public API for other cogs ───────────────────────────────────────────────
+
+    async def speak_text(self, guild: discord.Guild, text: str) -> bool:
+        """Speak *text* aloud in whatever voice channel the professor is already in.
+
+        For other cogs (e.g. Assistant's !greet) that already generated their
+        own reply and just want it read aloud — bypasses the voice persona's
+        own LLM call entirely. Returns False if the professor isn't joined in
+        *guild* right now or TTS isn't ready, so callers can fall back to
+        text-only silently.
+        """
+        if (
+            self._guild is None
+            or self._guild.id != guild.id
+            or self._kokoro is None
+            or self._tts_task is None
+            or self._tts_task.done()
+        ):
+            return False
+
+        sentences, remainder = _flush_sentences(text)
+        if remainder.strip():
+            sentences.append(remainder.strip())
+        for sentence in sentences:
+            clean = _strip_markdown(sentence)
+            if clean:
+                await self._tts_queue.put(clean)
+        return True
+
     # ── Commands ──────────────────────────────────────────────────────────────
 
     @commands.group(name="professor", invoke_without_command=True)
