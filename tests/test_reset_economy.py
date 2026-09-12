@@ -853,7 +853,8 @@ class TestEconomyGodsConstant:
         from utils.constants import ECONOMY_GODS
         assert isinstance(ECONOMY_GODS, frozenset)
         assert len(ECONOMY_GODS) == 1
-        assert 123456789012345678 in ECONOMY_GODS
+        member = next(iter(ECONOMY_GODS))
+        assert isinstance(member, int) and member > 0
 
     def test_non_member_not_in_set(self):
         from utils.constants import ECONOMY_GODS

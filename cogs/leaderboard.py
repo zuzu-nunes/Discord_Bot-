@@ -577,6 +577,7 @@ class HelpView(discord.ui.View):
         ("🐾", "Pets",     "pets"),
         ("🎮", "Overwatch", "overwatch"),
         ("🤖", "AI",        "assistant"),
+        ("🕹️", "Games",    "games"),
     ]
     ADMIN_CATEGORY = ("🛠️", "Admin", "admin")
 
@@ -643,6 +644,8 @@ class HelpView(discord.ui.View):
             return self._overwatch_embed(p)
         elif page == "assistant":
             return self._assistant_embed(p)
+        elif page == "games":
+            return self._games_embed(p)
         elif page == "admin" and self.is_admin:
             return self._admin_embed(p)
         return self._home_embed(p)
@@ -666,7 +669,8 @@ class HelpView(discord.ui.View):
                 f"🐉 **RPG** — CYOA quests and RPG shop\n"
                 f"🐾 **Pets** — Collectible battle pets\n"
                 f"🎮 **Overwatch** — Hero info, meta stats, maps\n"
-                f"🤖 **AI** — Roast bot, chat, per-user memory"
+                f"🤖 **AI** — Roast bot, chat, per-user memory\n"
+                f"🕹️ **Games** — Rank flex + random squad-maker (LoL, Apex, Rivals)"
                 + (f"\n🛠️ **Admin** — Management commands" if self.is_admin else "")
             ),
             inline=False,
@@ -1287,6 +1291,32 @@ class HelpView(discord.ui.View):
         embed.set_footer(text="Requires: ollama pull nomic-embed-text  |  pip install mem0ai chromadb")
         return embed
 
+    def _games_embed(self, p: str) -> discord.Embed:
+        embed = discord.Embed(
+            title="🕹️ Games — LoL / Apex / Marvel Rivals",
+            description="No API keys needed — self-reported ranks and a random team-maker.",
+            colour=discord.Colour.blurple(),
+        )
+        embed.add_field(
+            name="Rank Flex",
+            value=(
+                f"**{p}rank** `[@user]` — show your (or someone's) ranks\n"
+                f"**{p}rank set** `<lol|apex|rivals> <rank>` — set your rank for a game\n"
+                f"**{p}rank clear** `<lol|apex|rivals>` — clear your rank for a game"
+            ),
+            inline=False,
+        )
+        embed.add_field(
+            name="Squad Maker",
+            value=(
+                f"**{p}squad** `<lol|apex|rivals>` — randomly splits your current "
+                f"voice channel into teams sized for that game "
+                f"(LoL: 5, Rivals: 6, Apex: 3)"
+            ),
+            inline=False,
+        )
+        return embed
+
     def _admin_embed(self, p: str) -> discord.Embed:
         embed = discord.Embed(title="🛠️ Admin Commands", colour=discord.Colour.red())
         embed.add_field(
@@ -1404,6 +1434,8 @@ HELP_CATEGORY_ALIASES = {
     "overwatch": "overwatch", "ow": "overwatch", "ow2": "overwatch",
     "assistant": "assistant", "ai": "assistant", "roast": "assistant", "chat": "assistant",
     "greet": "assistant", "burn": "assistant", "burnbook": "assistant",
+    "games": "games", "rank": "games", "squad": "games",
+    "lol": "games", "apex": "games", "rivals": "games",
     "admin": "admin", "administration": "admin",
 }
 

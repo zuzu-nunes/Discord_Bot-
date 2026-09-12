@@ -22,6 +22,7 @@ EXPECTED_EXTENSIONS = [
     "cogs.tcg",
     "cogs.pets",
     "cogs.overwatch",
+    "cogs.game_ranks",
     "cogs.activity_earning",
     "cogs.activity_api",
     "cogs.assistant",
