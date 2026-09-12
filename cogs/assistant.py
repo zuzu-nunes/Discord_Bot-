@@ -6,7 +6,10 @@ Responds ONLY when explicitly summoned:
   • !ask       → prefix command (straight helpful persona, no attitude)
   • !roast     → prefix command (puts a specific target in the crosshairs)
   • !greet     → prefix command (warm, polite welcome for a specific target)
+  • !burn      → prefix command (logs a permanent one-liner in the Burn Book)
+  • !burnbook  → prefix command (reads a user's Burn Book page)
   • !forgetme  → prefix command (wipes caller's memory + session history)
+  • !forgetburns → prefix command (wipes caller's own Burn Book page)
 
 All summon paths are gated to allowed channels via the Leaderboard cog helper.
 
@@ -24,6 +27,7 @@ import discord
 from discord.ext import commands
 
 from utils.assistant_memory import AssistantMemory
+from utils.burn_book import BurnBook
 from utils.llm import generate_chat
 
 logger = logging.getLogger(__name__)
@@ -209,6 +213,39 @@ You are greeting {display_name}.\
 {memories_block}\
 """
 
+# ── Burn Book prompt ────────────────────────────────────────────────────────
+
+_BURN_PROMPT = """\
+You are {bot_name}. Someone wants a permanent entry logged in the Burn Book — \
+a running ledger of one-liners about this person. This one gets saved forever, \
+so it needs to actually be good, not just mean.
+
+MISSION
+Write exactly ONE sentence. A single, quotable, devastating line — the kind of \
+thing that gets brought back up months later. Nothing before it, nothing after it.
+
+HOW TO HIT HARD
+- One sentence only. If you write two, you've already lost — cut it down to the \
+sharpest one.
+- Specificity beats volume. Pull one real, specific detail if you have it.
+- No wind-up, no setup, no "you know when..." — just the line itself.
+
+TWO ABSOLUTE LIMITS — NOTHING ELSE IS OFF THE TABLE
+1. No slurs.
+2. No targeting protected traits (race, religion, disability, etc.) — go after \
+choices and behavior, not identity. This entry is permanent, so this matters more \
+here than anywhere else.
+
+BANNED BEHAVIORS
+- Do not write more than one sentence.
+- Do not explain the joke or add a follow-up line.
+- Do not tell anyone to harm themselves.
+
+CONTEXT
+The entry is about {display_name}.\
+{memories_block}\
+"""
+
 
 class _NamedTarget:
     """Stand-in for someone who isn't a Discord member (e.g. a guest sitting next to you).
@@ -261,6 +298,7 @@ class Assistant(commands.Cog, name="Assistant"):
     def __init__(self, bot: commands.Bot) -> None:
         self.bot = bot
         self._memory = AssistantMemory()
+        self._burn_book = BurnBook()
 
     @property
     def lb(self):
@@ -411,6 +449,66 @@ class Assistant(commands.Cog, name="Assistant"):
             llm_options={"temperature": 0.95},
         )
 
+    # ── !burn / !burnbook ────────────────────────────────────────────────────
+
+    @commands.command(
+        name="burn",
+        help="Log a permanent one-liner about someone in the Burn Book.",
+    )
+    async def burn_cmd(
+        self, ctx: commands.Context, target: discord.Member | None = None
+    ) -> None:
+        lb = self.lb
+        if lb and not await lb._ensure_allowed_channel(ctx):
+            return
+        victim = target or ctx.author
+        reply = await self._respond(
+            ctx,
+            victim,
+            f"[{ctx.author.display_name}] wants a permanent Burn Book entry about "
+            f"{victim.display_name}. Make it count — this one's forever.",
+            invoker=ctx.author,
+            system_prompt=_BURN_PROMPT,
+            llm_options={"temperature": 0.95},
+        )
+        if reply:
+            await self._burn_book.add_entry(
+                victim.id, reply, ctx.author.id, ctx.author.display_name
+            )
+
+    @commands.command(
+        name="burnbook",
+        help="Read someone's page in the Burn Book (or your own).",
+    )
+    async def burnbook_cmd(
+        self, ctx: commands.Context, target: discord.Member | None = None
+    ) -> None:
+        lb = self.lb
+        if lb and not await lb._ensure_allowed_channel(ctx):
+            return
+        person = target or ctx.author
+        entries = self._burn_book.get_entries(person.id)
+        if not entries:
+            await ctx.send(embed=discord.Embed(
+                description=f"{person.display_name}'s page is empty. Clean record — for now.",
+                colour=discord.Colour.blurple(),
+            ))
+            return
+
+        shown = entries[:15]
+        lines = [f"• {e['text']}  *(via {e['author_name']})*" for e in shown]
+        description = "\n".join(lines)
+        if len(entries) > len(shown):
+            description += f"\n\n*...and {len(entries) - len(shown)} more.*"
+
+        embed = discord.Embed(
+            title=f"📓 Burn Book — {person.display_name}",
+            description=description,
+            colour=discord.Colour.dark_red(),
+        )
+        embed.set_footer(text=f"{len(entries)} entr{'y' if len(entries) == 1 else 'ies'} total")
+        await ctx.send(embed=embed)
+
     # ── !forgetme ─────────────────────────────────────────────────────────────
 
     @commands.command(name="forgetme", help="Wipe all memory Professor Spanks has of you.")
@@ -427,6 +525,18 @@ class Assistant(commands.Cog, name="Assistant"):
             colour=discord.Colour.blurple(),
         )
         await ctx.send(embed=embed)
+
+    @commands.command(name="forgetburns", help="Wipe every Burn Book entry logged about you.")
+    async def forgetburns_cmd(self, ctx: commands.Context) -> None:
+        lb = self.lb
+        if lb and not await lb._ensure_allowed_channel(ctx):
+            return
+        removed = await self._burn_book.clear(ctx.author.id)
+        if removed:
+            desc = f"Done. {removed} entr{'y' if removed == 1 else 'ies'} erased. Fresh page."
+        else:
+            desc = "Your page was already empty."
+        await ctx.send(embed=discord.Embed(description=desc, colour=discord.Colour.blurple()))
 
     # ── Admin skill commands ──────────────────────────────────────────────────
 
@@ -534,7 +644,7 @@ class Assistant(commands.Cog, name="Assistant"):
         llm_options to override inference params, and channel to inject recent
         conversation context.
         """
-        is_roast = system_prompt in (_ROAST_PROMPT_UNHINGED, _ROAST_PROMPT_PG13)
+        is_roast = system_prompt in (_ROAST_PROMPT_UNHINGED, _ROAST_PROMPT_PG13, _BURN_PROMPT)
         mem_context = "roast" if is_roast else "chat"
         include_skills = "{skills_block}" in system_prompt
 

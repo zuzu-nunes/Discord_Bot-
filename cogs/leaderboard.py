@@ -1261,7 +1261,17 @@ class HelpView(discord.ui.View):
             value=(
                 f"**@mention** — tag the bot anywhere in an allowed channel\n"
                 f"**{p}ai** `<message>` — say something, get roasted back\n"
-                f"**{p}roast** `[@user]` — sic him on someone (or yourself)"
+                f"**{p}roast** `[@user]` — sic him on someone (or yourself)\n"
+                f"**{p}greet** `[@user or name]` — a warm, polite welcome instead"
+            ),
+            inline=False,
+        )
+        embed.add_field(
+            name="Burn Book",
+            value=(
+                f"**{p}burn** `[@user]` — logs one permanent one-liner about them\n"
+                f"**{p}burnbook** `[@user]` — read someone's page (or your own)\n"
+                f"**{p}forgetburns** — wipe every entry logged about you"
             ),
             inline=False,
         )
@@ -1393,6 +1403,7 @@ HELP_CATEGORY_ALIASES = {
     "pets": "pets", "pet": "pets", "petbattle": "pets", "bestiary": "pets",
     "overwatch": "overwatch", "ow": "overwatch", "ow2": "overwatch",
     "assistant": "assistant", "ai": "assistant", "roast": "assistant", "chat": "assistant",
+    "greet": "assistant", "burn": "assistant", "burnbook": "assistant",
     "admin": "admin", "administration": "admin",
 }
 
