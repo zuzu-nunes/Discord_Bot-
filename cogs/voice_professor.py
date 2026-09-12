@@ -342,6 +342,7 @@ class VoiceProfessor(commands.Cog, name="VoiceProfessor"):
         self._rvc:           object | None  = None   # RVCProcessor once loaded
         self._tts_queue:     asyncio.Queue  = asyncio.Queue()
         self._tts_task:      asyncio.Task | None = None
+        self._utterance_timeout_task: asyncio.Task | None = None
         self._bot_speaking   = False
         # Set True during barge-in so stale in-flight synthesis is discarded.
         self._barge_in_active = False
@@ -510,6 +511,7 @@ class VoiceProfessor(commands.Cog, name="VoiceProfessor"):
 
         vc.listen(_ProfessorSink(self._buffer))
         self._tts_task = asyncio.create_task(self._tts_worker())
+        self._utterance_timeout_task = asyncio.create_task(self._utterance_timeout_loop())
         self._session_start_ts = time.time()
         prune_old_events()
         log_event("session_start", channel=channel.name, guild=ctx.guild.name)
@@ -710,6 +712,10 @@ class VoiceProfessor(commands.Cog, name="VoiceProfessor"):
                       duration_s=duration_s)
             self._session_start_ts = 0.0
 
+        if self._utterance_timeout_task and not self._utterance_timeout_task.done():
+            self._utterance_timeout_task.cancel()
+        self._utterance_timeout_task = None
+
         self._buffer              = None
         self._text_channel        = None
         self._guild               = None
@@ -759,6 +765,15 @@ class VoiceProfessor(commands.Cog, name="VoiceProfessor"):
             vc = self._guild.voice_client
             if vc:
                 self._restore_music_player(vc)
+
+    async def _utterance_timeout_loop(self) -> None:
+        try:
+            while True:
+                await asyncio.sleep(0.2)
+                if self._buffer is not None:
+                    self._buffer.check_timeouts()
+        except asyncio.CancelledError:
+            pass
 
     # ── Utterance pipeline (voice_recv thread → STT pool → event loop) ────────
 

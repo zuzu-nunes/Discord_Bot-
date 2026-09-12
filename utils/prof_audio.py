@@ -9,9 +9,12 @@ Pipeline per utterance:
       → faster-whisper transcription      [CTranslate2/CUDA, in thread pool]
 """
 
+import itertools
 import logging
 import os
 import threading
+import time
+import wave
 from collections import defaultdict
 from typing import Callable
 
@@ -104,6 +107,29 @@ def discord_pcm_to_whisper(raw: bytes) -> np.ndarray:
 
 # ── Whisper transcription (runs in thread pool) ─────────────────────────────
 
+_debug_wav_counter = itertools.count(1)
+
+
+def _dump_debug_wav(audio: np.ndarray) -> None:
+    """TEMPORARY diagnostic: dump a captured utterance to a WAV file for inspection.
+
+    Gated behind PROFESSOR_DEBUG_DUMP_WAV so it's off by default. Remove once
+    the real-mic-audio-transcribes-to-nothing issue is root-caused.
+    """
+    try:
+        n = next(_debug_wav_counter)
+        path = os.path.join("data", f"prof_debug_{n}.wav")
+        pcm16 = np.clip(audio * 32767.0, -32768, 32767).astype(np.int16)
+        with wave.open(path, "wb") as wf:
+            wf.setnchannels(1)
+            wf.setsampwidth(2)
+            wf.setframerate(_WHISPER_RATE)
+            wf.writeframes(pcm16.tobytes())
+        logger.warning("[PROF-DIAG] dumped debug wav: %s", path)
+    except Exception:
+        logger.warning("[PROF-DIAG] debug wav dump failed", exc_info=True)
+
+
 def transcribe(audio: np.ndarray) -> tuple[str, list[dict]]:
     """Transcribe a 16 kHz mono float32 audio array.  Blocking — call from executor.
 
@@ -111,6 +137,26 @@ def transcribe(audio: np.ndarray) -> tuple[str, list[dict]]:
     {"text": str, "reason": str} dicts for structured logging.
     """
     model = load_whisper_model()
+    # Boost quiet/weak mic input (e.g. a collar-mounted earbud mic) toward full
+    # scale before transcription — a muffled, low-amplitude utterance gives
+    # Whisper too little signal to work with and it degrades into repetition
+    # loops or hallucinated filler text instead of the actual words.
+    peak = float(np.abs(audio).max()) if audio.size else 0.0
+    rms  = float(np.sqrt(np.mean(np.square(audio)))) if audio.size else 0.0
+    logger.warning("[PROF-DIAG] utterance audio: samples=%d peak=%.5f rms=%.5f", audio.size, peak, rms)
+    if os.environ.get("PROFESSOR_DEBUG_DUMP_WAV"):
+        _dump_debug_wav(audio)
+    if peak > 0.02 and (peak < 0.5 or peak > 0.95):
+        # Also covers overdriven/clipped input (peak up to ~1.2 seen from
+        # resampler overshoot on a hot mic) — Whisper expects roughly
+        # [-1, 1] and silently returns zero segments on out-of-range audio.
+        audio = np.clip(audio * (0.9 / peak), -1.0, 1.0).astype(np.float32)
+    elif peak <= 0.02 and peak > 0.0:
+        # Extremely faint signal — still try a strong fixed boost rather than
+        # giving up (the 0.02 floor above exists to avoid amplifying pure
+        # digital silence into loud static, but real speech this quiet is
+        # still better boosted than sent to Whisper almost silent).
+        audio = np.clip(audio * min(0.9 / peak, 25.0), -1.0, 1.0).astype(np.float32)
     segments, _ = model.transcribe(
         audio,
         language="en",
@@ -155,6 +201,7 @@ class _SpeakerState:
     __slots__ = (
         "speaking", "silence_chunks", "speech_chunks",
         "audio_chunks", "vad_buffer", "vad_h", "vad_c",
+        "display_name", "last_frame_time",
     )
 
     def __init__(self) -> None:
@@ -170,6 +217,11 @@ class _SpeakerState:
         # audio from contaminating another speaker's temporal context.
         self.vad_h: object = None
         self.vad_c: object = None
+        self.display_name:    str   = ""
+        # Wall-clock time of the last frame actually received for this
+        # speaker — Discord sends no packets at all during real silence, so
+        # this backs the timeout-based finalize in check_timeouts() below.
+        self.last_frame_time: float = 0.0
 
 
 class PerSpeakerBuffer:
@@ -208,6 +260,8 @@ class PerSpeakerBuffer:
             state = self._states[user_id]
             state.audio_chunks.append(resampled)
             state.vad_buffer = np.concatenate([state.vad_buffer, resampled])
+            state.display_name    = display_name
+            state.last_frame_time = time.monotonic()
 
             # Restore this speaker's LSTM hidden state so speakers don't
             # contaminate each other's temporal context.
@@ -248,10 +302,16 @@ class PerSpeakerBuffer:
             elif state.speaking:
                 state.silence_chunks += 1
 
+            # Safety valve: on a noisy mic, sparse noise spikes crossing the VAD
+            # threshold can keep resetting silence_chunks before it ever reaches
+            # _SILENCE_TO_END, letting "speaking" run forever and never emit.
+            # Force a cutoff after ~10s of accumulated speech regardless.
+            max_utterance_exceeded = len(state.audio_chunks) > 300
+
             if (
                 state.speaking
-                and state.silence_chunks >= _SILENCE_TO_END
-                and state.speech_chunks  >= _MIN_SPEECH_CHUNKS
+                and state.speech_chunks >= _MIN_SPEECH_CHUNKS
+                and (state.silence_chunks >= _SILENCE_TO_END or max_utterance_exceeded)
             ):
                 emit = np.concatenate(state.audio_chunks)
                 state.reset()
@@ -263,3 +323,30 @@ class PerSpeakerBuffer:
 
         if emit is not None:
             self._on_utterance(user_id, display_name, emit)
+
+    def check_timeouts(self, timeout_s: float = 0.6) -> None:
+        """Force-finalize any utterance whose speaker has gone quiet.
+
+        push_frame() only runs when a packet actually arrives, but Discord
+        sends nothing at all during real silence — a clean, abrupt end of
+        speech never accumulates the trailing "silence" chunks needed to
+        close the utterance in push_frame() itself. Call this periodically
+        (e.g. every ~200ms) from the event loop so an utterance still gets
+        transcribed even when the speaker simply stops instead of trailing
+        off into background noise.
+        """
+        to_emit: list[tuple[int, str, np.ndarray]] = []
+        now = time.monotonic()
+        with self._lock:
+            for user_id, state in self._states.items():
+                if (
+                    state.speaking
+                    and state.speech_chunks >= _MIN_SPEECH_CHUNKS
+                    and state.audio_chunks
+                    and (now - state.last_frame_time) >= timeout_s
+                ):
+                    to_emit.append((user_id, state.display_name, np.concatenate(state.audio_chunks)))
+                    state.reset()
+
+        for user_id, display_name, audio in to_emit:
+            self._on_utterance(user_id, display_name, audio)
