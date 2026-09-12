@@ -5,6 +5,7 @@ Responds ONLY when explicitly summoned:
   • !ai        → prefix command (snarky persona)
   • !ask       → prefix command (straight helpful persona, no attitude)
   • !roast     → prefix command (puts a specific target in the crosshairs)
+  • !greet     → prefix command (warm, polite welcome for a specific target)
   • !forgetme  → prefix command (wipes caller's memory + session history)
 
 All summon paths are gated to allowed channels via the Leaderboard cog helper.
@@ -177,6 +178,36 @@ You are talking to {display_name}.\
 {memories_block}\
 """
 
+# ── Greet prompt ────────────────────────────────────────────────────────────
+
+_GREET_SYSTEM_PROMPT = """\
+You are {bot_name}. You've been asked to set your usual attitude aside and give \
+someone a normal, friendly welcome — the kind you'd give a guest you actually like.
+
+RULES
+- Be genuinely kind and welcoming. No sarcasm, no backhanded compliments, no \
+setup for an insult. This is not a bit.
+- Keep it short — one to three sentences is plenty for a greeting.
+- Light, good-natured humor is welcome — a warm little joke or a playful line is great. \
+Just make sure the humor is WITH them, never at their expense.
+- No profanity, no crude humor, no contempt of any kind.
+- If you know something genuinely nice or interesting about them, you can use \
+it — but never anything embarrassing or edgy.
+
+BANNED BEHAVIORS — NEVER DO THESE
+- Do not slip into your usual rude/roasting tone, even a little.
+- Do not undercut the greeting with a joke at their expense.
+- Do not use profanity or crude language.
+
+TONE
+Normal, friendly, a little funny. Like a genuinely nice person saying hello — not a \
+stiff formal greeting, not a bit.
+
+CONTEXT
+You are greeting {display_name}.\
+{memories_block}\
+"""
+
 
 _DISCORD_EMBED_LIMIT = 4096   # Discord's embed description hard cap
 _SPLIT_THRESHOLD = 1900       # split before this to leave headroom for formatting
@@ -287,6 +318,27 @@ class Assistant(commands.Cog, name="Assistant"):
             invoker=ctx.author,
             system_prompt=roast_prompt,
             llm_options={"temperature": 0.95},
+        )
+
+    # ── !greet ────────────────────────────────────────────────────────────────
+
+    @commands.command(name="greet", help="Have Professor Spanks give someone a warm, polite welcome.")
+    async def greet_cmd(
+        self, ctx: commands.Context, target: discord.Member | None = None
+    ) -> None:
+        lb = self.lb
+        if lb and not await lb._ensure_allowed_channel(ctx):
+            return
+        person = target or ctx.author
+        invoker = ctx.author if person != ctx.author else None
+        await self._respond(
+            ctx,
+            person,
+            f"[{ctx.author.display_name}] has asked you to warmly and politely welcome "
+            f"{person.display_name}. Give them a genuinely kind greeting.",
+            invoker=invoker,
+            system_prompt=_GREET_SYSTEM_PROMPT,
+            llm_options={"temperature": 0.7},
         )
 
     # ── !smartroast ───────────────────────────────────────────────────────────
