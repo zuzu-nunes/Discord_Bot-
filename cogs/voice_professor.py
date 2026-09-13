@@ -987,7 +987,8 @@ class VoiceProfessor(commands.Cog, name="VoiceProfessor"):
                     model=_OLLAMA_MODEL,
                     messages=messages,
                     stream=True,
-                    options={"num_predict": 200, "temperature": 0.85},
+                    # Trimmed from num_ctx=4096/num_predict=200: `ollama ps` showed 20% CPU spillover on this 4GB card, and replies were rambling past the "1-3 sentences" rule.
+                    options={"num_predict": 100, "num_ctx": 2048, "temperature": 0.85},
                     keep_alive="30m",
                 )
 
