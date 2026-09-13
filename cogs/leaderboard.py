@@ -670,7 +670,7 @@ class HelpView(discord.ui.View):
                 f"🐾 **Pets** — Collectible battle pets\n"
                 f"🎮 **Overwatch** — Hero info, meta stats, maps\n"
                 f"🤖 **AI** — Roast bot, chat, per-user memory\n"
-                f"🕹️ **Games** — Rank flex + random squad-maker (LoL, Apex, Rivals)"
+                f"🕹️ **Games** — Rank flex ({p}gamerank) + random squad-maker (LoL, Apex, Rivals)"
                 + (f"\n🛠️ **Admin** — Management commands" if self.is_admin else "")
             ),
             inline=False,
@@ -1300,9 +1300,9 @@ class HelpView(discord.ui.View):
         embed.add_field(
             name="Rank Flex",
             value=(
-                f"**{p}rank** `[@user]` — show your (or someone's) ranks\n"
-                f"**{p}rank set** `<lol|apex|rivals> <rank>` — set your rank for a game\n"
-                f"**{p}rank clear** `<lol|apex|rivals>` — clear your rank for a game"
+                f"**{p}gamerank** `[@user]` — show your (or someone's) ranks\n"
+                f"**{p}gamerank set** `<lol|apex|rivals> <rank>` — set your rank for a game\n"
+                f"**{p}gamerank clear** `<lol|apex|rivals>` — clear your rank for a game"
             ),
             inline=False,
         )
@@ -1434,7 +1434,7 @@ HELP_CATEGORY_ALIASES = {
     "overwatch": "overwatch", "ow": "overwatch", "ow2": "overwatch",
     "assistant": "assistant", "ai": "assistant", "roast": "assistant", "chat": "assistant",
     "greet": "assistant", "burn": "assistant", "burnbook": "assistant",
-    "games": "games", "rank": "games", "squad": "games",
+    "games": "games", "gamerank": "games", "squad": "games",
     "lol": "games", "apex": "games", "rivals": "games",
     "admin": "admin", "administration": "admin",
 }

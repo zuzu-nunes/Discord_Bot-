@@ -1,8 +1,13 @@
 # cogs/game_ranks.py
 # Lightweight gaming-utility cog for League of Legends / Apex Legends / Marvel
-# Rivals — no external APIs. Self-reported rank flex (!rank) and a random
+# Rivals — no external APIs. Self-reported rank flex (!gamerank) and a random
 # squad-maker (!squad) that splits the caller's current voice channel into
 # teams sized for the chosen game.
+#
+# NOTE: named !gamerank, not !rank — cogs/leaderboard.py already registers
+# !rank (aliases: bal/balance/score/stats/...) for the economy/RPG profile
+# command, and a name collision raises CommandRegistrationError which fails
+# this ENTIRE cog's load (silently taking !squad down with it).
 
 import random
 
@@ -25,10 +30,10 @@ class GameRanks(commands.Cog, name="GameRanks"):
     def _known_games_hint() -> str:
         return ", ".join(f"`{k}`" for k in GAMES)
 
-    # ── !rank ─────────────────────────────────────────────────────────────────
+    # ── !gamerank ────────────────────────────────────────────────────────────
 
     @commands.group(
-        name="rank",
+        name="gamerank",
         invoke_without_command=True,
         help="Show your (or someone's) self-reported game ranks.",
     )
@@ -44,7 +49,7 @@ class GameRanks(commands.Cog, name="GameRanks"):
             await ctx.send(embed=discord.Embed(
                 description=(
                     f"{person.display_name} hasn't set any ranks yet. "
-                    f"Use `{ctx.clean_prefix}rank set <game> <rank>`."
+                    f"Use `{ctx.clean_prefix}gamerank set <game> <rank>`."
                 ),
                 colour=discord.Colour.blurple(),
             ))
@@ -60,7 +65,7 @@ class GameRanks(commands.Cog, name="GameRanks"):
 
     @rank_group.command(
         name="set",
-        help="Set your rank for a game. Usage: !rank set <lol|apex|rivals> <rank>",
+        help="Set your rank for a game. Usage: !gamerank set <lol|apex|rivals> <rank>",
     )
     async def rank_set(self, ctx: commands.Context, game: str, *, rank_text: str) -> None:
         lb = self.lb
